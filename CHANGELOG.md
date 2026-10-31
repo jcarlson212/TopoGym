@@ -3,7 +3,7 @@
 Releases follow [COMPATIBILITY.md](COMPATIBILITY.md): minor versions
 are additive, and no existing id changes behaviour.
 
-## 0.9.0 (unreleased)
+## 0.9.0 (2026-10-31)
 
 2DContinuousMissions, as a preview. Additive: no existing id,
 observation or dynamic changes.
