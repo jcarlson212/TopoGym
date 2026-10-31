@@ -325,3 +325,53 @@ def test_discrete_tables_match_native_dims():
     from topogym.missions.env import NATIVE_DIM
     for kind, table in DISCRETE.items():
         assert all(len(a) == NATIVE_DIM[kind] for a in table)
+
+
+def _lidar_reference(env):
+    """The lidar as first written (one numpy step for every ray at once):
+    the optimised :meth:`MissionEnv.lidar` must match it bit for bit."""
+    from topogym.missions import bake as bake_mod
+
+    x, y, th = env._state[0], env._state[1], env._state[2]
+    s, c = sincos(th)
+    dx = env._ray_cs[:, 0] * c - env._ray_cs[:, 1] * s
+    dy = env._ray_cs[:, 0] * s + env._ray_cs[:, 1] * c
+    sense = env._layer().sense
+    res = bake_mod.RES
+    Hc, Wc = sense.shape
+    tmax = np.full(env.n_rays, env.lidar_range)
+    if not env.baked.wrap:
+        with np.errstate(divide="ignore"):
+            tx = np.where(dx > 0, (env.baked.w - x) / dx, np.where(dx < 0, -x / dx, np.inf))
+        tmax = np.minimum(tmax, tx)
+    with np.errstate(divide="ignore"):
+        ty = np.where(dy > 0, (env.baked.h - y) / dy, np.where(dy < 0, -y / dy, np.inf))
+    tmax = np.maximum(np.minimum(tmax, ty), 0.0)
+    t = np.zeros(env.n_rays)
+    live = np.ones(env.n_rays, bool)
+    for _ in range(96):
+        px, py = x + t * dx, y + t * dy
+        ix = (px / res).astype(np.int64)
+        ix = ix % Wc if env.baked.wrap else np.clip(ix, 0, Wc - 1)
+        iy = np.clip((py / res).astype(np.int64), 0, Hc - 1)
+        d = sense[iy, ix]
+        live &= ~(d < res) & (t < tmax)
+        if not live.any():
+            break
+        t = np.where(live, t + np.maximum(d - res, 0.5 * res), t)
+    return np.minimum(t, tmax)
+
+
+@pytest.mark.parametrize("name,body", PAIRS)
+def test_lidar_matches_reference(name, body):
+    """Random poses on every level and phase, near walls and in the open."""
+    env = MissionEnv(name, body)
+    env.reset()
+    rng = np.random.default_rng(zlib.crc32(f"{name}-{body}".encode()))
+    for _ in range(120):
+        env.phase = int(rng.integers(len(env.baked.phases)))
+        env.level = int(rng.integers(env.levels))
+        env._state[0] = float(rng.uniform(0.0, env.baked.w))
+        env._state[1] = float(rng.uniform(0.0, env.baked.h))
+        env._state[2] = float(rng.uniform(-math.pi, math.pi))
+        assert np.array_equal(env.lidar(), _lidar_reference(env))

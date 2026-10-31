@@ -76,6 +76,10 @@ DISCRETE = {
 }
 NATIVE_DIM = {"thrusters": 3, "torpedo": 2, "wheels": 2, "fixedwing": 2}
 
+#: Lidar sphere-tracing step cap, and the live-ray count below which the
+#: remaining rays are finished one at a time.
+LIDAR_ITERS, LIDAR_TAIL = 96, 12
+
 RGB_SIZE, RGB_PPM = 64, 8.0
 _COL = {"free": (232, 228, 218), "wall": (52, 56, 66), "hazard": (196, 72, 40),
         "goal": (40, 160, 90), "found": (150, 200, 160), "body": (30, 110, 220),
@@ -301,20 +305,49 @@ class MissionEnv(gym.Env):
         with np.errstate(divide="ignore"):
             ty = np.where(dy > 0, (self.baked.h - y) / dy, np.where(dy < 0, -y / dy, np.inf))
         tmax = np.maximum(np.minimum(tmax, ty), 0.0)
+        # Each ray marches t <- t + max(d - res, res / 2) until it hits (d < res), passes
+        # tmax, or has taken LIDAR_ITERS steps. Finished rays are dropped from the
+        # arrays, and the last few are finished one at a time in plain floats: the
+        # same IEEE operations in the same order, so the ranges are bit-identical.
         t = np.zeros(self.n_rays)
-        live = np.ones(self.n_rays, bool)
-        for _ in range(96):
-            px, py = x + t * dx, y + t * dy
-            ix = (px / res).astype(np.int64)
-            ix = ix % Wc if self.baked.wrap else np.clip(ix, 0, Wc - 1)
-            iy = np.clip((py / res).astype(np.int64), 0, Hc - 1)
+        idx = np.arange(self.n_rays)
+        tl, dxl, dyl, tml = t, dx, dy, tmax
+        wrap, half = self.baked.wrap, 0.5 * res
+        k = 0
+        while k < LIDAR_ITERS and len(idx) > LIDAR_TAIL:
+            ix = ((x + tl * dxl) / res).astype(np.int64)
+            ix = ix % Wc if wrap else np.minimum(np.maximum(ix, 0), Wc - 1)
+            iy = np.minimum(np.maximum(((y + tl * dyl) / res).astype(np.int64), 0), Hc - 1)
             d = sense[iy, ix]
-            hit = d < res
-            live &= ~hit & (t < tmax)
-            if not live.any():
-                break
-            t = np.where(live, t + np.maximum(d - res, 0.5 * res), t)
+            live = (d >= res) & (tl < tml)
+            k += 1
+            if not live.all():
+                t[idx] = tl
+                idx, tl, dxl, dyl, tml, d = (idx[live], tl[live], dxl[live], dyl[live],
+                                            tml[live], d[live])
+            tl = tl + np.maximum(d - res, half)
+        t[idx] = tl
+        if k < LIDAR_ITERS:
+            rows = self._layer_rows()
+            for j in idx.tolist():
+                tj, dxj, dyj, tm = float(t[j]), float(dx[j]), float(dy[j]), float(tmax[j])
+                for _ in range(k, LIDAR_ITERS):
+                    ix = int((x + tj * dxj) / res)
+                    ix = ix % Wc if wrap else min(max(ix, 0), Wc - 1)
+                    iy = min(max(int((y + tj * dyj) / res), 0), Hc - 1)
+                    d = rows[iy][ix]
+                    if not (d >= res and tj < tm):
+                        break
+                    tj = tj + max(d - res, half)
+                t[j] = tj
         return np.minimum(t, tmax)
+
+    def _layer_rows(self):
+        """The current layer's sense grid as nested lists (fast scalar lookups)."""
+        key = (self.baked.name, self.baked.body.name, "rows", self.phase, self.level)
+        if key not in _GRIDS:
+            _GRIDS[key] = self._layer().sense.tolist()
+        return _GRIDS[key]
 
     def _obs(self):
         x, y, th, vx, vy, w, _ = self._state
