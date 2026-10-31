@@ -127,16 +127,17 @@ class MissionEnv(gym.Env):
             self.action_space = spaces.Box(-1.0, 1.0, (NATIVE_DIM[kind],), np.float32)
         else:
             self.action_space = spaces.Discrete(len(DISCRETE[kind]))
+        top = max(self.levels - 1, 1)   # a [0, 0] level bound trips gymnasium's checker
         if obs_mode == "lidar":
             n = self.n_rays
             low = np.r_[np.zeros(n), np.full(3, -np.inf), 0.0, -1.0].astype(np.float32)
             high = np.r_[np.full(n, self.lidar_range), np.full(3, np.inf),
-                         self.levels - 1, np.inf].astype(np.float32)
+                         top, np.inf].astype(np.float32)
             self.observation_space = spaces.Box(low, high, dtype=np.float32)
         elif obs_mode == "vector":
             low = np.array([0, 0, -1, -1, -np.inf, -np.inf, -np.inf, 0, -1], np.float32)
             high = np.array([self.baked.w, self.baked.h, 1, 1, np.inf, np.inf, np.inf,
-                             self.levels - 1, np.inf], np.float32)
+                             top, np.inf], np.float32)
             self.observation_space = spaces.Box(low, high, dtype=np.float32)
         else:
             self.observation_space = spaces.Box(0, 255, (RGB_SIZE, RGB_SIZE, 3), np.uint8)

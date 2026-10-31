@@ -1,0 +1,2872 @@
+{
+ "TopoGym/MissionCatwalkDecoys3-drone-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "8b648efec91ed1c024c703762769f752",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "5c2efd4bb9c1065d8d3983b3882d604b"
+   },
+   "lidar|native": {
+    "reset": "8b648efec91ed1c024c703762769f752",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "aead100c3f7b8620b6cdd90916f257a9"
+   },
+   "rgb|discrete": {
+    "reset": "77cf4527c6221bd0617976f7aea7ad58",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "571ac68af591e2bf59402a3df23678ff"
+   },
+   "rgb|native": {
+    "reset": "77cf4527c6221bd0617976f7aea7ad58",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "e07c747e3eba16bc24a8ecfd7a02f138"
+   },
+   "vector|discrete": {
+    "reset": "6cd7f529ec77183ca9a7e8a6f68e244d",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "41fc5ee7c3bd84e68ace7868a23f9e1a"
+   },
+   "vector|native": {
+    "reset": "6cd7f529ec77183ca9a7e8a6f68e244d",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "28542ccc6ffe6dfb332c8e93b33c56b4"
+   }
+  },
+  "spec": "de97fdbe63074caf3ca5117ae1a62cc4"
+ },
+ "TopoGym/MissionCatwalkDecoys3-scout-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "4c0e674f242a78e4f7f95f354a465695",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "9fb008549f24a20cc6af2917f8fbb0d2"
+   },
+   "lidar|native": {
+    "reset": "4c0e674f242a78e4f7f95f354a465695",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "53e996e0bce4bbb750501825cb54dd37"
+   },
+   "rgb|discrete": {
+    "reset": "475b3b0885ae6ed9120326cb50629936",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "7ceee787e2de5ecc972c32f38201bdd0"
+   },
+   "rgb|native": {
+    "reset": "475b3b0885ae6ed9120326cb50629936",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "93def3ea8f694fbbf515e9e2b668f75d"
+   },
+   "vector|discrete": {
+    "reset": "c395511be9703bae74855eb977c17208",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "80e551e1b9b0bd41dad932686bc4e320"
+   },
+   "vector|native": {
+    "reset": "c395511be9703bae74855eb977c17208",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "4b932e7c513f8c3127b3266847183998"
+   }
+  },
+  "spec": "0dc764b74bba0602c7a6524476d7fda0"
+ },
+ "TopoGym/MissionCatwalkLevels2-drone-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "407a7632ab6b72248b621b507d63f4a6",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "9a880ab7caa7790aa7506cb2dc8892ae"
+   },
+   "lidar|native": {
+    "reset": "407a7632ab6b72248b621b507d63f4a6",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "c86e455c877a4489b7e35a21dccd77aa"
+   },
+   "rgb|discrete": {
+    "reset": "98e1cbd6bf290c120504899b53ad69a9",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "01462f8a96bd9150a9f5ee9cd1935ccd"
+   },
+   "rgb|native": {
+    "reset": "98e1cbd6bf290c120504899b53ad69a9",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "7b04429a0ff454b9bcc6df908cb81697"
+   },
+   "vector|discrete": {
+    "reset": "a98851b5ba9f68797ccb90ada763107f",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "c1d78847bb03985b282938d390d44905"
+   },
+   "vector|native": {
+    "reset": "a98851b5ba9f68797ccb90ada763107f",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "f43b32ceb09e01f163ccb2339a2eac83"
+   }
+  },
+  "spec": "f09a5befe26b88ecd1c1e934ef05f264"
+ },
+ "TopoGym/MissionCatwalkLevels2-scout-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "ff0f294fa800a22a914ebc8b4e4d8534",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "c6980c9dbb6fdfff48c822c5f8870a68"
+   },
+   "lidar|native": {
+    "reset": "ff0f294fa800a22a914ebc8b4e4d8534",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "a3429eae468c1d2c9c8c2951fd9ddecf"
+   },
+   "rgb|discrete": {
+    "reset": "b3df646f494adab693e60e78ce756739",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "4219f372b1cc9f02aee14206392c3ac3"
+   },
+   "rgb|native": {
+    "reset": "b3df646f494adab693e60e78ce756739",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "edda4298513a5fdbe87fc2cbecc06d1e"
+   },
+   "vector|discrete": {
+    "reset": "3cb6c0d8d8298bcf0bd72efcb2a03d30",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "43133821d2a3d7b2bab4744250773e3f"
+   },
+   "vector|native": {
+    "reset": "3cb6c0d8d8298bcf0bd72efcb2a03d30",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "03b9ae9e4f9bae38db6bfa7ce4ff0799"
+   }
+  },
+  "spec": "8d785c7ba7c4d1ee5b58294ccd858670"
+ },
+ "TopoGym/MissionCatwalkRing2-drone-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "2ed969033ebafdb2b441624a9ba094c7",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "84ef188ae38e484530d79cdc627b993a"
+   },
+   "lidar|native": {
+    "reset": "2ed969033ebafdb2b441624a9ba094c7",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "5f9f1239af794e84a5dca22b03a52ba9"
+   },
+   "rgb|discrete": {
+    "reset": "b3c6b562b7e8c228af7f1f2ce445051d",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "668b35188644c297329aa037f0c1564e"
+   },
+   "rgb|native": {
+    "reset": "b3c6b562b7e8c228af7f1f2ce445051d",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "3a4e35e2435a5e9da05562751b80c980"
+   },
+   "vector|discrete": {
+    "reset": "15aba39b5f6b11c110ddf37e53a0586f",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "1175b697bcbf4a695dfb8fa528be5305"
+   },
+   "vector|native": {
+    "reset": "15aba39b5f6b11c110ddf37e53a0586f",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "29ae7b8921298dc6271237748969b42e"
+   }
+  },
+  "spec": "1bc38816bbbd5cd03dc4f69a3a901d95"
+ },
+ "TopoGym/MissionCatwalkRing2-scout-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "b1465272633608685b6cea251ce72105",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "44bc578a19e2551e2dcb6bb7a27befcb"
+   },
+   "lidar|native": {
+    "reset": "b1465272633608685b6cea251ce72105",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "64da752397c4aaff0303f70bb0c75691"
+   },
+   "rgb|discrete": {
+    "reset": "422cf8623ca5284b7bb7615e29dc4f45",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "f2d942ed22a70c0ced6202d761c78506"
+   },
+   "rgb|native": {
+    "reset": "422cf8623ca5284b7bb7615e29dc4f45",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "b34c55f7ba09d82ef0a0e7c9419b39d4"
+   },
+   "vector|discrete": {
+    "reset": "571aecb0769f5735db098380f813a0e2",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "ddc0e6361174343d6a7023de7cd8c0e7"
+   },
+   "vector|native": {
+    "reset": "571aecb0769f5735db098380f813a0e2",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "535e8a02b725d66600f7b565c5e8dce2"
+   }
+  },
+  "spec": "b38a2012576d377bff34a6ea0239e3de"
+ },
+ "TopoGym/MissionCatwalkSpur-drone-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "eee53853dc30e709427a0529868c0b72",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "50f71ab029f1af53728ddb5d1e0f32a6"
+   },
+   "lidar|native": {
+    "reset": "eee53853dc30e709427a0529868c0b72",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "250d0e6853fd85fef5ed9422263811f1"
+   },
+   "rgb|discrete": {
+    "reset": "0e94f3e6667e9b11cd8bcee79c897b29",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "8e47c907b6672a447c1a5c1aef24bf06"
+   },
+   "rgb|native": {
+    "reset": "0e94f3e6667e9b11cd8bcee79c897b29",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "e6cf823ed11331768354669373737485"
+   },
+   "vector|discrete": {
+    "reset": "def4b42b560e7ba91e488acb3f5dce7d",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "cedda74501ead9fb13fd221c28646bea"
+   },
+   "vector|native": {
+    "reset": "def4b42b560e7ba91e488acb3f5dce7d",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "e4ceab6d16e9cc26cdb7c0e6ad64f411"
+   }
+  },
+  "spec": "ca6473f0494bbc04862fcd7b20030953"
+ },
+ "TopoGym/MissionCatwalkSpur-scout-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "1fd5d2e1900e267f63669afcc91b2681",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "ed5ae9b4005a9015ab145642fe3ef285"
+   },
+   "lidar|native": {
+    "reset": "1fd5d2e1900e267f63669afcc91b2681",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "75b17d38f6a15b2e109932f60fb86bc2"
+   },
+   "rgb|discrete": {
+    "reset": "e452dc198988212417eab9b189906d0d",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "132cc64c84440770a59f7c2e2e6051a2"
+   },
+   "rgb|native": {
+    "reset": "e452dc198988212417eab9b189906d0d",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "6d34f8d946e77935d3edddf43a68fef7"
+   },
+   "vector|discrete": {
+    "reset": "b81c45b10f74b67ecd0cf5d09016fc19",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "49b212fa8bf084dd97a01d4410611651"
+   },
+   "vector|native": {
+    "reset": "b81c45b10f74b67ecd0cf5d09016fc19",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "78b8c124781726254f6231af63534df4"
+   }
+  },
+  "spec": "0708279b4942794a9ec870feb597f867"
+ },
+ "TopoGym/MissionCityBlocks6-fixedwing-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "feaf62d10a3ae52d685e9178bdc6fb8f",
+    "resets": 0,
+    "spaces": "5bc79928e49283c08119794f83ffac14",
+    "steps": "5b9e8e1152363601dad51cabbd9e2012"
+   },
+   "lidar|native": {
+    "reset": "feaf62d10a3ae52d685e9178bdc6fb8f",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "437bc621794623e6b55de169d6cbb03f"
+   },
+   "rgb|discrete": {
+    "reset": "ac27966bb01e36320bcbff69bd011dcd",
+    "resets": 0,
+    "spaces": "87df41404dca59e9cac4f0bee9f28bb2",
+    "steps": "e117ea88b329473397a3a4d0f6a550a6"
+   },
+   "rgb|native": {
+    "reset": "ac27966bb01e36320bcbff69bd011dcd",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "e04ed2e2427edd4107865f9121dd2517"
+   },
+   "vector|discrete": {
+    "reset": "d778c52cb3b3a3b3e86973537a4ffa6a",
+    "resets": 0,
+    "spaces": "1a60e03be0fc3ba532be2fffd82d926f",
+    "steps": "5e8a7b843864a247e9f876cc25f6caea"
+   },
+   "vector|native": {
+    "reset": "d778c52cb3b3a3b3e86973537a4ffa6a",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "03a9938ec546dc71ca203cf3ff04a8ff"
+   }
+  },
+  "spec": "5f134da4351855a5f6595cc7a5cb2825"
+ },
+ "TopoGym/MissionCityBlocks6-quad-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "a629fe57f37bbd3de00c5a36c601c0d3",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "a86c66a5af6e0aa30c53e5829124b274"
+   },
+   "lidar|native": {
+    "reset": "a629fe57f37bbd3de00c5a36c601c0d3",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "1f1242a4b38db9e7559d08bd19fa30fe"
+   },
+   "rgb|discrete": {
+    "reset": "92ca061eb9d37cf06f31d6509c6586b1",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "c863658f806d5a9a316b88e112ebad40"
+   },
+   "rgb|native": {
+    "reset": "92ca061eb9d37cf06f31d6509c6586b1",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "e3e59019e41bbaec52b7d534be28d5c8"
+   },
+   "vector|discrete": {
+    "reset": "96a7301c4812322dc29e8ccfd61b9a6d",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "f16df586d6d5959598707266401c5b50"
+   },
+   "vector|native": {
+    "reset": "96a7301c4812322dc29e8ccfd61b9a6d",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "fa5ac247d890ef43473cd8bb270656c6"
+   }
+  },
+  "spec": "f3fcdb5e06f0f4bea7a9bd059c1b234e"
+ },
+ "TopoGym/MissionCourtyard-fixedwing-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "b3ea40dac1778298a36a56c2bab400ed",
+    "resets": 0,
+    "spaces": "5bc79928e49283c08119794f83ffac14",
+    "steps": "ee7f666d10d29462bb74f7eefe5a19a7"
+   },
+   "lidar|native": {
+    "reset": "b3ea40dac1778298a36a56c2bab400ed",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "45c2e44e2e81531a9cb5be251b193c70"
+   },
+   "rgb|discrete": {
+    "reset": "d1d96b7817cb83eaa9d15b005e0c8aad",
+    "resets": 0,
+    "spaces": "87df41404dca59e9cac4f0bee9f28bb2",
+    "steps": "246f3f00514547a9fc301f5fd2b316fc"
+   },
+   "rgb|native": {
+    "reset": "d1d96b7817cb83eaa9d15b005e0c8aad",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "ec67aadb88ab3997abbbca005639469b"
+   },
+   "vector|discrete": {
+    "reset": "fb0be63ea6f81e2c0b904e5f2d5f3751",
+    "resets": 0,
+    "spaces": "1a60e03be0fc3ba532be2fffd82d926f",
+    "steps": "892fb941de4f5c2cc3600abcd7e6c86d"
+   },
+   "vector|native": {
+    "reset": "fb0be63ea6f81e2c0b904e5f2d5f3751",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "fc3173f6fdc55f115e581cd39ebaf3ab"
+   }
+  },
+  "spec": "b74b770e20bdc9926450ec8a036eff04"
+ },
+ "TopoGym/MissionCourtyard-quad-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "5c6bf3559fac798bf0c548d110577200",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "b1fef7a6cde2a87924579c07cc4c4aa3"
+   },
+   "lidar|native": {
+    "reset": "5c6bf3559fac798bf0c548d110577200",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "46d0caa3def20e704c441df2e1249ec6"
+   },
+   "rgb|discrete": {
+    "reset": "5673576a9b5534a2bab154c3858fd263",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "38f9f6102538e938636f1dadbea28589"
+   },
+   "rgb|native": {
+    "reset": "5673576a9b5534a2bab154c3858fd263",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "e13438ccf5acfb27eea77defaee35d58"
+   },
+   "vector|discrete": {
+    "reset": "17a39d781f3961367415a2645ab847e3",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "e5a08854ff40d7fce132b23cf2ad2322"
+   },
+   "vector|native": {
+    "reset": "17a39d781f3961367415a2645ab847e3",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "100c29999a7b32eb74d4d5bb29dc55c8"
+   }
+  },
+  "spec": "e683aa9d36b4fd0a55a11358ba939d41"
+ },
+ "TopoGym/MissionCraterRims-hopper-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "5e19365fd149ea1fd09d5b7312eda42b",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "b81ac33bf807691dc52f5a2fba6d5ab0"
+   },
+   "lidar|native": {
+    "reset": "5e19365fd149ea1fd09d5b7312eda42b",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "5c29919e55cb2e5a5c9fc45ec512c50e"
+   },
+   "rgb|discrete": {
+    "reset": "74fe2e46dbb22b119dca839f896e8571",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "2c8f7e825db274841f368ca577445c73"
+   },
+   "rgb|native": {
+    "reset": "74fe2e46dbb22b119dca839f896e8571",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "c9e7e8c72f454db82822d1df3e63b2b1"
+   },
+   "vector|discrete": {
+    "reset": "f850f6b6df8f021748f68e49a1921597",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "d129a7611342a735fd773922c7d1ef4e"
+   },
+   "vector|native": {
+    "reset": "f850f6b6df8f021748f68e49a1921597",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "a558c30b01c5ee3f342dab54c2446042"
+   }
+  },
+  "spec": "16163949b7e5cfdb3c0fc59ca8c386d2"
+ },
+ "TopoGym/MissionCraterRims-rover-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "ac3de3d8f1fbc01c31c1c230432c04b5",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "714b1b9c57c6986774636f48e02de24a"
+   },
+   "lidar|native": {
+    "reset": "ac3de3d8f1fbc01c31c1c230432c04b5",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "100061ef485e639bc57ec14fa3e1e8c8"
+   },
+   "rgb|discrete": {
+    "reset": "9891ef5daff8de998df696a3a7df8d9c",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "777bb8a39ed65dcdea65bc163d65f103"
+   },
+   "rgb|native": {
+    "reset": "9891ef5daff8de998df696a3a7df8d9c",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "8fcc0e33802b858e8e054d990f99d413"
+   },
+   "vector|discrete": {
+    "reset": "3b501a6dfa168e5cf763cc9ef4e79e5d",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "5c7edc89497fa4439efedfe6fc39f30d"
+   },
+   "vector|native": {
+    "reset": "3b501a6dfa168e5cf763cc9ef4e79e5d",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "121a4efc05b25d25a94a741037e1b8e6"
+   }
+  },
+  "spec": "79a5b9dc339f745271fa7ee88f2e125a"
+ },
+ "TopoGym/MissionForestCorridor-fixedwing-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "4f5ff375f65c10f756427fe95d7bf32e",
+    "resets": 0,
+    "spaces": "5bc79928e49283c08119794f83ffac14",
+    "steps": "e6b5895d970b3ed97a2f401c813fdcf1"
+   },
+   "lidar|native": {
+    "reset": "4f5ff375f65c10f756427fe95d7bf32e",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "ade835d126642e37e84d8a4b78329650"
+   },
+   "rgb|discrete": {
+    "reset": "53cf96d1ffc2d6f60005030594409352",
+    "resets": 0,
+    "spaces": "87df41404dca59e9cac4f0bee9f28bb2",
+    "steps": "c33d69afb03665b036a5d0ca33111936"
+   },
+   "rgb|native": {
+    "reset": "53cf96d1ffc2d6f60005030594409352",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "9cf6f4239660a0dc32dab263bb34c123"
+   },
+   "vector|discrete": {
+    "reset": "c5d670b891cf275e7b63d5f3a3c336ab",
+    "resets": 0,
+    "spaces": "1a60e03be0fc3ba532be2fffd82d926f",
+    "steps": "6f63d87766010be8c54d5b37811433d8"
+   },
+   "vector|native": {
+    "reset": "c5d670b891cf275e7b63d5f3a3c336ab",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "b0a86651ef100875314cca1793a82087"
+   }
+  },
+  "spec": "7f89df697eab8946b40ef7f9e305613d"
+ },
+ "TopoGym/MissionForestCorridor-quad-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "3d12afe9ba25042aac75120bb749d84f",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "20601acac036016434b4260df93883f8"
+   },
+   "lidar|native": {
+    "reset": "3d12afe9ba25042aac75120bb749d84f",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "33de04ef6ab79063c610bad8ba8024fb"
+   },
+   "rgb|discrete": {
+    "reset": "5b3dd703c04fa58085892f2521205566",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "bf4c3999b2e9638d7901a23940d7692c"
+   },
+   "rgb|native": {
+    "reset": "5b3dd703c04fa58085892f2521205566",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "0a0e7fabc6bc800244c006400182517a"
+   },
+   "vector|discrete": {
+    "reset": "f2fd4bff795bcbc3fe2d41a737e3b1f2",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "0031d3e69257740ab218b8bf1d963d7d"
+   },
+   "vector|native": {
+    "reset": "f2fd4bff795bcbc3fe2d41a737e3b1f2",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "eec3dbc7c34184d8aca8b5a7e4aedd2b"
+   }
+  },
+  "spec": "a9997aa0271e4d234345b385def6a69a"
+ },
+ "TopoGym/MissionIceCurrent-auv-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "b694b4cbd63fcd1b7874b12784c877c5",
+    "resets": 2,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "6977e82fc16e618ee1392be42071c57b"
+   },
+   "lidar|native": {
+    "reset": "b694b4cbd63fcd1b7874b12784c877c5",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "7e75fe6997e13d43857bfe81904e09d9"
+   },
+   "rgb|discrete": {
+    "reset": "5b496c51e4b5608457c28be0dea174f5",
+    "resets": 2,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "8e2061185656c5a0ce576be559b4d50c"
+   },
+   "rgb|native": {
+    "reset": "5b496c51e4b5608457c28be0dea174f5",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "47cefdd5b26be37c0bf293a764c46a7f"
+   },
+   "vector|discrete": {
+    "reset": "d96af2ddccbedccec8787652273f3ec5",
+    "resets": 2,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "64048aca0aee091f4f10c7e70c7dfe14"
+   },
+   "vector|native": {
+    "reset": "d96af2ddccbedccec8787652273f3ec5",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "173f48ae39902ad196f3f107d8083a84"
+   }
+  },
+  "spec": "f6820e6bd20c3879622b909af9db71c6"
+ },
+ "TopoGym/MissionIceCurrent-rov-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "b808c15fb1e7cc64e81f522ab2caec35",
+    "resets": 1,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "ee54e146e813ad8a6aaea64b4e3b52d6"
+   },
+   "lidar|native": {
+    "reset": "b808c15fb1e7cc64e81f522ab2caec35",
+    "resets": 1,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "6b36f6348da4c97fdaedb2eb1499475a"
+   },
+   "rgb|discrete": {
+    "reset": "fb9aeca8693f32f057c96de917f56966",
+    "resets": 1,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "6feb0e0602345b34a60ea5f3c8e823b2"
+   },
+   "rgb|native": {
+    "reset": "fb9aeca8693f32f057c96de917f56966",
+    "resets": 1,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "cc6c20279c632fc72e6d2bbb6d48414b"
+   },
+   "vector|discrete": {
+    "reset": "5bad9551cad42f3c2b3f8995ff98baac",
+    "resets": 1,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "7e8bfdaf21e4cfe5189a3a8abdd94776"
+   },
+   "vector|native": {
+    "reset": "5bad9551cad42f3c2b3f8995ff98baac",
+    "resets": 1,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "40a9bacb3ad151c2581da1bd3d3af2a7"
+   }
+  },
+  "spec": "8225d801438d60763cd79a93035e3b94"
+ },
+ "TopoGym/MissionIceDrift-auv-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "db10cb85bb13578ec4f7006528b98bb9",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "5d517ee63595bcfac7c62240b6864780"
+   },
+   "lidar|native": {
+    "reset": "db10cb85bb13578ec4f7006528b98bb9",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "14ce769eaa78efa8a2e23f5530dae12d"
+   },
+   "rgb|discrete": {
+    "reset": "b3463fa06de83eeb88818e7abe31dc97",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "a79c1266ffd2578505ad6495c7780392"
+   },
+   "rgb|native": {
+    "reset": "b3463fa06de83eeb88818e7abe31dc97",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "b0e5a8ca5e8b66c2bb4d9533c41458ec"
+   },
+   "vector|discrete": {
+    "reset": "2877216940d79f8f6c95cb8a7a704509",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "d5102a0b4f6accc12f02318db7c4c2ec"
+   },
+   "vector|native": {
+    "reset": "2877216940d79f8f6c95cb8a7a704509",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "6aef466d181bac83509067458e810e72"
+   }
+  },
+  "spec": "bd6bed8ec7ba1608c733d9465b5215cd"
+ },
+ "TopoGym/MissionIceDrift-rov-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "3a52c83d37233e7041b397ab8f2b7fc7",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "74a1cd8b91aa3b3daa14fe65c71a55ea"
+   },
+   "lidar|native": {
+    "reset": "3a52c83d37233e7041b397ab8f2b7fc7",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "ea3d262b8e7369b08891edce7ec716a2"
+   },
+   "rgb|discrete": {
+    "reset": "50c9c2ce88563cf5198460c70ba2bd73",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "54fa790e0ef4c83de9061e759e30b971"
+   },
+   "rgb|native": {
+    "reset": "50c9c2ce88563cf5198460c70ba2bd73",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "998177c59392ae391c4b8c6657e56cb2"
+   },
+   "vector|discrete": {
+    "reset": "070af6202102c3d92a4cfaeed5f01e13",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "dfef99311d3454960cd919e582901b59"
+   },
+   "vector|native": {
+    "reset": "070af6202102c3d92a4cfaeed5f01e13",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "9103878c181a076c23a119a08a4416ef"
+   }
+  },
+  "spec": "1788e754bcb118b61f47471cfa562933"
+ },
+ "TopoGym/MissionIceKeelCavity-auv-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "c7e94913952e68f3b995ebb361995dde",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "8124ecc4a6625f3a0f86b74669af64f0"
+   },
+   "lidar|native": {
+    "reset": "c7e94913952e68f3b995ebb361995dde",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "84e1184e33ac98ca4621086619559b52"
+   },
+   "rgb|discrete": {
+    "reset": "d17c1d8affd0bd14e70f736cd5445e85",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "9b48f252da2ad05e7d56b3e0344d0c18"
+   },
+   "rgb|native": {
+    "reset": "d17c1d8affd0bd14e70f736cd5445e85",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "74956493ce8e0f664372ee9335c55c4a"
+   },
+   "vector|discrete": {
+    "reset": "7930719699e3b05c3f6ad69b64d2dfd7",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "d19079a65c7aae6260b0f1a9899f18a0"
+   },
+   "vector|native": {
+    "reset": "7930719699e3b05c3f6ad69b64d2dfd7",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "8a1d9090c6d8fc0bc17cd1dc56faf0e1"
+   }
+  },
+  "spec": "ac392d2c09a45c2c713e6ab4625bab94"
+ },
+ "TopoGym/MissionIceKeelCavity-rov-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "d14926facba9aa3634b0accc08890d6c",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "d8a1bbc5a74a725f58c5e5843cdc4556"
+   },
+   "lidar|native": {
+    "reset": "d14926facba9aa3634b0accc08890d6c",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "a4b88cc467788825a3ac9038eb133de8"
+   },
+   "rgb|discrete": {
+    "reset": "136cd135c743ef5bef49d85dd12eb091",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "9a244d5940df334119b59ffc2587d360"
+   },
+   "rgb|native": {
+    "reset": "136cd135c743ef5bef49d85dd12eb091",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "a1a5819a9b3056b2ae522abffed4d650"
+   },
+   "vector|discrete": {
+    "reset": "d2b7ff8b004a9c8f378e3cc6cea30019",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "57c4f84cbdca604240bfbff8a7c4126f"
+   },
+   "vector|native": {
+    "reset": "d2b7ff8b004a9c8f378e3cc6cea30019",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "f90adfd2fdc51f0af5ee749470a70d80"
+   }
+  },
+  "spec": "b6f146b5a5dfe5ca2a4b2c783f1deb31"
+ },
+ "TopoGym/MissionIcePockets3-auv-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "c8602006f80a2409ba50a0684a985400",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "47cdc785983902a527b48337b88a20fa"
+   },
+   "lidar|native": {
+    "reset": "c8602006f80a2409ba50a0684a985400",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "c0b91471e4289ecedd325dff909c2871"
+   },
+   "rgb|discrete": {
+    "reset": "aac03d025983012d3989a813ea88161f",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "86ac8c9e22cb8c17e29bf2fe35ac01ec"
+   },
+   "rgb|native": {
+    "reset": "aac03d025983012d3989a813ea88161f",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "9828805ebb2064b39e6e622fea30c160"
+   },
+   "vector|discrete": {
+    "reset": "67987238e9b7c4235a658becf722ef33",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "c3a74d8ccc3456346d14d9d2af63f3d3"
+   },
+   "vector|native": {
+    "reset": "67987238e9b7c4235a658becf722ef33",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "debf72a40705dcb1bcc72f003a9ac487"
+   }
+  },
+  "spec": "10fb8e074bf2bcb9fc9e192320191299"
+ },
+ "TopoGym/MissionIcePockets3-rov-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "0bf2fecca1b925903854d6040fc9541e",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "c20e964e2d29f1cb4cea11a1d843ecda"
+   },
+   "lidar|native": {
+    "reset": "0bf2fecca1b925903854d6040fc9541e",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "7e8edd64984825b2a6ba740a35648414"
+   },
+   "rgb|discrete": {
+    "reset": "bc9467aaea65113acf4d02f2884c0feb",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "cbe4bc4df1ec4655313ecc5fb2280582"
+   },
+   "rgb|native": {
+    "reset": "bc9467aaea65113acf4d02f2884c0feb",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "9e48f69b9f88da5e00c3adfba9f1ceff"
+   },
+   "vector|discrete": {
+    "reset": "6134982faabeff87887019e869f13ecf",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "daa6d3fff1511396833ece0cd1fe235e"
+   },
+   "vector|native": {
+    "reset": "6134982faabeff87887019e869f13ecf",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "e4f642bc669033b38616848f246f0045"
+   }
+  },
+  "spec": "3b554e87ce2d70336c0b2d4400b93add"
+ },
+ "TopoGym/MissionIceRidgeGaps-auv-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "ed5dc8b6fc5d2df042c58e11b9a2ceaa",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "4352d9e0bfacaedeed92aa9fd8cf2b90"
+   },
+   "lidar|native": {
+    "reset": "ed5dc8b6fc5d2df042c58e11b9a2ceaa",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "cfc5e3c3ebde080f3efcca154aadc824"
+   },
+   "rgb|discrete": {
+    "reset": "a76bc6ee6e9a2bdd21577fe078ab90c4",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "aa217aee4e5aba3acc1fea2addb17c48"
+   },
+   "rgb|native": {
+    "reset": "a76bc6ee6e9a2bdd21577fe078ab90c4",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "89d3e16be3d871d9c5f2d9056a2cf5d7"
+   },
+   "vector|discrete": {
+    "reset": "6932ee2b9c60d24bf666b27f0bfb3902",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "a0c4b6fd7a12dc534fb13f72ee13f719"
+   },
+   "vector|native": {
+    "reset": "6932ee2b9c60d24bf666b27f0bfb3902",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "d908723be765ed93c5c68d35bbc64773"
+   }
+  },
+  "spec": "435beab797edb887cc58dcbe8c219d31"
+ },
+ "TopoGym/MissionIceRidgeGaps-rov-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "59b9ce1de78ad3cf53e7ac8a595d5b8d",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "dd435e81bfca2544563485d91530c903"
+   },
+   "lidar|native": {
+    "reset": "59b9ce1de78ad3cf53e7ac8a595d5b8d",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "e0c25a5b822d2ee78de9751840e91f3d"
+   },
+   "rgb|discrete": {
+    "reset": "2f65f1abdc1cc9a1aa64728c83a55458",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "5975aac7fbdf7457116dcf50da84e0db"
+   },
+   "rgb|native": {
+    "reset": "2f65f1abdc1cc9a1aa64728c83a55458",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "a58874f41bcccdb20fd9f1f0d5531137"
+   },
+   "vector|discrete": {
+    "reset": "4787c51014481e4cb64b904afdc7bf87",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "5e20fdc09b8fc6f46f0870f1819b0e74"
+   },
+   "vector|native": {
+    "reset": "4787c51014481e4cb64b904afdc7bf87",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "d979a822a15c5641e25660dfda701be3"
+   }
+  },
+  "spec": "3d9ff2d33d1ae1ab97bac2e18fcd909e"
+ },
+ "TopoGym/MissionIceTether-rov-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "182dfae32123a67a70ab573d22321873",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "e209d7931533fb5e8f901dbfe010abe4"
+   },
+   "lidar|native": {
+    "reset": "182dfae32123a67a70ab573d22321873",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "6a956fdcf0984a1db0abd021432fec38"
+   },
+   "rgb|discrete": {
+    "reset": "ac836012b205cddd01428ff6bb99dfe4",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "301fee0401abf190f9f783d3db14bdc0"
+   },
+   "rgb|native": {
+    "reset": "ac836012b205cddd01428ff6bb99dfe4",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "351e8c29bf19e93e9180d70ef24f790a"
+   },
+   "vector|discrete": {
+    "reset": "f30918d156c39cf26f0de1e0666f6ebb",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "aa63859bad7f3b964496ae3394525ede"
+   },
+   "vector|native": {
+    "reset": "f30918d156c39cf26f0de1e0666f6ebb",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "ec966c73c9274d9b0e5ebdbf03c6c322"
+   }
+  },
+  "spec": "24ac7644e469b95688fbee77be3c5944"
+ },
+ "TopoGym/MissionLavaBraid3-hopper-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "9c9f64c8309581a3698db29dea24f15e",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "915fbc0a5c2e32eac9b768395c98a2a9"
+   },
+   "lidar|native": {
+    "reset": "9c9f64c8309581a3698db29dea24f15e",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "0de075eeb3d1de34390664cfc8fb8da4"
+   },
+   "rgb|discrete": {
+    "reset": "888fb2cc0358b65cdd2d13ec95fe5c48",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "6a67c65f609b67f51b2a2f8792dad92e"
+   },
+   "rgb|native": {
+    "reset": "888fb2cc0358b65cdd2d13ec95fe5c48",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "ad7be487cb12c7df28de2129ebb7d196"
+   },
+   "vector|discrete": {
+    "reset": "2af5c1d4881625d26be852b87b49df76",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "ebc1720342c82b945e026dd991725c21"
+   },
+   "vector|native": {
+    "reset": "2af5c1d4881625d26be852b87b49df76",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "1ee69c3e6173cae2a18eb7d2ee198dff"
+   }
+  },
+  "spec": "cd90882c62544e07ab7794cd714a7d14"
+ },
+ "TopoGym/MissionLavaBraid3-rover-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "09ab213aba39314f63bffb98fc86406a",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "f7dbf254b70cde0b98a4b4e854cdd4be"
+   },
+   "lidar|native": {
+    "reset": "09ab213aba39314f63bffb98fc86406a",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "040a43a62ce1de4c9c3489e13951c648"
+   },
+   "rgb|discrete": {
+    "reset": "7eb28dcae4ae769b4291b4b852cb4e83",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "42f7569498c80c0eb255e7f389c4b7a3"
+   },
+   "rgb|native": {
+    "reset": "7eb28dcae4ae769b4291b4b852cb4e83",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "875fb28a36be08dbaef6bcd89a414831"
+   },
+   "vector|discrete": {
+    "reset": "0bfb91613d2838605a2ec6c88837b035",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "198f2d2e910c793e594221f5d8da4aad"
+   },
+   "vector|native": {
+    "reset": "0bfb91613d2838605a2ec6c88837b035",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "d052c425d1a6714cbb03e60d8480b3e1"
+   }
+  },
+  "spec": "abc754e3e0ede010b4edcbffed92d3e5"
+ },
+ "TopoGym/MissionLavaConstriction-hopper-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "79453328a1c01cd463f0a0bb13cc8153",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "8dce12b380048d7b179931242bd81202"
+   },
+   "lidar|native": {
+    "reset": "79453328a1c01cd463f0a0bb13cc8153",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "d03e1767fc11258cfd39ae75efad9bf9"
+   },
+   "rgb|discrete": {
+    "reset": "0efd3044c69489eb554df990a9eacdd3",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "78e8817ba58cb489271a78a3efc87ee5"
+   },
+   "rgb|native": {
+    "reset": "0efd3044c69489eb554df990a9eacdd3",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "a35a34d97a3471823471fe605c00ecfc"
+   },
+   "vector|discrete": {
+    "reset": "1509a64d7232def2775e7f751a34a75c",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "6512f5307467f7a45169383cb5523e64"
+   },
+   "vector|native": {
+    "reset": "1509a64d7232def2775e7f751a34a75c",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "05462dd6a28355112cac1d24c1dc4585"
+   }
+  },
+  "spec": "5d0016393dce0df29ba69cfebfbb4253"
+ },
+ "TopoGym/MissionLavaConstriction-rover-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "d9b5e37f5dae0c791873ed9169da757d",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "5888d63316c543230d34c0abe44f03ff"
+   },
+   "lidar|native": {
+    "reset": "d9b5e37f5dae0c791873ed9169da757d",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "2243e2aa3fad86a3e68cfad6bbf04212"
+   },
+   "rgb|discrete": {
+    "reset": "9272df6495d8c03b8ec3c2e3dc5eda09",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "da326f552236d60fe805ff37dbccc96f"
+   },
+   "rgb|native": {
+    "reset": "9272df6495d8c03b8ec3c2e3dc5eda09",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "21618504e08f6253582a33786fab2c62"
+   },
+   "vector|discrete": {
+    "reset": "ed1eea3006647d496e9a8baf401cec6b",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "35f9bc1c3005ccdbe9229fd0e4a659f7"
+   },
+   "vector|native": {
+    "reset": "ed1eea3006647d496e9a8baf401cec6b",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "a588d7b230e3942dc72d682575b13691"
+   }
+  },
+  "spec": "b057ecd6279b302f9a8f76bd97435793"
+ },
+ "TopoGym/MissionLavaLevels2-hopper-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "7d5852c98ff06795e71776ebe550aca6",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "afd004437ed2b6cfb3616492178ae742"
+   },
+   "lidar|native": {
+    "reset": "7d5852c98ff06795e71776ebe550aca6",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "49b0a403eeee5f3a30cdbb0ca1f422f3"
+   },
+   "rgb|discrete": {
+    "reset": "a52ea7b8ad950fdc1faa3fc39d91cf84",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "2bc2d8a46660a62650b5c2099dfe3628"
+   },
+   "rgb|native": {
+    "reset": "a52ea7b8ad950fdc1faa3fc39d91cf84",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "701138d767a3a92ac4da36668d0b5653"
+   },
+   "vector|discrete": {
+    "reset": "73513115f03d751628e5a538f49193a8",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "4555b6da3e67f691e0a027d4ace106f1"
+   },
+   "vector|native": {
+    "reset": "73513115f03d751628e5a538f49193a8",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "f8f03f37292ea86a52b8bc7a9e4d2bd0"
+   }
+  },
+  "spec": "c7771613aeb5704783ea7fd17df86896"
+ },
+ "TopoGym/MissionLavaLevels2-rover-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "c73946adb5461e8e70fd52126b0564bf",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "48c2ca0a6880775d169915ee49849be8"
+   },
+   "lidar|native": {
+    "reset": "c73946adb5461e8e70fd52126b0564bf",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "e9cdf030f4fc5a98c70e2471cffba7ce"
+   },
+   "rgb|discrete": {
+    "reset": "651f948e865770d37b5dc2074fd57701",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "c9eb02f72e40a9caa46155144d6fb579"
+   },
+   "rgb|native": {
+    "reset": "651f948e865770d37b5dc2074fd57701",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "fc3f9fcdcc7374f33283ac6a1840153b"
+   },
+   "vector|discrete": {
+    "reset": "887acbc8fa6927d4960955b735238f1f",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "51807372d334309c1be956ae4c7eabef"
+   },
+   "vector|native": {
+    "reset": "887acbc8fa6927d4960955b735238f1f",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "8312cfe36fa261c4e54f8dfc0147d9a2"
+   }
+  },
+  "spec": "9b74acc465f6f33de00b4b1d84fddb0b"
+ },
+ "TopoGym/MissionLavaPits-hopper-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "1b739e2834af4afb1e425fe688c4f7a3",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "fe16fc5843b07be35e97dbace89dafb6"
+   },
+   "lidar|native": {
+    "reset": "1b739e2834af4afb1e425fe688c4f7a3",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "dd1c4044fd4f095711f2cf9e74ce4af7"
+   },
+   "rgb|discrete": {
+    "reset": "02d27e7ae539c99ea123982f6350e624",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "c524a1b9ba40d426f50c07938ec22d5d"
+   },
+   "rgb|native": {
+    "reset": "02d27e7ae539c99ea123982f6350e624",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "04b242b0b256bb6e901ce2e935c2d1da"
+   },
+   "vector|discrete": {
+    "reset": "04d0f2d21073dd90a348981317d56bf3",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "548c4595848d813b966dd10d12333720"
+   },
+   "vector|native": {
+    "reset": "04d0f2d21073dd90a348981317d56bf3",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "65327bad45604abf26e3f49da31bc44f"
+   }
+  },
+  "spec": "87c7f69cc7c78b3347048e5e71457efc"
+ },
+ "TopoGym/MissionLavaPits-rover-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "aaceb534cc5d12c9a1ab0ee9d2644c66",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "a047dbe17d0bdb2ec298e17f3e4860f9"
+   },
+   "lidar|native": {
+    "reset": "aaceb534cc5d12c9a1ab0ee9d2644c66",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "3cd9103203e0645754973c808a2a50cb"
+   },
+   "rgb|discrete": {
+    "reset": "9226d62745436cd9ff400b693e280e59",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "bb217c31789f9dc6eac424399b1c3651"
+   },
+   "rgb|native": {
+    "reset": "9226d62745436cd9ff400b693e280e59",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "bfa352aa1ffa5f787d66d9625e1b42e2"
+   },
+   "vector|discrete": {
+    "reset": "48329580b2c83c6c6486496a8b3fdfe2",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "defa7e38acb7d4dcb9494af35d18078f"
+   },
+   "vector|native": {
+    "reset": "48329580b2c83c6c6486496a8b3fdfe2",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "801735ed4f4ea97de24e88493d819d0d"
+   }
+  },
+  "spec": "97574f9c7771a50393a0e17af34aab43"
+ },
+ "TopoGym/MissionLavaStubs4-hopper-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "ea72d0c27500f0f6a7fa9dfa1da91171",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "1b629e740dc202f1d246e69c750cc48c"
+   },
+   "lidar|native": {
+    "reset": "ea72d0c27500f0f6a7fa9dfa1da91171",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "dbb20adf99e04cb3e388250a03953932"
+   },
+   "rgb|discrete": {
+    "reset": "3fe00b450bf5ba7b6e2fd498eb411eb9",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "969bf0b8fc05a43f0a2653ac11b83b2e"
+   },
+   "rgb|native": {
+    "reset": "3fe00b450bf5ba7b6e2fd498eb411eb9",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "f06acbdcbb71d55bb0274cfc518a6c1b"
+   },
+   "vector|discrete": {
+    "reset": "cefe661ce406613cff00e9fc158a9178",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "dbcafed30c3945e56f8e29f39a73b17b"
+   },
+   "vector|native": {
+    "reset": "cefe661ce406613cff00e9fc158a9178",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "e36749f5ab5a144b60be333a33c83bcf"
+   }
+  },
+  "spec": "a5455c48ff6a4b391637a667ea2c2839"
+ },
+ "TopoGym/MissionLavaStubs4-rover-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "c0d62a8ac51bafc14d4efb21577a8717",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "f83bc7190631de6bde971ecec813b812"
+   },
+   "lidar|native": {
+    "reset": "c0d62a8ac51bafc14d4efb21577a8717",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "14d06c2bad7fda041cc78bb674318a6c"
+   },
+   "rgb|discrete": {
+    "reset": "938b6fe935de04be04241e394b322de1",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "9d970eaa0910f718fb1092e58c7ec75a"
+   },
+   "rgb|native": {
+    "reset": "938b6fe935de04be04241e394b322de1",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "2dcaa91d8647680bfd28b5b5c40be93f"
+   },
+   "vector|discrete": {
+    "reset": "36837fe0a2f485d1d8b4e015a36b21d9",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "70540fcbe9a54ae8b2f09009cc284085"
+   },
+   "vector|native": {
+    "reset": "36837fe0a2f485d1d8b4e015a36b21d9",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "baf3506c1fc7b3b74ca46f20d5d06b85"
+   }
+  },
+  "spec": "147d483e10cdf25a627f286613e47294"
+ },
+ "TopoGym/MissionMineCollapse3-robot-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "492d56f7b6a7efee8083727ee220e68d",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "1002f50bca15cbb4c480d3694ee4ebef"
+   },
+   "lidar|native": {
+    "reset": "492d56f7b6a7efee8083727ee220e68d",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "adab77627128e20a4fd02ae39bd431ae"
+   },
+   "rgb|discrete": {
+    "reset": "2a111aedb7b1e964c580cf60dca17808",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "933023705184e371529d2d4469c07977"
+   },
+   "rgb|native": {
+    "reset": "2a111aedb7b1e964c580cf60dca17808",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "d7145aec4749abb0435d14f3978853a3"
+   },
+   "vector|discrete": {
+    "reset": "446b74bf66ea99f9127840438baf09b1",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "3ecbcb300004fa8dc280e5aa5f99587c"
+   },
+   "vector|native": {
+    "reset": "446b74bf66ea99f9127840438baf09b1",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "803585839f5f959f6593b302676942b9"
+   }
+  },
+  "spec": "ec4d9e2a1f424aa97e186c17ae39f311"
+ },
+ "TopoGym/MissionMineCollapse3-truck-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "34ca2f1cf1bebab1d9fdf0a921ac71ed",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "50e75e02f29bf63aebbf11071067c72b"
+   },
+   "lidar|native": {
+    "reset": "34ca2f1cf1bebab1d9fdf0a921ac71ed",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "13634c07a27ddf53d82d283022a03017"
+   },
+   "rgb|discrete": {
+    "reset": "f9a53d283115d40ba8de3c1012e25459",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "d220dc68f11271d4820fe3e648b66ac8"
+   },
+   "rgb|native": {
+    "reset": "f9a53d283115d40ba8de3c1012e25459",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "dc2d6df27bb2234f97167e265d308d3e"
+   },
+   "vector|discrete": {
+    "reset": "8f668ce4c4fc45ab584562b3ed35a869",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "29d98a6bc417c97e44f9580abb359140"
+   },
+   "vector|native": {
+    "reset": "8f668ce4c4fc45ab584562b3ed35a869",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "7774329edb35e5a6b32a4a84b601bff6"
+   }
+  },
+  "spec": "1be4be9c33e19c699b61496c118af9f4"
+ },
+ "TopoGym/MissionMineGrid4-robot-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "8ef6dea97f79a070c1657d7704ca11a5",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "66c7a177d815c726b648d47a6c3fe261"
+   },
+   "lidar|native": {
+    "reset": "8ef6dea97f79a070c1657d7704ca11a5",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "67d43ca2d24e5c858f635adbb0f7ae9b"
+   },
+   "rgb|discrete": {
+    "reset": "accb9cbc4f3aff5e3c45e33b2cd6189a",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "f79a0a9fa2aa57c793be34863bf76f9c"
+   },
+   "rgb|native": {
+    "reset": "accb9cbc4f3aff5e3c45e33b2cd6189a",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "9051d5efaae2ea63a145ce56109f246c"
+   },
+   "vector|discrete": {
+    "reset": "79f117ecb12f60fe50332fa07bbf7bb6",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "c3e2b62bb717a2589bcebf291b06aa64"
+   },
+   "vector|native": {
+    "reset": "79f117ecb12f60fe50332fa07bbf7bb6",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "228656021ccfcb06b6c87c44df83b64b"
+   }
+  },
+  "spec": "34c382b7390ee6f45d58e4c7c1b53449"
+ },
+ "TopoGym/MissionMineGrid4-truck-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "52adf51619a1f712c09efed6f2eae654",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "3c1bea6e81c0c877a54914660518f2cc"
+   },
+   "lidar|native": {
+    "reset": "52adf51619a1f712c09efed6f2eae654",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "267d0272038705d17f0d0c27ffd65cb4"
+   },
+   "rgb|discrete": {
+    "reset": "0183855dc942014515e18082a74b99cc",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "81ef9186ad65bf78f89d9d98c0654522"
+   },
+   "rgb|native": {
+    "reset": "0183855dc942014515e18082a74b99cc",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "67a160a4a220ece3114e636e2901888c"
+   },
+   "vector|discrete": {
+    "reset": "6e87237dce317b87d915259d1ded1c5a",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "61e6659bfe44de6878ebe90c4cf4414e"
+   },
+   "vector|native": {
+    "reset": "6e87237dce317b87d915259d1ded1c5a",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "a2f9a669017806ee02004c5c74d3ef5a"
+   }
+  },
+  "spec": "c003d22deec33b67dfef2170e307f047"
+ },
+ "TopoGym/MissionMineLevels2-robot-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "4999325041a7964dc6bddee515480757",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "3f38d50f96eff603dd0b3abb9ab807bb"
+   },
+   "lidar|native": {
+    "reset": "4999325041a7964dc6bddee515480757",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "70abe1ad74a76d07760beb3112ed993b"
+   },
+   "rgb|discrete": {
+    "reset": "d59bb5416ca072863837b1ae631e7030",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "a4999e03bf02f3d2efa5af4b18f74336"
+   },
+   "rgb|native": {
+    "reset": "d59bb5416ca072863837b1ae631e7030",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "b8515efcf2287a80f2a8a6ad30e50420"
+   },
+   "vector|discrete": {
+    "reset": "1f2bd42e5564c58908bd8e6000569ff9",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "5fb128f00bae4e7739a1b0b45d584a48"
+   },
+   "vector|native": {
+    "reset": "1f2bd42e5564c58908bd8e6000569ff9",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "b9971b01a494c1f8076cebfbc23d7bd1"
+   }
+  },
+  "spec": "f27681f510533d835cfd73831956d255"
+ },
+ "TopoGym/MissionMineLevels2-truck-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "381bd85aa826e9f30f663c84fab639a0",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "4f98f1e1a99c63b2aae59afd525880b1"
+   },
+   "lidar|native": {
+    "reset": "381bd85aa826e9f30f663c84fab639a0",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "97f32512f5b79b422561115866731860"
+   },
+   "rgb|discrete": {
+    "reset": "41c1b0e5f0b68cedc1f893975d5b8f07",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "9e815ce77537ce14ed0d5ea696609106"
+   },
+   "rgb|native": {
+    "reset": "41c1b0e5f0b68cedc1f893975d5b8f07",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "275179264bc990c1f0d82b399e381ffb"
+   },
+   "vector|discrete": {
+    "reset": "117eca4a2be60426339ec355744e6177",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "ae2842040d89eae35fc680398ad96f69"
+   },
+   "vector|native": {
+    "reset": "117eca4a2be60426339ec355744e6177",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "6f726e9bcf04a4fcc65ec19df25a0584"
+   }
+  },
+  "spec": "bff4cfb4224dd1c2f3d2a54318921332"
+ },
+ "TopoGym/MissionMineNested2-robot-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "857dae1727f7c37102eeea863972f86e",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "ad161c4baf4eb126d15323d0e6439869"
+   },
+   "lidar|native": {
+    "reset": "857dae1727f7c37102eeea863972f86e",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "76e2b3becafbef3788f2141aca6d8299"
+   },
+   "rgb|discrete": {
+    "reset": "377d573c2b7b82c903f51487a22d989c",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "bc91b506f64bd0dd11999323cae62ea5"
+   },
+   "rgb|native": {
+    "reset": "377d573c2b7b82c903f51487a22d989c",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "024b1dfd3da686f39684556d9e9766ae"
+   },
+   "vector|discrete": {
+    "reset": "5aa8b430c80d068dbf2399c89e907e19",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "e411c91be5c624c7dc0bac2a13b158a3"
+   },
+   "vector|native": {
+    "reset": "5aa8b430c80d068dbf2399c89e907e19",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "4063521e24f08e30ed481424f25fc9f7"
+   }
+  },
+  "spec": "30f44ecd5282fb0633419fc245c53eae"
+ },
+ "TopoGym/MissionMineNested2-truck-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "793f9505753d49e2f8b77a996b955600",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "4a24bbf9e4fdc02c357993e1fa999cbf"
+   },
+   "lidar|native": {
+    "reset": "793f9505753d49e2f8b77a996b955600",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "ae084a0d54a9cefb61619c1b3d5c1e43"
+   },
+   "rgb|discrete": {
+    "reset": "16b77412d365f1c980759fab2905a7b2",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "19eb19ceba602131634445d420e23d9c"
+   },
+   "rgb|native": {
+    "reset": "16b77412d365f1c980759fab2905a7b2",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "03c9daa4de2790296414ba06cf017595"
+   },
+   "vector|discrete": {
+    "reset": "c7abe3d5dd9e72868d97c61895cffd01",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "6e9d561439747503c692473846eae3f1"
+   },
+   "vector|native": {
+    "reset": "c7abe3d5dd9e72868d97c61895cffd01",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "bbda616d3e0d1c7eabf456b606abb14d"
+   }
+  },
+  "spec": "97e2d59deb46d4e079ebcbbe12d46d73"
+ },
+ "TopoGym/MissionMineRaise-robot-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "250e0a5e3cc283b4a102faa58868cfc9",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "2fd04d2cc7928ec3a85c880fa2c46e84"
+   },
+   "lidar|native": {
+    "reset": "250e0a5e3cc283b4a102faa58868cfc9",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "36ed62485dcadc1df36ec89caca8d1df"
+   },
+   "rgb|discrete": {
+    "reset": "7d7b31dedf8fae60c00c7df12f5a0433",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "90d674f1e15a380183c59fef9ce1d242"
+   },
+   "rgb|native": {
+    "reset": "7d7b31dedf8fae60c00c7df12f5a0433",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "6ca0b014bfa9b9a383a16d24dd8402b6"
+   },
+   "vector|discrete": {
+    "reset": "74807890fb0409f75b5aebb58c8f63d0",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "d04689b707628c7e6471cd55c82e0c99"
+   },
+   "vector|native": {
+    "reset": "74807890fb0409f75b5aebb58c8f63d0",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "cab69e4769b8f745c74d85b8c285b093"
+   }
+  },
+  "spec": "3e012393ac352f5345612cd3cd58f591"
+ },
+ "TopoGym/MissionMineRaise-truck-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "7f31b1386c5a6f2aa2b43120d8145e19",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "f4285e2f4a53de0135f750e0c2f8bf91"
+   },
+   "lidar|native": {
+    "reset": "7f31b1386c5a6f2aa2b43120d8145e19",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "0bcd6cec55d187a615c55f02c2de1fae"
+   },
+   "rgb|discrete": {
+    "reset": "a7a5c39e780e21cecdf86ef6fd4cc1e7",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "fe6191a5f4040d64f17041b9cc03e4a4"
+   },
+   "rgb|native": {
+    "reset": "a7a5c39e780e21cecdf86ef6fd4cc1e7",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "021e965b8e82930b6e07cbf431b8613f"
+   },
+   "vector|discrete": {
+    "reset": "3dd19494fe881082416d3d8d51bd8ac4",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "6a19cef9b3d3fd558eeb59195ccae131"
+   },
+   "vector|native": {
+    "reset": "3dd19494fe881082416d3d8d51bd8ac4",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "9a4673af07dfe6362de4f9ddd9ff1509"
+   }
+  },
+  "spec": "eb1d8ea761579b161510383f936da068"
+ },
+ "TopoGym/MissionMineTether-robot-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "ac6d9e8d82936575a6acfa82dd382577",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "5bf6858e65ba10616d8a5356cc100324"
+   },
+   "lidar|native": {
+    "reset": "ac6d9e8d82936575a6acfa82dd382577",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "72784fc582f16aa01c2f48069f65b578"
+   },
+   "rgb|discrete": {
+    "reset": "94e3704aad908341e8f8219602cddc1d",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "66e82a22ec277ee0acd62e7e3855f79c"
+   },
+   "rgb|native": {
+    "reset": "94e3704aad908341e8f8219602cddc1d",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "97ceb44fbd62041565b5312da60cefe4"
+   },
+   "vector|discrete": {
+    "reset": "d3f613b23dddb645872b46015f805190",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "2fabb9a38f3f5bed9d6f2b371ffcd644"
+   },
+   "vector|native": {
+    "reset": "d3f613b23dddb645872b46015f805190",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "83107e8674041d4a30fec5a36849bfba"
+   }
+  },
+  "spec": "da6e56bcdee1820d86772c72b349e7c7"
+ },
+ "TopoGym/MissionOrbitDebrisBand-rcs-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "445969d7206074f42c3b8b0bbee147da",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "4e3fcec918071e2aabb8ad698d832651"
+   },
+   "lidar|native": {
+    "reset": "445969d7206074f42c3b8b0bbee147da",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "e734682bddea3293656933a8633e2f4e"
+   },
+   "rgb|discrete": {
+    "reset": "b09820ceda4f732e60d76b406ea14ffc",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "5a24bdb30b8a7cce7f9b477e5f89267d"
+   },
+   "rgb|native": {
+    "reset": "b09820ceda4f732e60d76b406ea14ffc",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "5422ef2afecd4f2436a9dac575728569"
+   },
+   "vector|discrete": {
+    "reset": "947eda6adc645c7c0a0b78e1b42c76f0",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "1ef899e007f2604875fe38778aa0e3b4"
+   },
+   "vector|native": {
+    "reset": "947eda6adc645c7c0a0b78e1b42c76f0",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "fdfe68dab15a6228f966aedb9a01837e"
+   }
+  },
+  "spec": "b5cd0f655de160799054d738d71ce23f"
+ },
+ "TopoGym/MissionOrbitDebrisBand-tug-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "445969d7206074f42c3b8b0bbee147da",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "fd45d02f75af0abc06dccb8509a7756e"
+   },
+   "lidar|native": {
+    "reset": "445969d7206074f42c3b8b0bbee147da",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "fcd15e332d5f5be9345faa840ddcf438"
+   },
+   "rgb|discrete": {
+    "reset": "36586d9ee8c2e51f59f843f46ec1b623",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "6de3778f0d8dd007b7f7d1468f38618e"
+   },
+   "rgb|native": {
+    "reset": "36586d9ee8c2e51f59f843f46ec1b623",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "2871d919a17f1abe0a720bc1248b6cad"
+   },
+   "vector|discrete": {
+    "reset": "947eda6adc645c7c0a0b78e1b42c76f0",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "81a9111a755c416cc25a22df004e0528"
+   },
+   "vector|native": {
+    "reset": "947eda6adc645c7c0a0b78e1b42c76f0",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "0e5625fbe8248fc043dda02150a25230"
+   }
+  },
+  "spec": "4e7d94680fd962a2df253d70e552728b"
+ },
+ "TopoGym/MissionOrbitDecoys4-rcs-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "0c50cdfef794e2c9fe64a2e71c1993b9",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "eaefc418aa0593b69bcb7f5f9b3bfd6b"
+   },
+   "lidar|native": {
+    "reset": "0c50cdfef794e2c9fe64a2e71c1993b9",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "6b27f415a6d1b379d33b664c4ad2783f"
+   },
+   "rgb|discrete": {
+    "reset": "59bd69460d8a6d4e13d51aca838040a1",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "0a8d690fb4ec6853531a7c86c5480fd5"
+   },
+   "rgb|native": {
+    "reset": "59bd69460d8a6d4e13d51aca838040a1",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "15f0127848c844dff5e39b48da7a3826"
+   },
+   "vector|discrete": {
+    "reset": "0a4e5a777bd6dee6b6a7d248417b2870",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "6ed2887f1a139e52ad4f4871df51c363"
+   },
+   "vector|native": {
+    "reset": "0a4e5a777bd6dee6b6a7d248417b2870",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "3b533cb252ed9368fdb4c6b46019be0f"
+   }
+  },
+  "spec": "fa52f9a058fd18e25bd7a382dc720312"
+ },
+ "TopoGym/MissionOrbitDecoys4-tug-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "9057a0fe121aff2afcadcb40b4a40047",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "3995cb7e4d7326040b3cd3e732f60cde"
+   },
+   "lidar|native": {
+    "reset": "9057a0fe121aff2afcadcb40b4a40047",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "42b182f2fa91b5e50d78d2bf3c904663"
+   },
+   "rgb|discrete": {
+    "reset": "fac154a1542d71ae93c8b12bbb8527c1",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "0b309505f00083290903abe9eeb7d7f5"
+   },
+   "rgb|native": {
+    "reset": "fac154a1542d71ae93c8b12bbb8527c1",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "a6e45f7d8648476ce61bcc72abf960af"
+   },
+   "vector|discrete": {
+    "reset": "8f16154ec09ec1936bdd07ac15326a25",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "291dc01bce93cc18aa69fcc0fe8b4067"
+   },
+   "vector|native": {
+    "reset": "8f16154ec09ec1936bdd07ac15326a25",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "0257c37cb0ec83ce19efb5e55de463c5"
+   }
+  },
+  "spec": "4b86ac9ca363d3d373d8a2f85adf55ed"
+ },
+ "TopoGym/MissionOrbitDock-rcs-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "e6e856f7fb0f9b4081cbe53d25da73bd",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "9a63a26cf47f12bdd5a7354f89d0446a"
+   },
+   "lidar|native": {
+    "reset": "e6e856f7fb0f9b4081cbe53d25da73bd",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "26f2d0b8a06b496d24155f5a4f421023"
+   },
+   "rgb|discrete": {
+    "reset": "94e3be74fc5c68138c46e32e821c8c02",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "4666c312295a33e97084d3be24a8b3de"
+   },
+   "rgb|native": {
+    "reset": "94e3be74fc5c68138c46e32e821c8c02",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "e49ae763db770bdd798537c46f3131d4"
+   },
+   "vector|discrete": {
+    "reset": "a33b1ffb7fe14878144409f8ed30d3d2",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "cad1aee5fd30346d1cba40dc296459b9"
+   },
+   "vector|native": {
+    "reset": "a33b1ffb7fe14878144409f8ed30d3d2",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "a3330f442185fcee15e485f5424d99b9"
+   }
+  },
+  "spec": "e3bb8f91e27a2c0237406f8f2af0831c"
+ },
+ "TopoGym/MissionOrbitDock-tug-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "07ce72528d4061ac3d99444d904b07fb",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "6e4a9c4fcdfc213b60048984a963d8fd"
+   },
+   "lidar|native": {
+    "reset": "07ce72528d4061ac3d99444d904b07fb",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "b14dbd8a0bd1436638b969e6f8dee519"
+   },
+   "rgb|discrete": {
+    "reset": "89a546744882913edb6467ed3e2fc49c",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "ded8223c90fa1c6e452022a29226a2c7"
+   },
+   "rgb|native": {
+    "reset": "89a546744882913edb6467ed3e2fc49c",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "1e8f5ca7ec4e394af6030b770f98fbe6"
+   },
+   "vector|discrete": {
+    "reset": "5393223dbf36d319ad91ef73e235cb6f",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "7b3748e863ea15868163b1f55aa23f91"
+   },
+   "vector|native": {
+    "reset": "5393223dbf36d319ad91ef73e235cb6f",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "b436d6a2abe6209f443ba5d92392ad9a"
+   }
+  },
+  "spec": "17f416983c1a0934969cea993de38bd8"
+ },
+ "TopoGym/MissionOrbitNarrowBay-rcs-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "f921f0acbfdc630b4976f5399dfe6ef0",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "2e84f28de811f457607ef1e5b1d605c3"
+   },
+   "lidar|native": {
+    "reset": "f921f0acbfdc630b4976f5399dfe6ef0",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "59ed9f49e715ddfe5a0224f77423b737"
+   },
+   "rgb|discrete": {
+    "reset": "eb79eaafc919f4a6acaeb37297603d87",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "e000f4c97d72baa5cec54d1a50aeafc9"
+   },
+   "rgb|native": {
+    "reset": "eb79eaafc919f4a6acaeb37297603d87",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "26f4756148da9af7e2e3208a00fa18a3"
+   },
+   "vector|discrete": {
+    "reset": "941113384738c92a092cb139ade5bfd5",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "38b9b645aa8285c28ab1a49cb77df7f8"
+   },
+   "vector|native": {
+    "reset": "941113384738c92a092cb139ade5bfd5",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "81e9ed6ec949a8153a6e82bc2fabe21c"
+   }
+  },
+  "spec": "d5ef769dc88c1101fa8d071986194116"
+ },
+ "TopoGym/MissionOrbitNarrowBay-tug-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "a69a2dc9b486b7a37d815712364b74e3",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "eff10162a9c453e37646b900ccb31609"
+   },
+   "lidar|native": {
+    "reset": "a69a2dc9b486b7a37d815712364b74e3",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "30ca8db727e08c510bb8a515e64729ea"
+   },
+   "rgb|discrete": {
+    "reset": "7c464dab8052c8af18f118514a5e4c85",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "da91c5ce09e68ef6115e1a26e8b949b0"
+   },
+   "rgb|native": {
+    "reset": "7c464dab8052c8af18f118514a5e4c85",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "4ba166bc15edd77b4894c4e8e845d70f"
+   },
+   "vector|discrete": {
+    "reset": "a0d8912b58461233bbb6623acdee4f5e",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "753c5b363a58ff3975cc10f0a27f453e"
+   },
+   "vector|native": {
+    "reset": "a0d8912b58461233bbb6623acdee4f5e",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "313f099292742dad7b8b9def41bc38a6"
+   }
+  },
+  "spec": "c53d5815e153a1807653f8e889ee187f"
+ },
+ "TopoGym/MissionOrbitNested2-rcs-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "47086076a8b222ab1247b333ceb0920d",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "2b3671fa4ad23d465844211178060b7c"
+   },
+   "lidar|native": {
+    "reset": "47086076a8b222ab1247b333ceb0920d",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "bcb5676639889cf042d5df83219d3c96"
+   },
+   "rgb|discrete": {
+    "reset": "e1f22c61f645a2c78d367cbdfcc36614",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "950d8b27772128e1832ceb0e538100f1"
+   },
+   "rgb|native": {
+    "reset": "e1f22c61f645a2c78d367cbdfcc36614",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "8ea37b3d2739b3bbece893c429e704e7"
+   },
+   "vector|discrete": {
+    "reset": "4f7adad801607b42144c65a5b20e4d4a",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "187f87c44abf6ab9803066574d7e4a79"
+   },
+   "vector|native": {
+    "reset": "4f7adad801607b42144c65a5b20e4d4a",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "0b8ecd5eceffd546529969860d1ce371"
+   }
+  },
+  "spec": "273de9f6aa45b17e4e4a70abc5b37232"
+ },
+ "TopoGym/MissionOrbitNested2-tug-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "46be27b53d436bc5cb60d1e192defe2d",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "f5f0f2cd7c04ccf11f221847598dedb8"
+   },
+   "lidar|native": {
+    "reset": "46be27b53d436bc5cb60d1e192defe2d",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "b0e51fa209718c0607779b3cfb1082e2"
+   },
+   "rgb|discrete": {
+    "reset": "6d9cc3b33b816dca5ea1135459a7769b",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "503163c612a9f6d0c4a26ee4608ef6a4"
+   },
+   "rgb|native": {
+    "reset": "6d9cc3b33b816dca5ea1135459a7769b",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "16d46ec72bae857f4ffed7925c9a8dd2"
+   },
+   "vector|discrete": {
+    "reset": "49ca4e295422dca2da8fc2af3cb0810f",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "67d24faaad97d87977126edf8518684d"
+   },
+   "vector|native": {
+    "reset": "49ca4e295422dca2da8fc2af3cb0810f",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "f61977fcfda38acb9e7d0a135346424d"
+   }
+  },
+  "spec": "61366fa586275f5cf3bd3e2934fef873"
+ },
+ "TopoGym/MissionOrbitTruss3-rcs-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "b22a6f30a7b426a21b03b5d0ab7f0538",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "b9571d09f7484c2327e3a934ca1578e4"
+   },
+   "lidar|native": {
+    "reset": "b22a6f30a7b426a21b03b5d0ab7f0538",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "a21a970b2b2243250d50999cf09975b5"
+   },
+   "rgb|discrete": {
+    "reset": "5e3f5b48c30c3c97f8df231b804f9815",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "1b35be4b88c665ab5d9bad7d8dddc4d7"
+   },
+   "rgb|native": {
+    "reset": "5e3f5b48c30c3c97f8df231b804f9815",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "4e43d4748ad3e72009b7b63459ceda3e"
+   },
+   "vector|discrete": {
+    "reset": "887181db5651216f0be2837ea9a35162",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "e39bdffce5afa4df0c3ae51829bba3a8"
+   },
+   "vector|native": {
+    "reset": "887181db5651216f0be2837ea9a35162",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "9f64cefbcc97359527807b088a61a9e9"
+   }
+  },
+  "spec": "a53ac8b5130cace4fd254eb2fff13cbb"
+ },
+ "TopoGym/MissionOrbitTruss3-tug-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "af6aff63d9036093378ebbf8e79e9f65",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "cd10a53112c7f888de5349d2232dcf12"
+   },
+   "lidar|native": {
+    "reset": "af6aff63d9036093378ebbf8e79e9f65",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "b8edd589f14293d3ee4ca27f103f211e"
+   },
+   "rgb|discrete": {
+    "reset": "9056466daaf287967d34fdddab46015f",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "826523575dca2f509dcb35dae8a2f58c"
+   },
+   "rgb|native": {
+    "reset": "9056466daaf287967d34fdddab46015f",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "14e2a3672dd24d64e70c9f611edf1d08"
+   },
+   "vector|discrete": {
+    "reset": "4734e721e9aae03003abfe505df2d711",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "f9bc86e91c77beafb3b517e24a5b3ea5"
+   },
+   "vector|native": {
+    "reset": "4734e721e9aae03003abfe505df2d711",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "6a7589de47a6efc413322e90328375fe"
+   }
+  },
+  "spec": "f629403f339949a75d80b07616245c7c"
+ },
+ "TopoGym/MissionPlantDual-drone-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "2613693c6cd7710f171cc6553180a567",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "9864bf263a1c4fe63885b272b9a23616"
+   },
+   "lidar|native": {
+    "reset": "2613693c6cd7710f171cc6553180a567",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "2576bf4a066fb523360456204177fdba"
+   },
+   "rgb|discrete": {
+    "reset": "15dd51923f899f1ce773f8d1405897e7",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "3647843fd86aea44624fb04e44dc7d48"
+   },
+   "rgb|native": {
+    "reset": "15dd51923f899f1ce773f8d1405897e7",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "c2f4635f28aa9c6c37c6e77a121839e1"
+   },
+   "vector|discrete": {
+    "reset": "2fbdedca987d46efefa3280d7daebd94",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "abc2039707810a8ec155bd83a4145516"
+   },
+   "vector|native": {
+    "reset": "2fbdedca987d46efefa3280d7daebd94",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "de5315c112210b8468c79aff0174b44c"
+   }
+  },
+  "spec": "fdc48997cd87b13ad2bdd92a3d3d068a"
+ },
+ "TopoGym/MissionPlantDual-scout-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "0863ae3e627f0ba786205a5544324c44",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "624a9563869036247f5fed3b01c98cfc"
+   },
+   "lidar|native": {
+    "reset": "0863ae3e627f0ba786205a5544324c44",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "da2ff6cc1b670b272f1c7ff843b1c7e7"
+   },
+   "rgb|discrete": {
+    "reset": "217d44e35fd36a19225f10ec05d26f15",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "b79dfcb9f709313b40f438b27d3c3a90"
+   },
+   "rgb|native": {
+    "reset": "217d44e35fd36a19225f10ec05d26f15",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "57572017f05b25f9d74237d42b2cebc6"
+   },
+   "vector|discrete": {
+    "reset": "6e6d0da2ed84fba547de48705fb70838",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "b57f2cbd9f9a198d6843a279b59182af"
+   },
+   "vector|native": {
+    "reset": "6e6d0da2ed84fba547de48705fb70838",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "dc02ac5acb4ef9b36549fa70df1c1bdd"
+   }
+  },
+  "spec": "1c670950cf52ae47fe3406b5c6bf7200"
+ },
+ "TopoGym/MissionPlantNested2-drone-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "e9327b4afd855540e79bd2f70ed8824d",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "d4d0dbd9110274b1a0ed0140f4e4911c"
+   },
+   "lidar|native": {
+    "reset": "e9327b4afd855540e79bd2f70ed8824d",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "455170b3c0a624eb15a686a087b8ded4"
+   },
+   "rgb|discrete": {
+    "reset": "32083772090bbbff1509ace26b163000",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "e412af6ac7899bb4c13c4ef56b510c74"
+   },
+   "rgb|native": {
+    "reset": "32083772090bbbff1509ace26b163000",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "5205c314d9ef202e2fc4ac5af2140252"
+   },
+   "vector|discrete": {
+    "reset": "ee9421e08d8222a471d7d353308ffb2f",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "5e94449ca80f8d07c5c164c48d0c2dad"
+   },
+   "vector|native": {
+    "reset": "ee9421e08d8222a471d7d353308ffb2f",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "18b6021ca616da8ef6956f165c39de70"
+   }
+  },
+  "spec": "b91c8ce7d79ace4ced26dfd3bb2dfa6a"
+ },
+ "TopoGym/MissionPlantNested2-scout-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "6250e4a5287c7f81ade363dfbebfe4e6",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "e15c82f5a05ae69549cb953dda5862cc"
+   },
+   "lidar|native": {
+    "reset": "6250e4a5287c7f81ade363dfbebfe4e6",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "a77c0d699e2e8f23cc1cbd3658fdb684"
+   },
+   "rgb|discrete": {
+    "reset": "026c38822f873a32f33fa759f0f7d187",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "0ce5201b2bf4aa8b4a14edfe8fb2e810"
+   },
+   "rgb|native": {
+    "reset": "026c38822f873a32f33fa759f0f7d187",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "e7c7fc4376765030df7e7f80f1bdd420"
+   },
+   "vector|discrete": {
+    "reset": "b741ae740b4ee941c2cb8abc60f4b059",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "5f3f5dfb7b638527cca741f8dc000c78"
+   },
+   "vector|native": {
+    "reset": "b741ae740b4ee941c2cb8abc60f4b059",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "52bd72d2e0e29d2fb361a849e8996d16"
+   }
+  },
+  "spec": "bfca3c0382e419d88f0ff714f7f2f16c"
+ },
+ "TopoGym/MissionRubbleThermal3-fixedwing-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "8a9f11325b2b8ac97185b86a097c5011",
+    "resets": 0,
+    "spaces": "5bc79928e49283c08119794f83ffac14",
+    "steps": "13b0b14e3e909743893ae77765dc0394"
+   },
+   "lidar|native": {
+    "reset": "8a9f11325b2b8ac97185b86a097c5011",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "7cc660b41e84f2d36605d6b0c9e742ab"
+   },
+   "rgb|discrete": {
+    "reset": "17c4a03123a9140c885c123451a44ee0",
+    "resets": 0,
+    "spaces": "87df41404dca59e9cac4f0bee9f28bb2",
+    "steps": "c6bde8fab95df826ef8618305c205f82"
+   },
+   "rgb|native": {
+    "reset": "17c4a03123a9140c885c123451a44ee0",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "2ce8ff99eeaf6a0b2c6f9c9c304cebce"
+   },
+   "vector|discrete": {
+    "reset": "908d0d95b83767177b1a654cb55d7335",
+    "resets": 0,
+    "spaces": "1a60e03be0fc3ba532be2fffd82d926f",
+    "steps": "188d822751f063ceca2cfe19a15d011a"
+   },
+   "vector|native": {
+    "reset": "908d0d95b83767177b1a654cb55d7335",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "aba590dd129181c5a737c3e724142e7d"
+   }
+  },
+  "spec": "07cb5610a831d51c881f3372eb4fa04e"
+ },
+ "TopoGym/MissionRubbleThermal3-quad-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "4ffb88e0db6f4ab01baa24960a6bab4b",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "cf26e2b6cb70cd1f5bd23de18a9d7baf"
+   },
+   "lidar|native": {
+    "reset": "4ffb88e0db6f4ab01baa24960a6bab4b",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "e9fdfba94d8fbd5d18f1574f395398ce"
+   },
+   "rgb|discrete": {
+    "reset": "dbfc630ac898a990995723a35ac61f54",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "5b3291e807872979265c55ec8e629316"
+   },
+   "rgb|native": {
+    "reset": "dbfc630ac898a990995723a35ac61f54",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "92aaebb7ac767d217366cd7d7c9afbc4"
+   },
+   "vector|discrete": {
+    "reset": "852d90270e9af17ff0d78a774c530c5a",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "5d8ee3d56362deb30bceab8a547993db"
+   },
+   "vector|native": {
+    "reset": "852d90270e9af17ff0d78a774c530c5a",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "585c81d9d9dd2ded568180c66cf32518"
+   }
+  },
+  "spec": "7d4abcb33734dbc164bc82b01a389830"
+ },
+ "TopoGym/MissionRubbleVoids-fixedwing-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "55dbd0d9293f0b3f1da306a932472c41",
+    "resets": 0,
+    "spaces": "5bc79928e49283c08119794f83ffac14",
+    "steps": "3f549186c399aecf0236d870b1ca640a"
+   },
+   "lidar|native": {
+    "reset": "55dbd0d9293f0b3f1da306a932472c41",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "674c18177b983a521d4ad8f90a1d6eec"
+   },
+   "rgb|discrete": {
+    "reset": "d3f82ddf6d33a8e7be244150359fc840",
+    "resets": 0,
+    "spaces": "87df41404dca59e9cac4f0bee9f28bb2",
+    "steps": "bd987c3516d0f3f5351be6dfc49ab297"
+   },
+   "rgb|native": {
+    "reset": "d3f82ddf6d33a8e7be244150359fc840",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "9773cd920f6453ee37d1ef8780ae5fbf"
+   },
+   "vector|discrete": {
+    "reset": "32db373d3e533b8beab2cb3583b04d60",
+    "resets": 0,
+    "spaces": "1a60e03be0fc3ba532be2fffd82d926f",
+    "steps": "7af6f1e99bf1ed640dfb6854660ad2cb"
+   },
+   "vector|native": {
+    "reset": "32db373d3e533b8beab2cb3583b04d60",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "321dd623b6d4bd4989158d13ab804435"
+   }
+  },
+  "spec": "4951528fda4a93ab63b89008d4031194"
+ },
+ "TopoGym/MissionRubbleVoids-quad-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "c9a49ee4942e46a13e7f70795d47f26b",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "944583fa4657ec4d7978659eca215995"
+   },
+   "lidar|native": {
+    "reset": "c9a49ee4942e46a13e7f70795d47f26b",
+    "resets": 0,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "83d713477f7808c353e45f7b3900f1f8"
+   },
+   "rgb|discrete": {
+    "reset": "bea00052b0b5dcb51b3a700865948881",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "332c94399ec5f20c834558daba97feaf"
+   },
+   "rgb|native": {
+    "reset": "bea00052b0b5dcb51b3a700865948881",
+    "resets": 0,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "b2b10682d0d786f10bb2c41bceb06f1f"
+   },
+   "vector|discrete": {
+    "reset": "19657be0341ca912c2515d50f91887f0",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "46a3f9406ca9ae959ff8416941c0aa15"
+   },
+   "vector|native": {
+    "reset": "19657be0341ca912c2515d50f91887f0",
+    "resets": 0,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "f28bc93dc5e588b379a7a36b39ec3e72"
+   }
+  },
+  "spec": "a79c8577f324e84f7ab143b43b1f885f"
+ },
+ "TopoGym/MissionRubbleWind-fixedwing-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "bce1938e387df5ded178db5039c1972e",
+    "resets": 0,
+    "spaces": "5bc79928e49283c08119794f83ffac14",
+    "steps": "dee629890b96a2903d58a651a6ae2f31"
+   },
+   "lidar|native": {
+    "reset": "bce1938e387df5ded178db5039c1972e",
+    "resets": 0,
+    "spaces": "f5d7785eb72a62f140b88514e5202456",
+    "steps": "654142169a06dee8a946d5cd5a34cad7"
+   },
+   "rgb|discrete": {
+    "reset": "42a172e20a5b9c3f5b67e7b992c543fe",
+    "resets": 0,
+    "spaces": "87df41404dca59e9cac4f0bee9f28bb2",
+    "steps": "1afdae028a4f8c0c195eb75fa5b5d2ff"
+   },
+   "rgb|native": {
+    "reset": "42a172e20a5b9c3f5b67e7b992c543fe",
+    "resets": 0,
+    "spaces": "ebbcd6850fa8aa6ae25518d2d1f7ad1e",
+    "steps": "a60bf12ceca51d6aac51fd0b6fa8bc8a"
+   },
+   "vector|discrete": {
+    "reset": "d5b06b804e5360f5700ab0837d8d16a7",
+    "resets": 0,
+    "spaces": "1a60e03be0fc3ba532be2fffd82d926f",
+    "steps": "d2e5109724a9c6ff24ea96e1c95d332a"
+   },
+   "vector|native": {
+    "reset": "d5b06b804e5360f5700ab0837d8d16a7",
+    "resets": 0,
+    "spaces": "c17b73f1511f013a45e8775672dbb2e3",
+    "steps": "3f675efb4c7bd2568b353ed557107428"
+   }
+  },
+  "spec": "497b240557e374eb59c56641ffb42800"
+ },
+ "TopoGym/MissionRubbleWind-quad-v0": {
+  "rollouts": {
+   "lidar|discrete": {
+    "reset": "7b6ba3f41dfb42b04af8d1475d1506e0",
+    "resets": 0,
+    "spaces": "8bbb5cdc6f457be719ba3f94f903c66c",
+    "steps": "48e693b385672ede08fa8a94631dac0c"
+   },
+   "lidar|native": {
+    "reset": "7b6ba3f41dfb42b04af8d1475d1506e0",
+    "resets": 1,
+    "spaces": "d0d2d622d1383c79196b5ec589985de3",
+    "steps": "dc52a51e44acae409c3cc816201cb128"
+   },
+   "rgb|discrete": {
+    "reset": "b809a0a8f6f02cde947aa825ba00b770",
+    "resets": 0,
+    "spaces": "7a3a7d49f84b97dfd0acd88c63525373",
+    "steps": "f7ff1595c9fd4959ea147bb0170d5fb1"
+   },
+   "rgb|native": {
+    "reset": "b809a0a8f6f02cde947aa825ba00b770",
+    "resets": 1,
+    "spaces": "943a2696adda51eea8421e8ccb3ab553",
+    "steps": "34e1b20cb40da78e2c1b0c1b6c205c22"
+   },
+   "vector|discrete": {
+    "reset": "d48c752850de556afc5102efbe869c92",
+    "resets": 0,
+    "spaces": "a7f32a3155c4183f071b700253f94c7a",
+    "steps": "5b979351e1b3792076b77b740c01631d"
+   },
+   "vector|native": {
+    "reset": "d48c752850de556afc5102efbe869c92",
+    "resets": 1,
+    "spaces": "bec23ace4af86a521a1e96874aee74cc",
+    "steps": "d75d1ce518b27e178ac69f819edb1d7e"
+   }
+  },
+  "spec": "33cd5aa93fd5dad82a9dfe243247b8b6"
+ }
+}

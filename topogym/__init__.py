@@ -18,7 +18,7 @@ Or compose spaces directly (see :mod:`topogym.spec`)::
 
 from gymnasium.envs.registration import register
 
-from topogym import complexes, registry, spec, stats, tda
+from topogym import complexes, missions, registry, spec, stats, tda
 from topogym.core.constants import (
     EGOCENTRIC_ACTION_NAMES,
     FORWARD,
@@ -63,6 +63,7 @@ __all__ = [
     "TopoGenConfig2D",
     "TopologyMetadata",
     "complexes",
+    "missions",
     "registry",
     "spec",
     "stats",
@@ -76,3 +77,6 @@ register(
 
 # The TopoGym-v1 registry: named, pinned GridWorld2D environments.
 registry.register_all()
+
+# 2DContinuousMissions (preview): TopoGym/Mission{Variant}-{body}-v0.
+missions.register_all()

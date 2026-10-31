@@ -8,6 +8,23 @@ TopoGym is a [Gymnasium](https://gymnasium.farama.org) environment library where
 
 <table>
 <tr>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/orbital-debris-band.gif" width="215" height="138"/><br><sub><b>OrbitDebrisBand</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/orbital-dock.gif" width="215" height="138"/><br><sub><b>OrbitDock</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/lava-braid.gif" width="215" height="138"/><br><sub><b>LavaBraid3</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/mine-raise.gif" width="215" height="138"/><br><sub><b>MineRaise</b></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/underice-cavity.gif" width="215" height="138"/><br><sub><b>IceKeelCavity</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/uav-rubble.gif" width="215" height="138"/><br><sub><b>RubbleVoids</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/uav-forest.gif" width="215" height="138"/><br><sub><b>ForestCorridor</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/plant-catwalk.gif" width="215" height="138"/><br><sub><b>CatwalkRing2</b></sub></td>
+</tr>
+</table>
+
+*2DContinuousMissions (preview): continuous 2D missions with physical bodies, rendered with Isaac Sim (RTX). See [`docs/missions/`](docs/missions/README.md).*
+
+<table>
+<tr>
 <td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/EnvironmentalIceShip.gif" width="215" height="215"/><br><sub><b>EnvironmentalIceShip</b></sub></td>
 <td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/ClownChase.gif" width="215" height="215"/><br><sub><b>ClownChase</b></sub></td>
 <td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/SpaceWarp.gif" width="215" height="215"/><br><sub><b>SpaceWarp</b></sub></td>
@@ -32,8 +49,9 @@ One benchmark, **TopoGym-v1**, in three slices under a universal interface (egoc
 | **GridWorld2D** | `Dilution`, `Chambers2`, `ChamberCount`, `Decoys`, `Shape{Sq,Ci,Tr,St}`, `Nested`, `GiveUp`, `Bottleneck`, `Maze` | world size, chamber/decoy count, shape, nesting depth, corridor length, braiding | 🟢 Live; Beta |
 | **Texture** | `IceShip`, `EnvironmentalIceShip`, `Ladders`, `BankRobber`, `DontFall`, `SpaceWarp`, `ClownChase`, `SearchRescue` | semantic local signals — and exactly where they fail | 🟢 Live; Beta |
 | **Top** | `TopPlane`, `TopCylinder`, `TopMobius`, `TopTorus`, `TopKlein`, `TopRP2` | global topology with zero local signal | 🟢 Live; Beta |
+| **2DContinuousMissions** | 36 variants across `Orbit*`, `Lava*`, `Mine*`, `Ice*`, UAV (`Rubble*`, `ForestCorridor`, `Courtyard`, `CityBlocks6`) and plant (`Catwalk*`, `Plant*`) missions, 12 bodies | continuous physics and embodiment: chambers, decoys, nesting, bottlenecks, loops, a glued world, levels, tethers, currents, scheduled change; topology certified per body | 🟡 Preview (not yet in TopoGym-v1) |
 
-Every id is stable: `gym.make("TopoGym/{Family}-{size}-v0", seed=n)`. Details per family: [docs/environments/](docs/environments/README.md).
+Every id is stable: `gym.make("TopoGym/{Family}-{size}-v0", seed=n)`. Details per family: [docs/environments/](docs/environments/README.md). Mission ids are `TopoGym/Mission{Variant}-{body}-v0` (70 of them, continuous `Box` actions and lidar by default): [docs/missions/](docs/missions/README.md).
 
 ### Actions
 
@@ -307,6 +325,8 @@ python scripts/benchmarks/profiles/step_throughput.py
   Texture/Top constructions. The authority on the benchmark.
 - [docs/environments/](docs/environments/README.md) — per-environment
   pages (spaces, rewards, registered configurations).
+- [docs/missions/](docs/missions/README.md) — 2DContinuousMissions:
+  the missions, bodies, mechanics, ids and per-body certificates.
 - [docs/canonical.md](docs/canonical.md) — the opt-in canonical
   layer: image, instruction, ego pose and text observations; word and
   waypoint actions; multi-goal instructions; manifest; episode export.

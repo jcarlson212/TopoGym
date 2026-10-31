@@ -46,6 +46,19 @@ fixed by re-recording the fixture. The only time a fixture is written is
 when a new id ships (`python tests/compat/golden_harness.py --write
 --only <id>`).
 
+## 2DContinuousMissions ids
+
+The mission ids (`TopoGym/Mission{Variant}-{body}-v0`, 0.9.0) are
+frozen the same way under `physics="ref"`: the world and certificate,
+the registration, every observation and action mode, rewards,
+termination, truncation and info. `tests/missions/golden.json` holds a
+digest of each id's registration and, for every observation and action
+mode, its reset and 100 steps under a fixed action sequence. These
+replay in the ordinary test suite (about 15 s), and `ref` is pure
+floating point with its own trigonometry, so they hold bit for bit on
+every platform. Other physics backends are not frozen: they are
+checked for agreement with `ref`, within a tolerance, and may improve.
+
 ## Versioning ids
 
 A behaviour change to an existing id is released as a **new id version**

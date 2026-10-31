@@ -3,6 +3,38 @@
 Releases follow [COMPATIBILITY.md](COMPATIBILITY.md): minor versions
 are additive, and no existing id changes behaviour.
 
+## 0.9.0 (unreleased)
+
+2DContinuousMissions, as a preview. Additive: no existing id,
+observation or dynamic changes.
+
+### Added
+
+- **70 new ids, `TopoGym/Mission{Variant}-{body}-v0`**: 36 variants
+  of six exploration missions (orbital operations, lava tubes, a mine,
+  under ice, UAV search and rescue, plant inspection), each played by
+  one or two of 12 physical bodies (thrusters, wheels, a torpedo AUV, a
+  fixed-wing). Variants exhibit chambers, decoys, nesting, bottlenecks,
+  loops, a glued world, levels joined by portals, tethers, currents and
+  wind, hazards, and topology that changes on a schedule.
+- **Per-body certificates**: goals reachable, β₁ of the reachable space
+  and sealed pockets, cross-checked by an independent Euler count and a
+  margin rule; the fixed-wing is also certified in (x, y, heading).
+- `topogym.missions.MissionEnv`: lidar, vector and rgb observations;
+  native `Box` or discrete actions; sparse, coverage or no reward.
+- The `ref` physics backend (`physics="ref"`, the default): pure
+  floating point with its own trigonometry, so rollouts are identical
+  on every platform. `tests/missions/golden.json` freezes every
+  mission id (see COMPATIBILITY.md).
+- `topogym.missions.env_ids()`, `env_id()` and `register_all()`.
+- `scripts/profile_backends.py`: single-env and multi-process
+  throughput per backend.
+
+### Docs
+
+- `docs/missions/`: the missions, bodies, mechanics, ids and
+  certificates, with Isaac Sim showcase renders; a README row of them.
+
 ## 0.8.0 (2026-10-25)
 
 Rendering themes. Additive: `classic` stays the default and renders
