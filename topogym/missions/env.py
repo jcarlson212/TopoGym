@@ -1,0 +1,402 @@
+"""MissionEnv: one (variant, body) of 2DContinuousMissions as a gymnasium env.
+
+Everything that makes a mission lives here, shared by every physics
+backend: levels and portals, the glued seam, dynamic phases, hazards,
+the tether, the flow field, goals, rewards and observations. A backend
+only integrates the body against the current layer's walls.
+
+Clock: one decision is 1/10 s (``spec.DECISION_FPS``) of physics.
+
+Actions (``actions=``):
+
+- ``"native"`` (default): ``Box([-1, 1]^k)`` per body kind; thrusters
+  ``(surge, sway, yaw)``, torpedo and wheels ``(surge, yaw)``,
+  fixed-wing ``(throttle, turn)``.
+- ``"discrete"``: ``Discrete(n)``, a fixed table of motor primitives per
+  kind (:data:`DISCRETE`).
+
+Observations (``obs_mode=``):
+
+- ``"lidar"`` (default): ``n_rays`` ranges (m, up to ``lidar_range``)
+  to the boundary of the body's free space on its level (walls, drop-offs,
+  hazards, the map edge), evenly spaced from straight ahead
+  anticlockwise; then the body-frame velocity ``(u, v, w)``, the level,
+  and the tether slack (m; -1 without a tether). Egocentric, no pose.
+- ``"vector"``: ``(x, y, cos th, sin th, vx, vy, w, level, slack)``.
+- ``"rgb"``: a ``64 x 64`` north-up top-down crop at 8 px/m centred on
+  the body.
+
+Rewards (``reward_mode=``): ``"sparse"`` (+1 per goal found; the
+episode ends when all are found), ``"coverage"`` (+1 per new 0.25 m
+cell of the certified reachable space), ``"none"``. Entering a hazard
+ends the episode with no reward.
+
+Mechanics:
+
+- **Levels.** The body starts on level 0. Within ``PORTAL_R`` of a
+  portal, it switches level at the first point where it fits on the
+  other level (the certificate's portal rule); it must leave the portal
+  (``PORTAL_EXIT``) before switching back. Bodies with ``levels=False``
+  stay on level 0.
+- **Phases.** Phase ``k`` holds from ``k * phase_time`` seconds; the last
+  one stays. A body caught by moving geometry is pushed out.
+- **Tether.** See :mod:`topogym.missions.rope`.
+"""
+
+from __future__ import annotations
+
+import math
+
+import gymnasium as gym
+import numpy as np
+from gymnasium import spaces
+
+from topogym.missions import bake as bake_mod
+from topogym.missions import certify
+from topogym.missions.physics import backend as get_backend
+from topogym.missions.physics.ref import DT, SUBSTEPS, Grid, sincos
+from topogym.missions.rope import Rope
+from topogym.missions.variants import variant as get_variant
+
+OBS_MODES = ("lidar", "vector", "rgb")
+ACTION_MODES = ("native", "discrete")
+REWARD_MODES = ("sparse", "coverage", "none")
+PORTAL_R, PORTAL_EXIT = certify.PORTAL_R, 0.6
+#: Decision horizon per mission (decisions of 0.1 s).
+HORIZON = {"orbital": 2000}
+DEFAULT_HORIZON = 1000
+
+#: Discrete motor primitives per body kind (native action vectors).
+DISCRETE = {
+    "thrusters": ((0, 0, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1),
+                  (0, 0, -1)),
+    "torpedo": ((0, 0), (1, 0), (-1, 0), (1, 1), (1, -1), (0, 1), (0, -1)),
+    "wheels": ((0, 0), (1, 0), (-1, 0), (1, 1), (1, -1), (0, 1), (0, -1)),
+    "fixedwing": ((-1, 0), (1, 0), (-1, 1), (-1, -1), (1, 1), (1, -1)),
+}
+NATIVE_DIM = {"thrusters": 3, "torpedo": 2, "wheels": 2, "fixedwing": 2}
+
+RGB_SIZE, RGB_PPM = 64, 8.0
+_COL = {"free": (232, 228, 218), "wall": (52, 56, 66), "hazard": (196, 72, 40),
+        "goal": (40, 160, 90), "found": (150, 200, 160), "body": (30, 110, 220),
+        "rope": (220, 170, 40), "trail": (120, 160, 230)}
+
+_GRIDS: dict = {}
+
+
+def _grid(baked, key, a):
+    k = (baked.name, baked.body.name, key)
+    if k not in _GRIDS:
+        _GRIDS[k] = Grid(a, bake_mod.RES, baked.wrap)
+    return _GRIDS[k]
+
+
+class MissionEnv(gym.Env):
+    metadata = {"render_modes": ["rgb_array"], "render_fps": 10}
+
+    def __init__(self, variant: str, body: str, obs_mode: str = "lidar", actions: str = "native",
+                 reward_mode: str = "sparse", physics: str = "ref", n_rays: int = 64,
+                 lidar_range: float = 6.0, max_steps: int | None = None,
+                 render_mode: str | None = None):
+        if obs_mode not in OBS_MODES:
+            raise ValueError(f"unknown obs_mode {obs_mode!r}; expected one of {OBS_MODES}")
+        if actions not in ACTION_MODES:
+            raise ValueError(f"unknown actions {actions!r}; expected one of {ACTION_MODES}")
+        if reward_mode not in REWARD_MODES:
+            raise ValueError(f"unknown reward_mode {reward_mode!r}; expected one of "
+                             f"{REWARD_MODES}")
+        self.v = get_variant(variant)
+        self.baked = bake_mod.bake(variant, body)
+        self.body = self.baked.body
+        self.obs_mode, self.action_mode, self.reward_mode = obs_mode, actions, reward_mode
+        self.physics = physics
+        self.sim = get_backend(physics)(self.body, self.baked.w, self.baked.h, self.baked.wrap)
+        self.n_rays, self.lidar_range = int(n_rays), float(lidar_range)
+        self.max_steps = max_steps or HORIZON.get(self.v.mission, DEFAULT_HORIZON)
+        self.render_mode = render_mode
+        self.levels = len(self.baked.phases[0])
+        self._flow = None
+        if self.baked.flow is not None:
+            self._flow = (_grid(self.baked, "fx", self.baked.flow[0]),
+                          _grid(self.baked, "fy", self.baked.flow[1]))
+        ang = [2.0 * math.pi * i / self.n_rays for i in range(self.n_rays)]
+        self._ray_cs = np.array([sincos(a)[::-1] for a in ang])        # (cos, sin) per ray
+
+        kind = self.body.kind
+        if actions == "native":
+            self.action_space = spaces.Box(-1.0, 1.0, (NATIVE_DIM[kind],), np.float32)
+        else:
+            self.action_space = spaces.Discrete(len(DISCRETE[kind]))
+        if obs_mode == "lidar":
+            n = self.n_rays
+            low = np.r_[np.zeros(n), np.full(3, -np.inf), 0.0, -1.0].astype(np.float32)
+            high = np.r_[np.full(n, self.lidar_range), np.full(3, np.inf),
+                         self.levels - 1, np.inf].astype(np.float32)
+            self.observation_space = spaces.Box(low, high, dtype=np.float32)
+        elif obs_mode == "vector":
+            low = np.array([0, 0, -1, -1, -np.inf, -np.inf, -np.inf, 0, -1], np.float32)
+            high = np.array([self.baked.w, self.baked.h, 1, 1, np.inf, np.inf, np.inf,
+                             self.levels - 1, np.inf], np.float32)
+            self.observation_space = spaces.Box(low, high, dtype=np.float32)
+        else:
+            self.observation_space = spaces.Box(0, 255, (RGB_SIZE, RGB_SIZE, 3), np.uint8)
+        self._state = None
+
+    # -- layers ---------------------------------------------------------------------
+
+    def _layer(self):
+        return self.baked.phases[self.phase][self.level]
+
+    def _wall(self, phase=None, level=None):
+        p = self.phase if phase is None else phase
+        lv = self.level if level is None else level
+        return _grid(self.baked, ("wall", p, lv), self.baked.phases[p][lv].wall)
+
+    def _hazard(self):
+        hz = self.baked.phases[self.phase][0].hazard
+        return None if hz is None or self.level else _grid(self.baked, ("hz", self.phase), hz)
+
+    # -- gym API --------------------------------------------------------------------
+
+    def reset(self, *, seed=None, options=None):
+        super().reset(seed=seed)
+        x, y, th = self.v.start
+        self._state = self.sim.reset_state(x, y, th)
+        self.level, self.phase, self.steps = 0, 0, 0
+        self._in_portal = self._near_portal(x, y)
+        self.found = [False] * len(self.v.goals)
+        self.contacts, self.taut, self.hazard = 0, False, False
+        self.rope = None
+        if self.v.tether is not None:
+            t = self.v.tether
+            self.rope = Rope(self.baked.rope, bake_mod.RES, t.anchor, t.length, bake_mod.ROPE_CLEAR)
+            self.rope.lay(list(t.path))
+        self._visited = [np.zeros(c.shape, bool) for c in self.baked.cover]
+        self._cover_total = int(sum(c.sum() for c in self.baked.cover))
+        self._visit()
+        self.trail = [(x, y)]
+        return self._obs(), self._info()
+
+    def step(self, action):
+        if self._state is None:
+            raise RuntimeError("call reset() before step()")
+        act = self._native(action)
+        x0, y0 = self._state[0], self._state[1]
+        st, self.contacts = self.sim.step(self._state, act, self._wall(), self._flow)
+        self.steps += 1
+        self.taut = False
+        if self.rope is not None:
+            self.rope.move((x0, y0), (st[0], st[1]))
+            x, y, vx, vy, self.taut = self.rope.constrain(st[0], st[1], st[3], st[4])
+            if self.taut:
+                x, y, vx, vy, hit = self.sim.contact(x, y, vx, vy, self._wall())
+                st[0], st[1], st[3], st[4] = x, y, vx, vy
+        if self.v.phases:
+            phase = min(int(self.steps * SUBSTEPS * DT / self.v.phase_time + 1e-9),
+                        len(self.v.phases) - 1)
+            if phase != self.phase:
+                self.phase = phase
+                x, y, vx, vy, _ = self.sim.contact(st[0], st[1], st[3], st[4], self._wall())
+                st[0], st[1], st[3], st[4] = x, y, vx, vy
+        self._state = st
+        self._portal()
+        self.trail.append((st[0], st[1]))
+
+        reward, terminated = 0.0, False
+        hz = self._hazard()
+        if hz is not None and hz.sample(st[0], st[1]) < self.body.r:
+            self.hazard, terminated = True, True
+        new_cells = self._visit()
+        if not terminated:
+            new_goals = self._goals()
+            if self.reward_mode == "sparse":
+                reward = float(new_goals)
+                terminated = all(self.found)
+            elif self.reward_mode == "coverage":
+                reward = float(new_cells)
+        truncated = self.steps >= self.max_steps and not terminated
+        return self._obs(), reward, terminated, truncated, self._info()
+
+    # -- mechanics ------------------------------------------------------------------
+
+    def _native(self, action):
+        kind = self.body.kind
+        if self.action_mode == "discrete":
+            return [float(a) for a in DISCRETE[kind][int(action)]]
+        a = np.asarray(action, np.float64).reshape(-1)
+        if a.shape != (NATIVE_DIM[kind],):
+            raise ValueError(f"expected an action of shape ({NATIVE_DIM[kind]},), got {a.shape}")
+        return [min(max(float(c), -1.0), 1.0) for c in a]
+
+    def _near_portal(self, x, y, radius=PORTAL_R):
+        return any((x - px) ** 2 + (y - py) ** 2 <= radius * radius
+                   for px, py in self.v.portals)
+
+    def _portal(self):
+        """Switch level once per portal visit, at the first point within
+        ``PORTAL_R`` where the body fits on the other level."""
+        if self.levels < 2:
+            return
+        x, y = self._state[0], self._state[1]
+        if self._in_portal:
+            self._in_portal = self._near_portal(x, y, PORTAL_EXIT)
+            return
+        if self._near_portal(x, y):
+            other = 1 - self.level
+            if self._wall(level=other).sample(x, y) > self.body.r:
+                self.level = other
+                self._state[3] = self._state[4] = 0.0
+                self._in_portal = True
+
+    def _goals(self):
+        x, y = self._state[0], self._state[1]
+        layers = list(self.v.goal_layers) + [0] * (len(self.v.goals) - len(self.v.goal_layers))
+        tol2 = self.v.goal_tol * self.v.goal_tol
+        new = 0
+        for i, ((gx, gy), gl) in enumerate(zip(self.v.goals, layers)):
+            if self.found[i] or min(gl, self.levels - 1) != self.level:
+                continue
+            dx = gx - x
+            if self.baked.wrap:
+                dx -= self.baked.w * math.floor(dx / self.baked.w + 0.5)
+            if dx * dx + (gy - y) ** 2 <= tol2:
+                self.found[i] = True
+                new += 1
+        return new
+
+    def _visit(self):
+        k = bake_mod.RES * bake_mod.COVER_CELLS
+        cover = self.baked.cover[self.level]
+        i = min(int(self._state[1] / k), cover.shape[0] - 1)
+        j = min(int(self._state[0] / k), cover.shape[1] - 1)
+        seen = self._visited[self.level]
+        if cover[i, j] and not seen[i, j]:
+            seen[i, j] = True
+            return 1
+        return 0
+
+    def tether_slack(self):
+        if self.rope is None:
+            return -1.0
+        return self.rope.L - self.rope.length((self._state[0], self._state[1]))
+
+    # -- observations ----------------------------------------------------------------
+
+    def lidar(self):
+        """Ranges (m) along the rays, by sphere tracing the sense grid."""
+        x, y, th = self._state[0], self._state[1], self._state[2]
+        s, c = sincos(th)
+        dx = self._ray_cs[:, 0] * c - self._ray_cs[:, 1] * s
+        dy = self._ray_cs[:, 0] * s + self._ray_cs[:, 1] * c
+        sense = self._layer().sense
+        res = bake_mod.RES
+        Hc, Wc = sense.shape
+        rng = self.lidar_range
+        tmax = np.full(self.n_rays, rng)
+        if not self.baked.wrap:
+            with np.errstate(divide="ignore"):
+                tx = np.where(dx > 0, (self.baked.w - x) / dx, np.where(dx < 0, -x / dx, np.inf))
+            tmax = np.minimum(tmax, tx)
+        with np.errstate(divide="ignore"):
+            ty = np.where(dy > 0, (self.baked.h - y) / dy, np.where(dy < 0, -y / dy, np.inf))
+        tmax = np.maximum(np.minimum(tmax, ty), 0.0)
+        t = np.zeros(self.n_rays)
+        live = np.ones(self.n_rays, bool)
+        for _ in range(96):
+            px, py = x + t * dx, y + t * dy
+            ix = (px / res).astype(np.int64)
+            ix = ix % Wc if self.baked.wrap else np.clip(ix, 0, Wc - 1)
+            iy = np.clip((py / res).astype(np.int64), 0, Hc - 1)
+            d = sense[iy, ix]
+            hit = d < res
+            live &= ~hit & (t < tmax)
+            if not live.any():
+                break
+            t = np.where(live, t + np.maximum(d - res, 0.5 * res), t)
+        return np.minimum(t, tmax)
+
+    def _obs(self):
+        x, y, th, vx, vy, w, _ = self._state
+        level = float(self.level)
+        slack = self.tether_slack()
+        if self.obs_mode == "rgb":
+            return self._rgb_crop()
+        s, c = sincos(th)
+        if self.obs_mode == "vector":
+            return np.array([x, y, c, s, vx, vy, w, level, slack], np.float32)
+        u, v = c * vx + s * vy, -s * vx + c * vy
+        return np.r_[self.lidar(), u, v, w, level, slack].astype(np.float32)
+
+    def _info(self):
+        x, y, th = self._state[0], self._state[1], self._state[2]
+        return {
+            "position": (x, y), "heading": th, "level": self.level, "phase": self.phase,
+            "steps": self.steps, "contact": self.contacts, "hazard": self.hazard,
+            "goals_found": int(sum(self.found)), "goals": len(self.found),
+            "coverage": sum(int(m.sum()) for m in self._visited) / max(1, self._cover_total),
+            "tether_slack": self.tether_slack(), "tether_taut": self.taut,
+            "physics_backend": self.physics,
+        }
+
+    # -- rendering --------------------------------------------------------------------
+
+    def _paint(self, px, py):
+        """Colours of world points (arrays) on the body's current layer."""
+        layer = self._layer()
+        res = bake_mod.RES
+        Hc, Wc = layer.wall.shape
+        ix = (px / res).astype(np.int64)
+        ix = ix % Wc if self.baked.wrap else ix
+        iy = (py / res).astype(np.int64)
+        inside = (iy >= 0) & (iy < Hc) & (ix >= 0) & (ix < Wc)
+        ixc, iyc = np.clip(ix, 0, Wc - 1), np.clip(iy, 0, Hc - 1)
+        img = np.empty(px.shape + (3,), np.uint8)
+        img[:] = _COL["wall"]
+        free = inside & (layer.wall[iyc, ixc] > 0)
+        img[free] = _COL["free"]
+        if layer.hazard is not None and self.level == 0:
+            img[inside & (layer.hazard[iyc, ixc] < 0)] = _COL["hazard"]
+        layers = list(self.v.goal_layers) + [0] * (len(self.v.goals) - len(self.v.goal_layers))
+        for (gx, gy), gl, f in zip(self.v.goals, layers, self.found):
+            if min(gl, self.levels - 1) == self.level:
+                g = (px - gx) ** 2 + (py - gy) ** 2 <= self.v.goal_tol ** 2
+                img[g] = _COL["found" if f else "goal"]
+        return img
+
+    def _rgb_crop(self):
+        x, y = self._state[0], self._state[1]
+        k = (np.arange(RGB_SIZE) + 0.5 - RGB_SIZE / 2) / RGB_PPM
+        py, px = np.meshgrid(y + k, x + k, indexing="ij")
+        img = self._paint(px, py)
+        body = (px - x) ** 2 + (py - y) ** 2 <= self.body.r ** 2
+        img[body] = _COL["body"]
+        return img
+
+    def render(self):
+        if self.render_mode != "rgb_array" or self._state is None:
+            return None
+        ppm = 40.0
+        Wp, Hp = int(self.baked.w * ppm), int(self.baked.h * ppm)
+        py, px = np.meshgrid((np.arange(Hp) + 0.5) / ppm, (np.arange(Wp) + 0.5) / ppm,
+                             indexing="ij")
+        img = self._paint(px, py)
+        for tx, ty in self.trail[::2]:
+            i, j = int(ty * ppm), int(tx * ppm)
+            img[max(0, i - 1):i + 1, max(0, j - 1):j + 1] = _COL["trail"]
+        if self.rope is not None:
+            pts = list(self.rope.verts) + [(self._state[0], self._state[1])]
+            for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
+                n = max(2, int(math.sqrt((bx - ax) ** 2 + (by - ay) ** 2) * ppm))
+                t = np.linspace(0, 1, n)
+                ii = np.clip(((ay + t * (by - ay)) * ppm).astype(int), 0, Hp - 1)
+                jj = np.clip(((ax + t * (bx - ax)) * ppm).astype(int), 0, Wp - 1)
+                img[ii, jj] = _COL["rope"]
+        x, y, th = self._state[0], self._state[1], self._state[2]
+        body = (px - x) ** 2 + (py - y) ** 2 <= self.body.r ** 2
+        img[body] = _COL["body"]
+        s, c = sincos(th)
+        t = np.linspace(0, self.body.r * 1.6, 12)
+        ii = np.clip(((y + t * s) * ppm).astype(int), 0, Hp - 1)
+        jj = np.clip(((x + t * c) * ppm).astype(int), 0, Wp - 1)
+        img[ii, jj] = (255, 255, 255)
+        return img

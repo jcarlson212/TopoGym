@@ -32,7 +32,7 @@ EXPECTED = {
     "LavaStubs4": {"rover": (1, 1, 0, 0), "hopper": (1, 1, 0, 0)},
     "LavaPits": {"rover": (1, 1, 1, 0), "hopper": (1, 1, 1, 0)},
     "LavaLevels2": {"rover": (1, 1, 0, 0), "hopper": (1, 1, 0, 0)},
-    "CraterRims": {"rover": (1, 1, 3, 0), "hopper": (1, 1, 0, 0)},
+    "CraterRims": {"rover": (1, 1, 2, 0), "hopper": (1, 1, 0, 0)},
     "MineGrid4": {"robot": (1, 1, 4, 0), "truck": (1, 1, 4, 0)},
     "MineRaise": {"robot": (1, 1, 0, 0), "truck": (0, 1, 0, 1)},
     "MineCollapse3": {"robot": (1, 1, 0, 3), "truck": (0, 1, 0, 4)},
@@ -45,11 +45,11 @@ EXPECTED = {
     "IceTether": {"rov": (1, 1, 3, 0)},
     "IceDrift": {"auv": (1, 1, 2, 0), "rov": (1, 1, 2, 0)},
     "IceRidgeGaps": {"auv": (1, 1, 1, 0), "rov": (1, 1, 3, 0)},
-    "RubbleVoids": {"quad": (1, 1, 16, 0), "fixedwing": (1, 1, 13, 0)},
+    "RubbleVoids": {"quad": (1, 1, 16, 0), "fixedwing": (1, 1, 11, 0)},
     "RubbleThermal3": {"quad": (1, 1, 13, 0), "fixedwing": (1, 1, 12, 0)},
     "RubbleWind": {"quad": (1, 1, 8, 0), "fixedwing": (1, 1, 8, 0)},
-    "ForestCorridor": {"quad": (1, 1, 3, 0), "fixedwing": (1, 1, 1, 0)},
-    "Courtyard": {"quad": (1, 1, 2, 0), "fixedwing": (0, 1, 2, 1)},
+    "ForestCorridor": {"quad": (1, 1, 2, 0), "fixedwing": (1, 1, 0, 0)},
+    "Courtyard": {"quad": (1, 1, 2, 0), "fixedwing": (0, 1, 1, 1)},
     "CityBlocks6": {"quad": (3, 3, 6, 0), "fixedwing": (3, 3, 6, 0)},
     "CatwalkRing2": {"scout": (2, 2, 2, 0), "drone": (2, 2, 2, 0)},
     "CatwalkSpur": {"scout": (1, 1, 0, 0), "drone": (1, 1, 2, 0)},
@@ -187,6 +187,19 @@ def test_tether_binds_with_margin(name):
     r = C.tether(V.variant(name))
     tol = 0.04 * r["L"]
     assert r["start_margin"] > tol and r["reach_margin"] > tol and r["binds_margin"] > tol
+
+
+@pytest.mark.parametrize("name", ["MineTether", "IceTether"])
+def test_tether_is_laid_on_a_drivable_path(name):
+    """The body laid the tether, so its path keeps clear of the walls."""
+    v = V.variant(name)
+    b = v.bodies[0]
+    clear, _, _ = C.clearance(v, b)
+    for a, c in zip(v.tether.path[:-1], v.tether.path[1:]):
+        t = np.linspace(0, 1, 400)
+        px, py = a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])
+        assert clear[(py / C.RES).astype(int), (px / C.RES).astype(int)].min() > b.r, (a, c)
+    assert tuple(v.tether.path[-1]) == tuple(v.start[:2])
 
 
 def test_tether_detour_round_a_wall():

@@ -18,7 +18,7 @@ holds with margin (see ``certify.margin``).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cache
 from typing import Callable
 
@@ -77,6 +77,7 @@ class Variant:
     portals: list = field(default_factory=list)  # (x, y) where the levels connect
     tether: Tether | None = None
     phases: list = field(default_factory=list)   # DY: world.shapes per phase, in order
+    phase_time: float = 0.0                      # DY: seconds per phase; the last one stays
     flow: Callable | None = None                 # current or wind (x, y) -> (fx, fy), m/s
 
     def body(self, name: str) -> Body:
@@ -234,9 +235,9 @@ def lava():
 
     # L6 craters on the surface: rims are walls for the rover; the hopper clears them
     w = World(W, H)
-    for cx, cy, r, gap in [(3.4, 4.5, 2.0, 0.6), (9.6, 3.0, 1.6, 2.2), (10.0, 7.0, 1.2, 4.0)]:
+    for cx, cy, r, gap in [(3.4, 4.5, 2.0, 0.6), (9.6, 3.0, 1.6, 2.2), (10.0, 6.6, 1.2, 4.0)]:
         w.shapes.append(ring_gate(cx, cy, r, 0.22, gap, 0.45))
-    hopper = Body("hopper", B.HOPPER.r, footprint=lambda d, px, py: np.maximum(d, 0.5))
+    hopper = replace(B.HOPPER, footprint=lambda d, px, py: np.maximum(d, 0.5))
     out.append(Variant("lava", "CraterRims", (EB, NE), w, [B.ROVER, hopper], (6.5, 8.0, -1.2),
                        [(3.4, 4.5)]))
     return out
@@ -248,9 +249,9 @@ def lava():
 
 MINE_BODIES = [B.ROBOT, B.TRUCK]
 
-#: The room-and-pillar tether as laid at the start, anchor first.
-MINE_TETHER = ((0.6, 4.5), (1.6, 3.4), (3.3, 3.4), (5.5, 3.4), (6.6, 5.6), (8.8, 5.6),
-               (9.9, 3.4))
+#: The room-and-pillar tether as laid at the start, anchor first (a drivable path).
+MINE_TETHER = ((0.6, 4.5), (1.6, 3.4), (3.3, 3.4), (5.5, 3.4), (5.5, 5.6), (8.8, 5.6),
+               (9.9, 5.6), (9.9, 3.4))
 
 
 def _mine_world(drifts, rubble=()):
@@ -292,7 +293,7 @@ def mine():
         for y in (2.25, 4.5, 6.75):
             w.shapes.append(_box(x, y, 0.55, 0.45))
     out.append(Variant("mine", "MineTether", (TH, LP), w, MINE_BODIES[:1], (9.9, 3.4, -1.2),
-                       [(12.0, 8.0)], tether=Tether(13.0, MINE_TETHER[0], MINE_TETHER)))
+                       [(12.0, 1.0)], tether=Tether(13.25, MINE_TETHER[0], MINE_TETHER)))
 
     # M5 levels: two levels drawn over each other, joined by a ramp at each end
     drifts = [capsule(0.8, 3.0, 13.2, 3.0, 0.7), capsule(0.8, 3.0, 0.8, 6.0, 0.7),
@@ -325,7 +326,8 @@ def mine():
 ICE_BODIES = [B.AUV, B.ROV]
 
 #: The under-ice tether as laid at the start, launch hole first.
-ICE_TETHER = ((1.0, 1.0), (3.2, 2.8), (6.2, 3.4), (7.4, 4.8), (11.2, 5.0), (12.2, 3.0))
+ICE_TETHER = ((1.0, 1.0), (3.2, 2.8), (4.6, 2.5), (6.2, 3.4), (7.4, 4.8), (11.2, 5.0),
+              (12.2, 3.0))
 
 
 def _ice_world():
@@ -380,7 +382,7 @@ def underice():
               [keel_cavity(8.0, 4.5, 2.4, 14, ent_ang=3 * np.pi / 4)] + rest,
               [keel_cavity(8.0, 4.5, 2.4, 14, open_=False)] + rest]
     out.append(Variant("underice", "IceDrift", (DY, CH), w, ICE_BODIES, (4.4, 4.5, 0.0),
-                       [(8.0, 4.5)], phases=phases))
+                       [(8.0, 4.5)], phases=phases, phase_time=30.0))
 
     # I6 a pressure ridge with gaps of 0.51, 0.52, 0.85 and 0.95 m: the ROV (0.44 m)
     # fits all four, the AUV (0.6 m) only the last two; the end keels run past
@@ -471,11 +473,11 @@ def _plant(name, props, walks, solids, gauges, start, levels=None):
     w = World(W, H, border=False)
     walk_d = lambda px, py: np.minimum.reduce([f(px, py) for f in walks])  # noqa: E731
     w.shapes += solids
-    scout = Body("scout", B.SCOUT.r, footprint=lambda d, px, py: np.minimum(d, -walk_d(px, py)))
+    scout = replace(B.SCOUT, footprint=lambda d, px, py: np.minimum(d, -walk_d(px, py)))
     v = Variant("plant", name, props, w, [scout, B.DRONE], start, list(gauges))
     if levels is not None:
         v.level2 = lambda px, py: -levels(px, py)
-        v.portals = [(1.3, 7.2), (12.7, 7.2)]
+        v.portals = [(1.3, 7.6), (12.7, 7.6)]
         v.goal_layers = (1,)
     return v
 
@@ -499,7 +501,7 @@ def plant():
                [_disc(12.8, 2.6, 0.9), _box(5.0, 3.0, 3.0, 1.2)],
                [(8.6, 1.4)], (1.4, 7.4, 0.0)),
         _plant("CatwalkLevels2", (LV,),
-               [_walk(7.0, 2.4, 6.0, 0.4), _walk(1.3, 4.5, 0.4, 2.4), _walk(12.7, 4.5, 0.4, 2.4)],
+               [_walk(7.0, 2.4, 6.0, 0.4), _walk(1.3, 5.0, 0.4, 2.9), _walk(12.7, 5.0, 0.4, 2.9)],
                [_disc(7.0, 5.0, 1.2)], [(7.0, 7.6)], (3.0, 2.4, 0.0),
                levels=_box(7.0, 7.6, 6.1, 0.4)),
         _plant("CatwalkDecoys3", (DC,),

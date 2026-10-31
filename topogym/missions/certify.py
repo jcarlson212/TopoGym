@@ -8,6 +8,8 @@
     distance transform of the occupancy, never an SDF magnitude. With a
     second level, each level is labelled separately and portals join
     them: beta1 = sum of per-level beta1 + (portal edges - components + 1).
+    A portal joins two components when some cell within ``PORTAL_R`` of
+    it is free on both levels (the env switches level there).
 ``euler_b1``
     An independent beta1: the Euler characteristic V - E + F of the
     reachable cells (no GUDHI). Must equal ``reach``'s beta1 on
@@ -30,8 +32,10 @@
     Taut-tether lengths in the universal cover of the tether's free
     space (shortest paths over (cell, reduced crossing word)). The goal
     is reachable with tether L iff L >= ``d_min``; the tether forces
-    unwinding iff L < ``naive`` (the class the body ends in if it just
-    drives its shortest path); the start is legal iff L >= ``taut0``.
+    unwinding iff L < ``naive``, the shortest tether over the classes the
+    body ends in by driving any near-shortest route (within 15% of the
+    shortest; two near-tied routes can leave the tether in different
+    classes); the start is legal iff L >= ``taut0``.
 ``directed``
     Travel time A -> B against B -> A in the variant's flow field, with
     still-water speed U: ground speed along e is f.e + sqrt(U^2 -
@@ -52,6 +56,8 @@ from topogym.missions.grid import edt, grid_points, label
 
 RES = 0.05
 MIN_POCKET = 0.5
+#: A body within this distance (m) of a portal, free on both levels, can switch level.
+PORTAL_R = 0.35
 #: The margin rule: the certificate holds over r * [MARGIN_LO, MARGIN_HI].
 MARGIN_LO, MARGIN_HI = 0.9, 1.1
 
@@ -72,13 +78,44 @@ def signed(v, body, res=RES, world=None):
     return d, xs, ys
 
 
+def edge_clearance(w, shape, res=RES):
+    """Clearance (m) to a bordered world's map edge, as if a ring of
+    occupied cells lay just outside the raster (no cell centre sits on
+    the edge, so the raster alone never sees the border wall)."""
+    Hc, Wc = shape
+    out = np.full(shape, np.inf)
+    if not w.border:
+        return out
+    rows = np.arange(Hc)[:, None]
+    out = np.minimum(out, np.minimum(rows + 1, Hc - rows) * res)
+    if not w.wrap[0]:
+        cols = np.arange(Wc)[None, :]
+        out = np.minimum(out, np.minimum(cols + 1, Wc - cols) * res)
+    return out
+
+
 def clearance(v, body, res=RES, world=None):
-    """Exact clearance (m) for ``body``, with grid coordinates."""
+    """Exact clearance (m) for ``body``, with grid coordinates. A bordered
+    world's map edge is a wall."""
+    w = world or v.world
     d, xs, ys = signed(v, body, res, world)
-    return edt(d >= 0, wrap=(world or v.world).wrap[0], res=res), xs, ys
+    clear = np.minimum(edt(d >= 0, wrap=w.wrap[0], res=res), edge_clearance(w, d.shape, res))
+    return clear, xs, ys
 
 
 # -- reach ----------------------------------------------------------------------
+
+
+def _portal_links(v, labs, xs, ys):
+    """``[((0, a), (1, b))]``: component pairs joined at a portal (one
+    edge per portal and pair), from cells within ``PORTAL_R`` free on both."""
+    out = []
+    for px, py in v.portals:
+        near = (xs - px) ** 2 + (ys - py) ** 2 <= PORTAL_R * PORTAL_R
+        both = near & (labs[0] > 0) & (labs[1] > 0)
+        for a, b in sorted(set(zip(labs[0][both].tolist(), labs[1][both].tolist()))):
+            out.append(((0, a), (1, b)))
+    return out
 
 
 def _cubical_b1(mask, wrap):
@@ -115,12 +152,9 @@ def reach(v, body, res=RES, min_pocket=MIN_POCKET, world=None):
             return None
         return (layer, int(labs[layer][yy[k], xx[k]]))
 
-    edges = []
-    for px, py in (v.portals if len(layers) > 1 else ()):
-        a, b = node(0, px, py, 0.8), node(1, px, py, 0.8)
-        if a and b:
-            edges.append((a, b))
-            parent[find(a)] = find(b)
+    edges = _portal_links(v, labs, xs, ys) if len(layers) > 1 else []
+    for a, b in edges:
+        parent[find(a)] = find(b)
     home = node(0, v.start[0], v.start[1], 1.0)
     sizes = {(li, c): int(n) for li, lab in enumerate(labs)
              for c, n in enumerate(np.bincount(lab.ravel())) if c and n}
@@ -141,6 +175,40 @@ def reach(v, body, res=RES, min_pocket=MIN_POCKET, world=None):
     b1 += sum(1 for a, _ in edges if find(a) == root) - len(mine) + 1
     pockets = sum(1 for c, n in sizes.items() if find(c) != root and n * res * res >= min_pocket)
     return reached, len(v.goals), b1, pockets
+
+
+def reachable(v, body, res=RES, world=None):
+    """The reachable free space per level (a list of bool masks), joined
+    at portals exactly as in ``reach``; all False if the body cannot start."""
+    w = world or v.world
+    wrap = w.wrap[0]
+    clear, xs, ys = clearance(v, body, res, world)
+    layers = [clear > body.r]
+    if v.level2 is not None and body.levels:
+        layers.append(edt(v.level2(xs, ys) >= 0, wrap=wrap, res=res) > body.r)
+    labs = [label(free, wrap=wrap)[0] for free in layers]
+
+    def node(layer, x, y, tol):
+        yy, xx = np.nonzero(labs[layer])
+        if not len(yy):
+            return None
+        k = np.argmin((xs[yy, xx] - x) ** 2 + (ys[yy, xx] - y) ** 2)
+        if math.hypot(xs[yy[k], xx[k]] - x, ys[yy[k], xx[k]] - y) > tol:
+            return None
+        return (layer, int(labs[layer][yy[k], xx[k]]))
+
+    home = node(0, v.start[0], v.start[1], 1.0)
+    if home is None:
+        return [np.zeros(lab.shape, bool) for lab in labs]
+    links = _portal_links(v, labs, xs, ys) if len(layers) > 1 else []
+    mine, grew = {home}, True
+    while grew:  # portals join components across levels until nothing new joins
+        grew = False
+        for a, b in links:
+            if (a in mine) != (b in mine):
+                mine |= {a, b}
+                grew = True
+    return [np.isin(lab, [c for l_, c in mine if l_ == li]) for li, lab in enumerate(labs)]
 
 
 # -- independent beta1 -------------------------------------------------------------
@@ -489,24 +557,83 @@ def _cover_astar(free, cuts, dirn, anchor, target, word, res, bound=60.0):
     return None
 
 
+#: Routes within this factor of the shortest body route count as "naive".
+NEAR_SHORTEST = 1.15
+#: Spacing (m) of the via points that enumerate near-shortest routes.
+VIA_STEP = 1.1
+
+
+def _tree(free, src, res):
+    """16-connected shortest-path tree from ``src``: (dist, prev) by cell."""
+    Hc, Wc = free.shape
+    s = _cell(src[0], src[1], res)
+    dist, prev, pq = {s: 0.0}, {}, [(0.0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]:
+            continue
+        for dy, dx in _MOVES:
+            y, x = u[0] + dy, u[1] + dx
+            if 0 <= y < Hc and 0 <= x < Wc and free[y, x]:
+                nd = d + res * math.hypot(dy, dx)
+                if nd < dist.get((y, x), 1e18):
+                    dist[(y, x)], prev[(y, x)] = nd, u
+                    heapq.heappush(pq, (nd, (y, x)))
+    return dist, prev
+
+
+def _branch(prev, c, res):
+    out = [c]
+    while out[-1] in prev:
+        out.append(prev[out[-1]])
+    return [((q[1] + .5) * res, (q[0] + .5) * res) for q in out]   # c back to the root
+
+
+def route_words(v, body, h0, cuts, dirn, res=0.1):
+    """The tether classes a body ends in by driving any near-shortest route
+    start -> first goal: shortest paths through via points on a
+    ``VIA_STEP`` lattice, kept if within ``NEAR_SHORTEST`` of the shortest."""
+    clear, _, _ = clearance(v, body, res)
+    free = clear > body.r
+    goal = v.goals[0]
+    ds, ps = _tree(free, v.start[:2], res)
+    dg, pg = _tree(free, goal, res)
+    g = _cell(goal[0], goal[1], res)
+    if g not in ds:
+        return set()
+    words = set()
+    w = v.world
+    for vy in np.arange(VIA_STEP / 2, w.h, VIA_STEP):
+        for vx in np.arange(VIA_STEP / 2, w.w, VIA_STEP):
+            c = _cell(vx, vy, res)
+            if c in ds and c in dg and ds[c] + dg[c] <= NEAR_SHORTEST * ds[g]:
+                pts = _branch(ps, c, res)[::-1] + _branch(pg, c, res)[1:]
+                words.add(_push(h0, _word(pts, cuts, dirn)))
+    words.add(_push(h0, _word(_branch(ps, g, res)[::-1], cuts, dirn)))
+    return words
+
+
 def tether(v, body=None, res=RES):
-    """Tether lengths (m) for the variant's first goal; see the module docstring.
-    ``ok`` requires every margin (start, reach, binds) to exceed ``tol``."""
+    """Tether lengths (m) for the variant's first goal; see the module
+    docstring. ``naive`` is the shortest taut tether over every class a
+    near-shortest route ends in (``naive_classes`` of them), so the tether
+    binds whichever of those routes the body drives."""
     t = v.tether
     body = body or v.bodies[0]
     world = v.world
     xs, ys = grid_points(world.w, world.h, res)
     clear = edt(world.sdf(xs, ys) >= 0, wrap=world.wrap[0], res=res)
-    tfree, rfree = clear > 0.02, clear > body.r            # the tether is thin
+    tfree = clear > 0.02                                    # the tether is thin
     cuts, dirn = _ray_cuts(world)
     goal = v.goals[0]
     _, d_min = _grid_path(tfree, t.anchor, goal, res)
     h0 = _word(list(t.path), cuts, dirn)
-    path, _ = _grid_path(rfree, v.start[:2], goal, res)
-    naive_w = _push(h0, _word(path, cuts, dirn)) if path else None
     taut0 = _cover_astar(tfree, cuts, dirn, t.anchor, v.start[:2], h0, res)
-    naive = _cover_astar(tfree, cuts, dirn, t.anchor, goal, naive_w, res) if path else None
-    return dict(L=t.length, taut0=taut0, d_min=d_min, naive=naive,
+    words = route_words(v, body, h0, cuts, dirn)
+    lengths = [_cover_astar(tfree, cuts, dirn, t.anchor, goal, w, res) for w in sorted(words)]
+    lengths = [x for x in lengths if x is not None]
+    naive = min(lengths) if lengths else None
+    return dict(L=t.length, taut0=taut0, d_min=d_min, naive=naive, naive_classes=len(words),
                 start_margin=None if taut0 is None else t.length - taut0,
                 reach_margin=None if d_min is None else t.length - d_min,
                 binds_margin=None if naive is None else naive - t.length)
