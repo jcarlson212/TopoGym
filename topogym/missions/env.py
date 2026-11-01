@@ -119,6 +119,10 @@ class MissionEnv(gym.Env):
         self.max_steps = max_steps or HORIZON.get(self.v.mission, DEFAULT_HORIZON)
         self.render_mode = render_mode
         self.levels = len(self.baked.phases[0])
+        if hasattr(self.sim, "bind"):    # backends that build their own model of the walls
+            self.sim.bind(self.baked, {(p, lv): self._wall(p, lv)
+                                       for p in range(len(self.baked.phases))
+                                       for lv in range(self.levels)})
         self._flow = None
         if self.baked.flow is not None:
             self._flow = (_grid(self.baked, "fx", self.baked.flow[0]),

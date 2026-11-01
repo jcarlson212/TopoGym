@@ -14,7 +14,7 @@ from __future__ import annotations
 from topogym.missions.physics.ref import RefBackend
 
 #: backend name -> the extra that installs it (None: always available).
-BACKENDS = {"ref": None}
+BACKENDS = {"ref": None, "jax": "jax", "mujoco": "mujoco"}
 
 
 def backend(name: str):
@@ -23,4 +23,11 @@ def backend(name: str):
         raise ValueError(f"unknown physics backend {name!r}; expected one of {sorted(BACKENDS)}")
     if name == "ref":
         return RefBackend
-    raise ImportError(f'physics={name!r} needs pip install "topogym[{BACKENDS[name]}]"')
+    try:
+        if name == "jax":
+            from topogym.missions.physics.jax_backend import JaxBackend as cls
+        else:
+            from topogym.missions.physics.mujoco_backend import MujocoBackend as cls
+    except ImportError as e:
+        raise ImportError(f'physics={name!r} needs pip install "topogym[{BACKENDS[name]}]"') from e
+    return cls

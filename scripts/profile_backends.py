@@ -44,10 +44,15 @@ def _rate(env, n, seed=0):
 def single(steps):
     from topogym.missions import bake as bake_mod
     from topogym.missions.env import MissionEnv
-    from topogym.missions.physics import BACKENDS
+    from topogym.missions.physics import BACKENDS, backend
 
     rows = []
     for physics in BACKENDS:
+        try:
+            backend(physics)
+        except ImportError:
+            print(f"{physics}: extra not installed, skipped", flush=True)
+            continue
         for name, body in PAIRS:
             bake_mod.bake.cache_clear()
             t = time.perf_counter()

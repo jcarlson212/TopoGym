@@ -29,6 +29,7 @@ from topogym.missions import bodies as B
 from topogym.missions import certify as C
 from topogym.missions import variants as V
 from topogym.missions.env import DISCRETE, MissionEnv
+from topogym.missions.physics import BACKENDS, backend
 from topogym.missions.physics.ref import Grid, RefBackend, sincos, wrap_angle
 
 PAIRS = [(v.name, b.name) for v in V.all_variants() for b in v.bodies]
@@ -131,11 +132,24 @@ def test_fixedwing_speed_band_and_turn_radius():
 # -- contact and certified space ------------------------------------------------------
 
 
+def _physics(name):
+    """``name``, skipped where its extra is not installed."""
+    marks = []
+    if name != "ref":
+        try:
+            backend(name)
+        except ImportError:
+            marks = [pytest.mark.skip(reason=f"physics={name!r}: extra not installed")]
+    return pytest.param(name, marks=marks, id=name)
+
+
+@pytest.mark.parametrize("physics", [_physics(p) for p in BACKENDS])
 @pytest.mark.parametrize("name,body", PAIRS)
-def test_random_walk_stays_in_certified_space(name, body):
-    """Random actions for 600 decisions: never inside a wall, never off
-    the certified reachable space (one cell of rasterisation slack)."""
-    env = MissionEnv(name, body)
+def test_random_walk_stays_in_certified_space(name, body, physics):
+    """Random actions for 600 decisions, on every backend: never inside a
+    wall, never off the certified reachable space (one cell of
+    rasterisation slack)."""
+    env = MissionEnv(name, body, physics=physics)
     env.reset(seed=0)
     rng = np.random.default_rng(zlib.crc32((name + body).encode()))
     if not env._layer().reach.any():

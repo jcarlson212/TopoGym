@@ -50,7 +50,7 @@ lists all 70.
 | `obs_mode` | `"lidar"` (default): 64 ranges to the boundary of the body's free space, then body-frame velocity, level and tether slack. `"vector"`: pose, velocity, level, slack. `"rgb"`: a 64×64 top-down crop centred on the body. |
 | `actions` | `"native"` (default): `Box([-1, 1]^k)` per body kind: thrusters `(surge, sway, yaw)`, torpedo and wheels `(surge, yaw)`, fixed-wing `(throttle, turn)`. `"discrete"`: a fixed table of motor primitives. |
 | `reward_mode` | `"sparse"` (default; +1 per goal, ends when all are found), `"coverage"` (+1 per new 0.25 m cell of the certified reachable space), `"none"`. Entering a hazard ends the episode. |
-| `physics` | `"ref"` (default), the reference backend and the benchmark of record. |
+| `physics` | `"ref"` (default), the reference backend and the benchmark of record; `"jax"` or `"mujoco"` with their extras (see [Physics backends](#physics-backends)). |
 | `render_mode` | `"rgb_array"`: the full map, top-down. |
 
 One decision is 0.1 s of physics (six 1/60 s frames). Episodes truncate
@@ -78,6 +78,26 @@ after 2000 decisions (orbital) or 1000 (everything else).
 
 `ref` is plain Python floats with its own trigonometry, so rollouts are
 identical on every platform; `tests/missions/golden.json` freezes them.
+
+## Physics backends
+
+Every backend sees the same mission: levels, portals, phases, hazards,
+the tether, currents and wind, rewards and observations all live in the
+shared env, and a backend only moves the body against the walls. No
+backend lets a body end a frame at clearance `<= r`, so none passes a
+gap its certificate closes.
+
+| `physics` | install | what it is | agreement with `ref` |
+|---|---|---|---|
+| `"ref"` | core | plain Python floats with its own trigonometry; identical on every platform | itself; frozen by golden fixtures |
+| `"jax"` | `pip install "topogym[jax]"` | `ref`'s equations compiled by XLA (float64), vmappable: `env.sim.batch_step(states, actions, wall)` advances thousands of bodies at once | to rounding (1e-9 m over 300 decisions), except the fixed-wing among obstacles (cm); identical events |
+| `"mujoco"` | `pip install "topogym[mujoco]"` | a MuJoCo rigid body against heightfield walls built from the same clearance grid; MuJoCo integrates and resolves contacts | identical in free flight; contacts follow MuJoCo's solver |
+
+Benchmark numbers use `ref`; every episode's `info["physics_backend"]`
+says which ran. On one laptop core, an env steps at roughly 4–9k
+decisions/s with lidar under `ref`, 2–5k under `jax` and `mujoco`, and
+10–30k with vector observations; `jax`'s `batch_step` reaches about a
+million body-steps per second (physics only).
 
 ## Bodies
 
@@ -182,6 +202,5 @@ certified in (x, y, heading), honouring its turning radius.
 
 Preview: the ids, observations and `ref` dynamics are frozen and
 covered by the [compatibility policy](../../COMPATIBILITY.md). Seed
-bands, splits and baseline results are not published yet, and further
-physics backends (JAX, MuJoCo) are planned as optional extras that must
-match `ref`.
+bands (procedurally varied, certified worlds) and splits are not
+published yet.

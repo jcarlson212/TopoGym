@@ -108,6 +108,8 @@ rewards and symbolic observations are identical under both (see
 pip install topogym              # deps: gymnasium, numpy, gudhi
 pip install "topogym[play]"      # + pygame, for keyboard play
 pip install "topogym[export]"    # + pyarrow, for LeRobot-layout episode export
+pip install "topogym[jax]"       # + jax, the vmappable mission physics backend
+pip install "topogym[mujoco]"    # + mujoco, the MuJoCo mission physics backend
 ```
 
 Development: `git clone`, then `pip install -e ".[testing,play,assets]"`.

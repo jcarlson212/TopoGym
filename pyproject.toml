@@ -56,6 +56,10 @@ export = ["pyarrow>=12"]
 video = ["pyarrow>=12", "av>=12"]
 # JPEG frames for the export.
 jpeg = ["pyarrow>=12", "pillow>=9"]
+# 2DContinuousMissions physics backends (``physics="jax"`` / ``"mujoco"``);
+# ``ref`` needs neither. Both are CPU wheels with no asset downloads.
+jax = ["jax>=0.4.30"]
+mujoco = ["mujoco>=3.1"]
 
 [project.urls]
 Homepage = "https://github.com/jcarlson212/TopoGym"

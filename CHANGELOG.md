@@ -3,6 +3,24 @@
 Releases follow [COMPATIBILITY.md](COMPATIBILITY.md): minor versions
 are additive, and no existing id changes behaviour.
 
+## Unreleased
+
+### Added
+
+- **Mission physics backends** `physics="jax"` and `physics="mujoco"`
+  (extras `topogym[jax]`, `topogym[mujoco]`). `jax` is `ref`'s
+  equations compiled by XLA, with `batch_step` for many bodies at once;
+  `mujoco` moves the body as a MuJoCo rigid body against heightfield
+  walls. Both are held to `ref` by conformance tests
+  (`tests/missions/test_backends.py`) and keep every invariant `ref`
+  does; benchmark numbers still use `ref`.
+- `scripts/profile_backends.py` profiles every installed backend.
+
+### Changed
+
+- The mission lidar is 3-4x faster, with bit-identical ranges (golden
+  fixtures unchanged).
+
 ## 0.9.0 (2026-10-31)
 
 2DContinuousMissions, as a preview. Additive: no existing id,
