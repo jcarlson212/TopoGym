@@ -15,7 +15,10 @@ check. Every other changed line makes its file *meaningful*, and a
 meaningful file triggers the checks whose paths it falls under:
 
 - ``tests``: package code, tests, scripts, dependencies, or the CI and
-  hook configuration;
+  hook configuration (except the missions, below);
+- ``missions``: the 2DContinuousMissions code, tests and seed table,
+  which nothing else imports: their own suite, ``tests/missions``
+  (skipped when the full suite runs anyway);
 - ``croissant``: code that can change the registry's metadata (not the
   canonical layer or the baselines), or the metadata files themselves;
 - ``golden``: code that can change env behaviour, or the fixtures.
@@ -46,7 +49,14 @@ import re
 import subprocess
 import sys
 
-CHECKS = ("tests", "croissant", "golden")
+CHECKS = ("tests", "missions", "croissant", "golden")
+
+#: The 2DContinuousMissions slice: only ``tests/missions`` can observe it
+#: (``topogym/__init__.py``, which registers its ids, stays under ``tests``).
+MISSIONS = (
+    "topogym/missions/*", "tests/missions/*", "docs/missions/splits/*",
+    "scripts/generate_mission_seeds.py", "scripts/profile_backends.py",
+)
 
 #: Lines that only carry the version or the release date, per file.
 VERSION_LINES = {
@@ -64,6 +74,7 @@ TRIGGERS = {
         "topogym/*", "tests/*", "scripts/*", "pyproject.toml",
         ".pre-commit-config.yaml", ".github/workflows/ci.yml",
     ),
+    "missions": MISSIONS,
     "croissant": (
         "topogym/*", "scripts/generate_croissant.py", "croissant.json",
         "docs/manifest.csv", "pyproject.toml",
@@ -77,10 +88,12 @@ TRIGGERS = {
 }
 
 #: Meaningful changes here never trigger the check (it cannot observe
-#: them): croissant is generated from the registry, not from the
-#: canonical layer or the baselines.
+#: them): croissant is generated from the gridworld registry, not from
+#: the canonical layer, the baselines or the missions; the missions have
+#: their own suite.
 EXEMPT = {
-    "croissant": ("topogym/canonical/*", "topogym/baselines/*"),
+    "tests": MISSIONS,
+    "croissant": ("topogym/canonical/*", "topogym/baselines/*", "topogym/missions/*"),
 }
 
 #: Changing the gating itself runs every check.
@@ -210,6 +223,9 @@ def main(argv=None) -> int:
                 f.write("\n".join(lines) + "\n")
         print("\n".join(lines))
     if args.need:
+        if args.need == "missions" and result["tests"]:
+            print("change_scope: skipping missions (the full suite covers it)")
+            return 0
         if not result[args.need]:
             why = "version-only change" if result["version_only"] \
                 else "no change it can observe"

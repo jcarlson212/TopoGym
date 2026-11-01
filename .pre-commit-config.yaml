@@ -26,6 +26,14 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      # A change confined to 2DContinuousMissions runs only its own suite
+      # (about 30 s); skipped when the full suite above runs.
+      - id: missions-tests
+        name: missions tests (all must pass)
+        entry: python3 scripts/change_scope.py --staged --need missions -- python3 -m pytest -q -n auto -p no:cacheprovider tests/missions
+        language: system
+        pass_filenames: false
+        always_run: true
       # The benchmark roster decides what a published benchmark *is*, so
       # it gets a must-pass gate of its own: the test-gate above is a
       # ratio (>= 90%), and a single drifted invariant would sail through

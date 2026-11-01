@@ -21,6 +21,7 @@ import io
 import json
 import pathlib
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
@@ -39,9 +40,8 @@ FIELDS = (
 )
 
 
-def _rows() -> list:
-    rows = []
-    entries = (
+def _entries() -> list:
+    return (
         [("GridWorld2D", n, f"TopoGym/{n}-v0")
          for n in registry.REGISTRY]
         + [("Top", f"{n}-50", f"TopoGym/{n}-50-v0")
@@ -49,38 +49,60 @@ def _rows() -> list:
         + [("Texture", n, f"TopoGym/{n}-v0")
            for n in registry.TEXTURE_SCENARIOS]
     )
-    for slice_name, name, env_id in entries:
-        env = gym.make(env_id, seed=REFERENCE_SEED).unwrapped
-        env.reset(seed=0)
-        md = env.topology
-        family = name.rstrip("0123456789").rstrip("-").rstrip(
-            "0123456789"
-        ) or name
-        if slice_name == "GridWorld2D":
-            canonical = registry.canonical_string(
-                registry.get_config(env_id), REFERENCE_SEED
-            )
-        else:
-            canonical = f"TG-{slice_name}-{name}-seed{REFERENCE_SEED}"
-        rows.append({
-            "env_id": env_id,
-            "slice": slice_name,
-            "family": family,
-            "canonical_config": canonical,
-            "reference_seed": REFERENCE_SEED,
-            "size": max(md.size),
-            "horizon": env._max_steps,
-            "optimal_actions": env.optimal_actions() or "",
-            "n_cells": md.n_cells,
-            "n_free_cells": md.n_free_cells,
-            "betti_z2": " ".join(map(str, md.betti_z2)),
-            "betti_z2_sealed": " ".join(map(str, md.betti_z2_sealed)),
-            "homology": "; ".join(
-                f"{k}={v}" for k, v in md.homology.items()
-            ),
-        })
-        env.close()
-    return rows
+
+
+def _row(entry) -> dict:
+    slice_name, name, env_id = entry
+    env = gym.make(env_id, seed=REFERENCE_SEED).unwrapped
+    env.reset(seed=0)
+    md = env.topology
+    family = name.rstrip("0123456789").rstrip("-").rstrip(
+        "0123456789"
+    ) or name
+    if slice_name == "GridWorld2D":
+        canonical = registry.canonical_string(
+            registry.get_config(env_id), REFERENCE_SEED
+        )
+    else:
+        canonical = f"TG-{slice_name}-{name}-seed{REFERENCE_SEED}"
+    row = {
+        "env_id": env_id,
+        "slice": slice_name,
+        "family": family,
+        "canonical_config": canonical,
+        "reference_seed": REFERENCE_SEED,
+        "size": max(md.size),
+        "horizon": env._max_steps,
+        "optimal_actions": env.optimal_actions() or "",
+        "n_cells": md.n_cells,
+        "n_free_cells": md.n_free_cells,
+        "betti_z2": " ".join(map(str, md.betti_z2)),
+        "betti_z2_sealed": " ".join(map(str, md.betti_z2_sealed)),
+        "homology": "; ".join(
+            f"{k}={v}" for k, v in md.homology.items()
+        ),
+    }
+    env.close()
+    return row
+
+
+def _size(entry) -> int:
+    tail = entry[1].rsplit("-", 1)[-1]
+    return int(tail) if tail.isdigit() else 0
+
+
+def _rows() -> list:
+    """One row per pinned id, in registry order. The worlds are built on
+    every core (each row is independent), largest first so the slowest
+    ones do not start last."""
+    entries = _entries()
+    order = sorted(range(len(entries)), key=lambda i: -_size(entries[i]))
+    with ProcessPoolExecutor() as pool:
+        rows = list(pool.map(_row, [entries[i] for i in order], chunksize=1))
+    out = [None] * len(entries)
+    for i, row in zip(order, rows):
+        out[i] = row
+    return out
 
 
 def _field(name: str, dtype: str, description: str,

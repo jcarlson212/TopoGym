@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tests: ${{ steps.scope.outputs.tests }}
+      missions: ${{ steps.scope.outputs.missions }}
       croissant: ${{ steps.scope.outputs.croissant }}
       golden: ${{ steps.scope.outputs.golden }}
     steps:
@@ -52,7 +53,7 @@ jobs:
   backends:
     name: mission physics backends
     needs: scope
-    if: needs.scope.outputs.tests == 'true'
+    if: needs.scope.outputs.tests == 'true' || needs.scope.outputs.missions == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -396,15 +396,68 @@ def test_episode_length_is_predetermined():
     assert env._max_steps == _grid(3)._max_steps
 
 
-def test_every_registry_goal_is_reachable_with_buffer():
+def _route_ids():
+    """``(env_id, standalone family or None)`` for every rostered id whose
+    route the horizon tests check. A door-textured twin is its plain
+    original cell for cell -- the marking runs after generation and
+    moves nothing -- so its optimal route and horizon are the original's
+    by construction; test_door_texture_twins.py holds the twins to that
+    identity, and they are not generated again here."""
+    from topogym import benchmarks, registry
+
+    out = []
+    for env_id in registry.registry_ids():
+        # Not registry._normalize: the Top slice is registered by its
+        # own mechanism and is absent from REGISTRY, so a lookup there
+        # raises on ids this loop legitimately visits.
+        name = env_id.removeprefix("TopoGym/").removesuffix("-v0")
+        plain = registry.REGISTRY.get(name)
+        if plain is not None and plain.door_textures:
+            continue
+        family = benchmarks.family_of(name) if benchmarks.is_standalone(name) else None
+        out.append((env_id, family))
+    return out
+
+
+ROUTE_IDS = _route_ids()
+STANDALONE = sorted({f for _, f in ROUTE_IDS if f is not None})
+
+
+def _route(env_id):
+    """``(optimal actions or None, horizon)`` of the id's reference world."""
+    env = gym.make(env_id, seed=0).unwrapped
+    env.reset(seed=0)
+    optimal = env.optimal_actions()
+    if optimal is None:
+        assert not env.goal_exists or env.layout.goal is None
+    horizon = env._max_steps
+    env.close()
+    return optimal, horizon
+
+
+@pytest.mark.parametrize("env_id", [i for i, f in ROUTE_IDS if f is None])
+def test_registry_goal_is_reachable_with_buffer(env_id):
     """No rostered environment may ship a goal the horizon cannot
     accommodate: every layout leaves at least the slack factor of room.
+    (One test per id, so the suite spreads them over every core.)"""
+    from topogym.envs.core import HORIZON_SLACK
 
-    The standalone families are exempt, because they exist to put the
-    goal beyond one episode. The exemption is by declaration rather
-    than by ``style == "spiral"``, which is what it used to test and
-    which silently stopped covering EnlargedChamberCount the day that
-    family was added.
+    optimal, horizon = _route(env_id)
+    if optimal is not None:
+        assert optimal * HORIZON_SLACK <= horizon, env_id
+
+
+def test_standalone_families_are_seen():
+    assert STANDALONE, "no standalone family was seen"
+
+
+@pytest.mark.parametrize("family", STANDALONE)
+def test_standalone_family_puts_its_goal_beyond_one_episode(family):
+    """The standalone families are exempt from the buffer, because they
+    exist to put the goal beyond one episode. The exemption is by
+    declaration rather than by ``style == "spiral"``, which is what it
+    used to test and which silently stopped covering
+    EnlargedChamberCount the day that family was added.
 
     Exemption is not blanket trust: a standalone family must actually
     reach the regime it claims, so at least one member of each has to
@@ -413,47 +466,19 @@ def test_every_registry_goal_is_reachable_with_buffer():
     regime and scale out of it, and their small-k members really are
     one-episode reachable (EpicChase's goal rides at depth 151 against
     a 180-step horizon until k=8). The sweep is the point; the claim
-    is about where it ends up.
+    is about where it ends up, so the members are tried largest first.
     """
-    from topogym import benchmarks, registry
-    from topogym.envs.core import HORIZON_SLACK
+    def size(env_id):
+        tail = env_id.removesuffix("-v0").rsplit("-", 1)[-1]
+        return int(tail) if tail.isdigit() else 0
 
-    beyond: dict = {}
-    for env_id in registry.registry_ids():
-        # A door-textured twin is its plain original cell for cell --
-        # the marking runs after generation and moves nothing -- so its
-        # optimal route and horizon are the original's by construction.
-        # Generating both would double this test's cost to re-derive a
-        # number we already have; test_door_texture_twins.py is what
-        # holds the twins to that identity.
-        plain = registry.REGISTRY.get(
-            env_id.removeprefix("TopoGym/").removesuffix("-v0"))
-        if plain is not None and plain.door_textures:
-            continue
-        env = gym.make(env_id, seed=0).unwrapped
-        env.reset(seed=0)
-        optimal = env.optimal_actions()
-        if optimal is None:
-            assert not env.goal_exists or env.layout.goal is None
-            env.close()
-            continue
-        # Not registry._normalize: the Top slice is registered by its
-        # own mechanism and is absent from REGISTRY, so a lookup there
-        # raises on ids this loop legitimately visits.
-        name = env_id.removeprefix("TopoGym/").removesuffix("-v0")
-        if benchmarks.is_standalone(name):
-            family = benchmarks.family_of(name)
-            beyond[family] = beyond.get(family, False) or (
-                optimal > env._max_steps)
-        else:
-            assert optimal * HORIZON_SLACK <= env._max_steps, env_id
-        env.close()
-
-    assert beyond, "no standalone family was seen"
-    for family, reached in sorted(beyond.items()):
-        assert reached, (
-            f"{family} is declared standalone for putting its goal "
-            f"beyond one episode, but no member of it does")
+    members = sorted((i for i, f in ROUTE_IDS if f == family), key=size, reverse=True)
+    for env_id in members:
+        optimal, horizon = _route(env_id)
+        if optimal is not None and optimal > horizon:
+            return
+    pytest.fail(f"{family} is declared standalone for putting its goal "
+                f"beyond one episode, but no member of it does")
 
 
 def test_teleport_reset():

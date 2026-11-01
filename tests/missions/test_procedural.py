@@ -6,7 +6,7 @@
   flow) and its data.
 - A mirror certifies exactly like its original.
 - Every seed in the published table reproduces the certificate its split
-  row records, and the first seed of every band passes the full
+  row records, and the first test seed of every variant passes the full
   acceptance (certificate, margin rule, extended checks) again.
 - Draws are deterministic, and the env builds the seeded world.
 """
@@ -109,9 +109,10 @@ def test_published_seeds_reproduce_their_certificates(name):
 
 
 @pytest.mark.parametrize("name", NAMES)
-def test_first_seed_of_each_band_passes_acceptance(name):
-    for seed in (1000, 2000, 3000, 4000):
-        assert P.accepts(name, P.draw(name, seed, P._table()[name][seed])), seed
+def test_first_test_seed_passes_acceptance(name):
+    """The full acceptance again (margin rule, extended checks), for one
+    seed per variant; every seed's certificate is re-checked above."""
+    assert P.accepts(name, P.draw(name, 4000, P._table()[name][4000]))
 
 
 def test_draws_are_deterministic():

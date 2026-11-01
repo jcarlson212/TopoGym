@@ -88,6 +88,31 @@ def test_baselines_skip_croissant_and_golden():
     assert ran(result) == {"tests"}
 
 
+@pytest.mark.parametrize("path", ["topogym/missions/env.py",
+                                  "tests/missions/test_env.py",
+                                  "docs/missions/splits/test.csv",
+                                  "scripts/generate_mission_seeds.py"])
+def test_missions_changes_run_only_the_missions_suite(path):
+    assert ran(decide((path, ["a"], ["b"]))) == {"missions"}
+
+
+def test_registering_the_missions_runs_the_full_suite():
+    assert "tests" in ran(decide(("topogym/__init__.py", ["a"], ["b"])))
+
+
+def test_missions_suite_is_skipped_when_the_full_suite_runs(monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(cs.subprocess, "call", lambda cmd: calls.append(cmd) or 0)
+    monkeypatch.setattr(cs, "changes_for", lambda args: cs.parse_diff(diff(
+        ("topogym/missions/env.py", ["a"], ["b"]), ("topogym/spec.py", ["a"], ["b"]))))
+    assert cs.main(["--staged", "--need", "missions", "--", "pytest"]) == 0
+    assert calls == [] and "full suite covers it" in capsys.readouterr().out
+    monkeypatch.setattr(cs, "changes_for", lambda args: cs.parse_diff(diff(
+        ("topogym/missions/env.py", ["a"], ["b"]))))
+    assert cs.main(["--staged", "--need", "missions", "--", "pytest"]) == 0
+    assert calls == [["pytest"]]
+
+
 @pytest.mark.parametrize("path", ["topogym/envs/core.py",
                                   "topogym/generation/generator.py",
                                   "topogym/registry.py"])
@@ -114,7 +139,7 @@ def test_new_and_binary_files_are_meaningful():
     text = ("diff --git a/topogym/core/x.png b/topogym/core/x.png\n"
             "new file mode 100644\n"
             "Binary files /dev/null and b/topogym/core/x.png differ\n")
-    assert ran(cs.decide(cs.parse_diff(text))) == set(cs.CHECKS)
+    assert ran(cs.decide(cs.parse_diff(text))) == {"tests", "croissant", "golden"}
 
 
 def test_renames_count_both_sides():
@@ -152,5 +177,5 @@ def test_github_output(monkeypatch, tmp_path):
     monkeypatch.setattr(cs, "changes_for", lambda args: cs.parse_diff(
         diff(("topogym/canonical/spec.py", ["a"], ["b"]))))
     cs.main(["--base", "a", "--head", "b", "--github-output"])
-    assert out.read_text().split() == ["tests=true", "croissant=false",
-                                       "golden=false"]
+    assert out.read_text().split() == ["tests=true", "missions=false",
+                                       "croissant=false", "golden=false"]
