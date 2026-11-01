@@ -15,6 +15,16 @@ are additive, and no existing id changes behaviour.
   (`tests/missions/test_backends.py`) and keep every invariant `ref`
   does; benchmark numbers still use `ref`.
 - `scripts/profile_backends.py` profiles every installed backend.
+- **Seeded mission worlds**: `gym.make(id, seed=n)` with `n >= 1` builds
+  a procedural instance of the variant (mirrored, its geometry moved
+  within ranges, decoys and clutter redrawn), kept only if every body
+  certifies as in the canonical world and the margin rule and extended
+  checks hold. `seed=None`/`0` stays the canonical world, unchanged.
+  `MissionEnv.certificate()` returns a world's certificate.
+- **Mission splits** in `docs/missions/splits/` (tune 1000+, train
+  2000+, val 3000+, test 4000+), with each seed's certificate, and the
+  seed table `topogym/missions/seeds.json`
+  (`scripts/generate_mission_seeds.py`).
 
 ### Changed
 

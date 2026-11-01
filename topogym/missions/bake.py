@@ -75,6 +75,7 @@ class Baked:
     flow: tuple | None       # (fx, fy) grids, m/s
     rope: np.ndarray | None  # the tether's clearance (m); it passes above ROPE_CLEAR
     cover: tuple             # per level: bool coarse grid of reachable 0.25 m cells
+    seed: int | None = None  # the procedural instance (None: the canonical world)
 
 
 def _wall_free(v, body, world, xs, ys):
@@ -107,10 +108,15 @@ def _coarse(mask):
     return mask[:Hc // k * k, :Wc // k * k].reshape(Hc // k, k, Wc // k, k).any(axis=(1, 3))
 
 
+def bake(name: str, body: str, seed: int | None = None) -> Baked:
+    """The baked grids for variant ``name`` (its procedural instance
+    ``seed``, if given) and body ``body`` (cached)."""
+    return _bake(name, body, int(seed) if seed else None)
+
+
 @cache
-def bake(name: str, body: str) -> Baked:
-    """The baked grids for variant ``name`` and body ``body`` (cached)."""
-    v = variant(name)
+def _bake(name, body, seed):
+    v = variant(name, seed)
     b = v.body(body)
     worlds = [v.world]
     for shapes in v.phases:
@@ -133,4 +139,4 @@ def bake(name: str, body: str) -> Baked:
         rope = clear
     cover = tuple(_coarse(layer.reach) for layer in phases[0])
     return Baked(name, b, v.world.w, v.world.h, v.world.wrap[0], v.world.border, phases,
-                 flow, rope, cover)
+                 flow, rope, cover, seed)

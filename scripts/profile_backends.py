@@ -54,7 +54,7 @@ def single(steps):
             print(f"{physics}: extra not installed, skipped", flush=True)
             continue
         for name, body in PAIRS:
-            bake_mod.bake.cache_clear()
+            bake_mod._bake.cache_clear()
             t = time.perf_counter()
             bake_mod.bake(name, body)
             bake_s = time.perf_counter() - t

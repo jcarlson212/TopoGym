@@ -58,6 +58,10 @@ replay in the ordinary test suite (about 15 s), and `ref` is pure
 floating point with its own trigonometry, so they hold bit for bit on
 every platform. Other physics backends are not frozen: they are
 checked for agreement with `ref`, within a tolerance, and may improve.
+The canonical worlds (`seed=None` or `0`) are fingerprinted in
+`tests/missions/canonical_variants.json`. A published seed (one in
+`topogym/missions/seeds.json`) is frozen the same way: its world and
+certificate never change.
 
 ## Versioning ids
 

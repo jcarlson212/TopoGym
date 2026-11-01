@@ -31,6 +31,12 @@ episode ends when all are found), ``"coverage"`` (+1 per new 0.25 m
 cell of the certified reachable space), ``"none"``. Entering a hazard
 ends the episode with no reward.
 
+Worlds (``seed=``): ``None`` or ``0`` (default) is the variant's
+canonical world; ``seed >= 1`` is a procedural instance of it, mirrored
+and jittered, certified to keep every property of the variant (see
+:mod:`topogym.missions.procedural`). :meth:`MissionEnv.certificate`
+returns the world's certificate for the body.
+
 Mechanics:
 
 - **Levels.** The body starts on level 0. Within ``PORTAL_R`` of a
@@ -89,7 +95,7 @@ _GRIDS: dict = {}
 
 
 def _grid(baked, key, a):
-    k = (baked.name, baked.body.name, key)
+    k = (baked.name, baked.body.name, baked.seed, key)
     if k not in _GRIDS:
         _GRIDS[k] = Grid(a, bake_mod.RES, baked.wrap)
     return _GRIDS[k]
@@ -101,7 +107,7 @@ class MissionEnv(gym.Env):
     def __init__(self, variant: str, body: str, obs_mode: str = "lidar", actions: str = "native",
                  reward_mode: str = "sparse", physics: str = "ref", n_rays: int = 64,
                  lidar_range: float = 6.0, max_steps: int | None = None,
-                 render_mode: str | None = None):
+                 render_mode: str | None = None, seed: int | None = None):
         if obs_mode not in OBS_MODES:
             raise ValueError(f"unknown obs_mode {obs_mode!r}; expected one of {OBS_MODES}")
         if actions not in ACTION_MODES:
@@ -109,8 +115,9 @@ class MissionEnv(gym.Env):
         if reward_mode not in REWARD_MODES:
             raise ValueError(f"unknown reward_mode {reward_mode!r}; expected one of "
                              f"{REWARD_MODES}")
-        self.v = get_variant(variant)
-        self.baked = bake_mod.bake(variant, body)
+        self.layout_seed = int(seed) if seed else None
+        self.v = get_variant(variant, self.layout_seed)
+        self.baked = bake_mod.bake(variant, body, self.layout_seed)
         self.body = self.baked.body
         self.obs_mode, self.action_mode, self.reward_mode = obs_mode, actions, reward_mode
         self.physics = physics
@@ -150,6 +157,10 @@ class MissionEnv(gym.Env):
         else:
             self.observation_space = spaces.Box(0, 255, (RGB_SIZE, RGB_SIZE, 3), np.uint8)
         self._state = None
+
+    def certificate(self):
+        """``(goals reached, goals, beta1, sealed pockets)`` of this world for this body."""
+        return certify.reach(self.v, self.body)
 
     # -- layers ---------------------------------------------------------------------
 
@@ -348,7 +359,8 @@ class MissionEnv(gym.Env):
 
     def _layer_rows(self):
         """The current layer's sense grid as nested lists (fast scalar lookups)."""
-        key = (self.baked.name, self.baked.body.name, "rows", self.phase, self.level)
+        key = (self.baked.name, self.baked.body.name, self.baked.seed, "rows", self.phase,
+               self.level)
         if key not in _GRIDS:
             _GRIDS[key] = self._layer().sense.tolist()
         return _GRIDS[key]

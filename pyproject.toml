@@ -72,7 +72,7 @@ include = ["topogym*"]
 # The benchmark roster is read at import time, so it must ship in the
 # wheel alongside the code it governs.
 [tool.setuptools.package-data]
-topogym = ["benchmarks.json"]
+topogym = ["benchmarks.json", "missions/seeds.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
