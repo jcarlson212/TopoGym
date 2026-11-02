@@ -35,7 +35,8 @@ jobs:
   test:
     needs: scope
     if: needs.scope.outputs.tests == 'true'
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) no longer ships Python 3.9; 24.04 still does.
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:

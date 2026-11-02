@@ -146,8 +146,9 @@ def orbital(j: Jitter = CANON):
         w.shapes.append(bay_module(x, y, open_=(k == real), ang=a))
     w.shapes.append(lambda px, py: sd_ring(px, py, 7.0 + rx, 4.5 + ry, 1.0, 0.08))
     gx, gy, ga = pos[real]
+    goal = (10.45, 6.6) if j.canonical else (gx - 0.35 if ga else gx + 0.35, gy)
     out.append(Variant("orbital", "OrbitDecoys4", (DC, CH), w, ORB_BODIES,
-                       (7.0 + j.d(2.0), 0.8, 1.57), [(gx - 0.35 if ga else gx + 0.35, gy)]))
+                       (7.0 + j.d(2.0), 0.8, 1.57), [goal]))
 
     # O3 truss: three truss frames (loops) with inspection points
     w = _orb_world()

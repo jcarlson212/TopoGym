@@ -1,9 +1,9 @@
 """Seeded worlds: canonical worlds untouched, every published seed certified.
 
-- The canonical worlds (seed ``None``/``0``) are bit-identical to the
-  ones 0.9.0 published: ``canonical_variants.json`` fingerprints each
-  variant's SDF grids (world, hazards, second level, phases, footprints,
-  flow) and its data.
+- The canonical worlds (seed ``None``/``0``) are the ones 0.9.0
+  published: ``canonical_variants.json`` fingerprints each variant's
+  grids (world, hazards, second level, phases, footprints, flow: their
+  occupancy and their values to 1e-6) and its data.
 - A mirror certifies exactly like its original.
 - Every seed in the published table reproduces the certificate its split
   row records, and the first test seed of every variant passes the full
@@ -33,23 +33,26 @@ SPLITS = HERE.parents[1] / "docs" / "missions" / "splits"
 NAMES = [v.name for v in V.all_variants()]
 
 
+def _grid_bytes(a, xs):
+    """A grid as the env uses it: the occupancy sign, and the values to 1e-6
+    (numpy's hypot/sin/cos differ across platforms in the last bit)."""
+    a = np.broadcast_to(np.asarray(a, float), xs.shape)
+    return (a >= 0).tobytes() + np.round(a, 6).tobytes()
+
+
 def _fingerprint(v):
     h = hashlib.sha256()
     xs, ys = grid_points(v.world.w, v.world.h, 0.05)
-    h.update(v.world.sdf(xs, ys).tobytes())
-    for f in v.hazards:
-        h.update(np.asarray(f(xs, ys), float).tobytes())
+    world = v.world.sdf(xs, ys)
+    grids = [world] + [f(xs, ys) for f in v.hazards]
     if v.level2:
-        h.update(np.asarray(v.level2(xs, ys), float).tobytes())
-    for shapes in v.phases:
-        for f in shapes:
-            h.update(np.asarray(f(xs, ys), float).tobytes())
-    for b in v.bodies:
-        if b.footprint:
-            h.update(np.asarray(b.footprint(v.world.sdf(xs, ys), xs, ys), float).tobytes())
+        grids.append(v.level2(xs, ys))
+    grids += [f(xs, ys) for shapes in v.phases for f in shapes]
+    grids += [b.footprint(world, xs, ys) for b in v.bodies if b.footprint]
     if v.flow:
-        for f in v.flow(xs, ys):
-            h.update(np.broadcast_to(np.asarray(f, float), xs.shape).tobytes())
+        grids += list(v.flow(xs, ys))
+    for g in grids:
+        h.update(_grid_bytes(g, xs))
     meta = [v.start, v.goals, v.goal_layers, v.goal_tol, v.portals, v.phase_time, v.props,
             v.world.wrap, v.world.border,
             [repr(dataclasses.replace(b, footprint=None)) for b in v.bodies],
