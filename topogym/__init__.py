@@ -1,4 +1,4 @@
-"""TopoGym: gridworld environments with certified topology.
+"""TopoGym: sparse reward environments with certified topology.
 
 Quick start::
 

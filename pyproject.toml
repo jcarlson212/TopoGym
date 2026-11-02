@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "topogym"
 version = "0.9.0"
-description = "Gridworld environments and benchmarks for topological exploration in reinforcement learning"
+description = "Sparse reward environments and benchmarks for topological exploration in reinforcement learning"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
