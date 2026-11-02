@@ -3,7 +3,11 @@
 Releases follow [COMPATIBILITY.md](COMPATIBILITY.md): minor versions
 are additive, and no existing id changes behaviour.
 
-## Unreleased
+## 0.10.0 (2026-11-02)
+
+Seeded mission worlds and splits, and two more mission physics backends.
+Additive: no existing id, observation or dynamic changes, and the
+canonical mission worlds are those 0.9.0 published.
 
 ### Added
 
@@ -30,6 +34,13 @@ are additive, and no existing id changes behaviour.
 
 - The mission lidar is 3-4x faster, with bit-identical ranges (golden
   fixtures unchanged).
+- TopoGym is described as sparse reward environments with certified
+  topology (README, PyPI summary, package docstring), since the
+  missions are continuous.
+- The commit gates are faster: the slowest test is split per id, the
+  croissant check builds its worlds on every core, and a change confined
+  to the missions runs only `tests/missions`. CI's Python 3.9 job runs
+  on ubuntu-24.04.
 
 ## 0.9.0 (2026-10-31)
 
