@@ -31,6 +31,10 @@ Usage::
     # pre-commit: run CMD only if the staged change needs CHECK
     python scripts/change_scope.py --staged --need tests -- CMD ...
 
+    # pre-push: judge the commits being pushed (pre-commit's
+    # PRE_COMMIT_FROM_REF/TO_REF; a new branch is judged against origin/main)
+    python scripts/change_scope.py --pre-push --need tests -- CMD ...
+
     # CI: write tests=/croissant=/golden= to $GITHUB_OUTPUT
     python scripts/change_scope.py --event EVENT --base SHA --head SHA \\
         --github-output
@@ -218,7 +222,12 @@ def main(argv=None) -> int:
     ap.add_argument("--event", default="")
     ap.add_argument("--need", choices=CHECKS)
     ap.add_argument("--github-output", action="store_true")
+    ap.add_argument("--pre-push", action="store_true")
     args = ap.parse_args(argv)
+    if args.pre_push:
+        frm = os.environ.get("PRE_COMMIT_FROM_REF", "")
+        args.base = frm if frm and set(frm) != {"0"} else "origin/main"
+        args.head = os.environ.get("PRE_COMMIT_TO_REF") or "HEAD"
 
     if args.event in ("workflow_dispatch", "schedule", "release"):
         result = everything(f"{args.event} runs everything")

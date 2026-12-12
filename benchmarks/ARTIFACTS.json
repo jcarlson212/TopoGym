@@ -1,0 +1,51 @@
+{
+  "repository": "jcarlson212/TopoGym",
+  "release_tag": "benchmark-data",
+  "studies": {
+    "ecc": {
+      "asset": "ecc-f49d921e883f.tar.gz",
+      "url": "https://github.com/jcarlson212/TopoGym/releases/download/benchmark-data/ecc-f49d921e883f.tar.gz",
+      "bytes": 221959946,
+      "sha256": "e20772b38764caf388036330e9d10088f203651f810ac782b0d962cf5f107446",
+      "files": 3150,
+      "tree_sha256": "f49d921e883ffb94e1c2ca2ddaf17058ffb7a23455846d42997f84f76c097da6",
+      "packed_at_commit": "c27d22249657"
+    },
+    "epicchase": {
+      "asset": "epicchase-47dd2a36e7b3.tar.gz",
+      "url": "https://github.com/jcarlson212/TopoGym/releases/download/benchmark-data/epicchase-47dd2a36e7b3.tar.gz",
+      "bytes": 169474883,
+      "sha256": "1b4d956304b04864648159f40410adae1bd294dc69240748a59a7281a1a7acc1",
+      "files": 5330,
+      "tree_sha256": "47dd2a36e7b37ff626b0a6a6529931f23cce964a8aa08881183d479739f495af",
+      "packed_at_commit": "c27d22249657"
+    },
+    "epicchase_grid": {
+      "asset": "epicchase_grid-616aac2da4e7.tar.gz",
+      "url": "https://github.com/jcarlson212/TopoGym/releases/download/benchmark-data/epicchase_grid-616aac2da4e7.tar.gz",
+      "bytes": 10306168,
+      "sha256": "d7ad9737ff278367151a5143850d1f82b16c45fc4d4a8b86191be29d509f4fde",
+      "files": 180,
+      "tree_sha256": "616aac2da4e7977b501a771695494448a35bbea899b76096476ef75af5d22573",
+      "packed_at_commit": "c27d22249657"
+    },
+    "ofcc": {
+      "asset": "ofcc-a0abd4d183a2.tar.gz",
+      "url": "https://github.com/jcarlson212/TopoGym/releases/download/benchmark-data/ofcc-a0abd4d183a2.tar.gz",
+      "bytes": 136942164,
+      "sha256": "f8247e00097a77196630893d7ad8138628cc581afbc2d711aeaf5e74a7bdc5af",
+      "files": 982,
+      "tree_sha256": "a0abd4d183a239d85d749af4371fc1082f1d0f2ccbbc073872bc88fe701f5985",
+      "packed_at_commit": "c27d22249657"
+    },
+    "single_layout": {
+      "asset": "single_layout-fec64f378d17.tar.gz",
+      "url": "https://github.com/jcarlson212/TopoGym/releases/download/benchmark-data/single_layout-fec64f378d17.tar.gz",
+      "bytes": 812820260,
+      "sha256": "413a7870b93aff1f50af52a57359d1638b38fd557652a17f0c611ef5c3463f2d",
+      "files": 15282,
+      "tree_sha256": "fec64f378d179139915e6ca72ca63bb357209370fff3a1120f9444e16182fce7",
+      "packed_at_commit": "c27d22249657"
+    }
+  }
+}

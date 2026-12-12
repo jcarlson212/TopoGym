@@ -383,10 +383,11 @@ def test_published_artifacts_are_filed_under_the_benchmark_version():
     for folder in ("results", "plots"):
         if (versioned / folder).is_dir():
             assert list((versioned / folder).iterdir()) or True
-    # Nothing may sit loose at the top of benchmarks/ but the README:
-    # an artefact there would belong to no benchmark version.
+    # Nothing may sit loose at the top of benchmarks/ but the README and
+    # the release-asset manifest: an artefact there would belong to no
+    # benchmark version.
     stray = [p.name for p in (root / "benchmarks").iterdir()
-             if p.is_file() and p.name != "README.md"]
+             if p.is_file() and p.name not in ("README.md", "ARTIFACTS.json")]
     assert not stray, f"unversioned artefacts: {stray}"
     # And every published result must sit under a version directory.
     for path in (root / "benchmarks").rglob("*.json"):
@@ -397,6 +398,8 @@ def test_published_artifacts_are_filed_under_the_benchmark_version():
         # went stale twice, because the gate tolerates 10% failures and
         # nobody saw two studies failing in it.
         if path.relative_to(root / "benchmarks").parts[0] in STUDIES:
+            continue
+        if path.name == "ARTIFACTS.json" and path.parent.name == "benchmarks":
             continue
         assert path.relative_to(root / "benchmarks").parts[0] \
             == "gridworld2dv1", path

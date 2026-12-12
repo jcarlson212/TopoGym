@@ -42,11 +42,43 @@ gave each world two homes and split every comparison across them; that
 is gone, and a world's `results/` now holds each arm beside the
 baseline it is being compared with.
 
-`single_layout` is the exception on size: its 189 worlds come to 1.9 GB
-of raw output, too much to commit, so the tree carries the shard
-manifests, the tuning cache, one `SUMMARY.md` per world and the derived
-CSVs, and [`ARCHIVE.md`](single_layout/ARCHIVE.md) names the archive the
-rest lives in, with its checksum.
+## Raw output lives in release assets
+
+Every study's per-world raw output -- `results/`, `telemetry/`, `gifs/`
+and the per-world `plots/` -- is gigabytes, so it is **not in git**. Git
+keeps what a reader needs to check a claim: each world's `SUMMARY.md`,
+the study's `figures/`, `plots/` and `tuning/`, and the shard manifests.
+The raw tree of each study is one tarball attached to the
+[`benchmark-data`](https://github.com/jcarlson212/TopoGym/releases/tag/benchmark-data)
+release, and [`ARTIFACTS.json`](ARTIFACTS.json) records, per study, the
+asset, its size and sha256, and a hash of the tree it was packed from.
+
+```bash
+make bench-status                                     # local vs published, per study
+python scripts/benchmarks/artifacts.py fetch ecc      # download, verify sha256, unpack
+python scripts/benchmarks/artifacts.py fetch --all    # everything (~1.4 GB download)
+```
+
+### Keeping the assets current (the protocol)
+
+After a study is run or re-run:
+
+1. Commit what git keeps (summaries, figures, tuning, shard manifests) as
+   before; `.gitignore` already refuses the raw directories.
+2. `python scripts/benchmarks/artifacts.py pack <study>` -- writes a
+   reproducible tarball to `dist/benchmark-artifacts/` and updates
+   `ARTIFACTS.json`.
+3. `python scripts/benchmarks/artifacts.py publish <study>` -- uploads it
+   (needs `gh` and write access). Asset names carry the tree hash, so an
+   older asset is never overwritten and an old commit's manifest still
+   resolves to the bytes it described.
+4. Commit `ARTIFACTS.json` in the same PR as the results it describes.
+
+The gates hold this in place: a pre-commit hook refuses staged raw
+output, CI fails if any is tracked or if a study declared in
+[`topogym/benchmarks.json`](../topogym/benchmarks.json) has no published
+artifact, and `make bench-status` flags a local tree that no longer
+matches what was published ("STALE: pack + publish").
 
 The generated summary is [`../BENCHMARKS.md`](../BENCHMARKS.md). To
 reproduce: [`../scripts/benchmarks/reproduce.sh`](../scripts/benchmarks/reproduce.sh)

@@ -72,6 +72,19 @@ benchmarks/private/
 runs/**/private/
 runs/private/
 
+# Raw benchmark output lives in release assets, not git (see
+# scripts/benchmarks/artifacts.py and benchmarks/ARTIFACTS.json): per-world
+# results, telemetry, GIFs and plots. Keep in step with RAW_GITIGNORE there.
+benchmarks/*/**/results/
+benchmarks/*/**/telemetry/
+benchmarks/*/**/gifs/
+benchmarks/*/*/*/*/**/plots/
+# Packed tarballs before upload.
+dist/
+
 # Claude Code scratch notes: session state, handoffs, todo lists.
 # Not part of the repository; never committed.
 .claudenotes/
+
+# MkDocs build output
+site/

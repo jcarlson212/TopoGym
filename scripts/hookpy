@@ -1,0 +1,5 @@
+#!/bin/sh
+# The Python the git hooks run: the repo's .venv when `make setup` made
+# one, else whatever python3 is on PATH (an activated env, conda, ...).
+if [ -x .venv/bin/python ]; then exec .venv/bin/python "$@"; fi
+exec python3 "$@"

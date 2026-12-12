@@ -1,57 +1,79 @@
-# Commit gates (https://pre-commit.com): enable once with
+# Git hooks (https://pre-commit.com). `make setup` installs them; by hand:
 #   pip install pre-commit && pre-commit install
-# All hooks run from the contributor's own environment (language:
-# system), so they exercise exactly the ruff/pytest that CI uses.
+# Both hook types are installed: quick checks on every commit, the slow
+# ones (tests, types, Croissant) once per push. All hooks run from the
+# contributor's own environment (language: system), so they exercise
+# exactly the ruff/pytest/mypy that CI uses.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
   - repo: local
     hooks:
+      # ---- every commit: a few seconds --------------------------------
       - id: ruff
         name: ruff check
-        entry: python3 -m ruff check .
+        entry: scripts/hookpy -m ruff check .
         language: system
         pass_filenames: false
         always_run: true
       - id: version-sync
         name: version sync
-        entry: python3 scripts/sync_version.py --check
+        entry: scripts/hookpy scripts/sync_version.py --check
         language: system
         pass_filenames: false
         always_run: true
-      # The full suite, but only when the staged change can affect it:
-      # scripts/change_scope.py skips docs, artefacts and release
-      # commits that only move version strings (the same rule CI uses).
+      # Raw benchmark output (per-world results, telemetry, plots, GIFs)
+      # belongs in release assets, never in git; see
+      # scripts/benchmarks/artifacts.py and benchmarks/README.md.
+      - id: benchmark-artifacts
+        name: no raw benchmark output staged
+        entry: scripts/hookpy scripts/benchmarks/artifacts.py check --staged
+        language: system
+        pass_filenames: false
+        files: ^benchmarks/
+      # The benchmark roster decides what a published benchmark *is*:
+      # cheap, it reads the shipped CSVs rather than generating.
+      - id: benchmark-roster
+        name: benchmark roster matches published splits
+        entry: scripts/hookpy -m pytest tests/test_splits.py -q
+        language: system
+        pass_filenames: false
+        files: ^(topogym/benchmarks\.(json|py)|docs/splits/|scripts/benchmarks/generate_splits.py)
+
+      # ---- every push: minutes, and only what the pushed change needs --
+      # scripts/change_scope.py judges the commits being pushed and skips
+      # what they cannot affect (docs, artefacts, version-only bumps), by
+      # the same rules CI uses.
       - id: test-gate
         name: unit tests (all must pass)
-        entry: python3 scripts/change_scope.py --staged --need tests -- python3 scripts/test_gate.py --min-pass 1.0
+        entry: scripts/hookpy scripts/change_scope.py --pre-push --need tests -- scripts/hookpy scripts/test_gate.py --min-pass 1.0
         language: system
         pass_filenames: false
         always_run: true
+        stages: [pre-push]
       # A change confined to 2DContinuousMissions runs only its own suite
       # (about 30 s); skipped when the full suite above runs.
       - id: missions-tests
         name: missions tests (all must pass)
-        entry: python3 scripts/change_scope.py --staged --need missions -- python3 -m pytest -q -n auto -p no:cacheprovider tests/missions
+        entry: scripts/hookpy scripts/change_scope.py --pre-push --need missions -- scripts/hookpy -m pytest -q -n auto -p no:cacheprovider tests/missions
         language: system
         pass_filenames: false
         always_run: true
-      # The benchmark roster decides what a published benchmark *is*, so
-      # it gets a must-pass gate of its own: the test-gate above is a
-      # ratio (>= 90%), and a single drifted invariant would sail through
-      # it. Cheap -- it reads the shipped CSVs, it does not generate.
-      - id: benchmark-roster
-        name: benchmark roster matches published splits
-        entry: python3 -m pytest tests/test_splits.py -q
+        stages: [pre-push]
+      - id: typecheck
+        name: mypy
+        entry: scripts/hookpy -m mypy
         language: system
         pass_filenames: false
-        files: ^(topogym/benchmarks\.(json|py)|docs/splits/|scripts/benchmarks/generate_splits.py)
-      # Croissant metadata is generated from the registry, so it can
-      # drift silently whenever generation or certification changes.
-      # It regenerates every environment, so scripts/change_scope.py
-      # runs it only for changes that can alter it (not the canonical
-      # layer, the baselines, or a version bump).
+        files: ^(topogym/|pyproject\.toml$)
+        stages: [pre-push]
+      # Croissant metadata is generated from the registry and the mission
+      # certificates, so it can drift whenever those change.
       - id: croissant
         name: croissant metadata is current
-        entry: python3 scripts/change_scope.py --staged --need croissant -- python3 scripts/generate_croissant.py --check
+        entry: scripts/hookpy scripts/change_scope.py --pre-push --need croissant -- scripts/hookpy scripts/generate_croissant.py --check
         language: system
         pass_filenames: false
         always_run: true
+        stages: [pre-push]
