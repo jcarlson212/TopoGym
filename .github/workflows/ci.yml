@@ -1,11 +1,18 @@
 name: CI
 
-# Manual only (Actions tab or `gh workflow run ci.yml`): CI minutes are
-# spent when someone asks, and the pre-commit gate checks every commit
-# locally. A manual run runs every job (scripts/change_scope.py treats
-# workflow_dispatch as "run everything").
+# Every push to main and every pull request; Actions minutes are free
+# for public repositories. scripts/change_scope.py keeps runs cheap: docs,
+# benchmark artefacts and version-only commits skip the expensive jobs.
+# A manual run (Actions tab or `gh workflow run ci.yml`) runs every job.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   scope:
@@ -35,12 +42,11 @@ jobs:
   test:
     needs: scope
     if: needs.scope.outputs.tests == 'true'
-    # ubuntu-latest (26.04) no longer ships Python 3.9; 24.04 still does.
-    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -77,6 +83,31 @@ jobs:
         run: pip install ruff
       - name: Lint
         run: ruff check .
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[testing]" "mypy>=1.11"
+      - name: mypy (config in pyproject.toml)
+        run: mypy
+
+  benchmark-artifacts:
+    name: benchmark raw output stays in release assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e .
+      - name: No raw output tracked; every study published
+        run: python scripts/benchmarks/artifacts.py check
 
   metadata:
     name: croissant metadata

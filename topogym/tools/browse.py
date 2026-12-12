@@ -1,33 +1,29 @@
-#!/usr/bin/env python3
 """Browse how an environment varies across seeds and benchmark splits.
 
 Contact sheet (headless, the quick way to eyeball a whole split):
 
-    python scripts/browse.py TopoGym/Decoys4-50-v0 --seeds 0-11
-    python scripts/browse.py TopoGym/Decoys4-50-v0 --split train -n 12
-    python scripts/browse.py --all --split test -n 4    # every family
+    topogym-browse TopoGym/Decoys4-50-v0 --seeds 0-11
+    topogym-browse TopoGym/Decoys4-50-v0 --split train -n 12
+    topogym-browse --all --split test -n 4    # every family
 
 Interactive (needs pygame): arrow keys cycle seed and environment,
 1-4 switch split, 0 returns to the canonical seed.
 
-    python scripts/browse.py TopoGym/Decoys4-50-v0 --play
+    topogym-browse TopoGym/Decoys4-50-v0 --play
 """
 
 from __future__ import annotations
 
 import argparse
 import pathlib
-import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import gymnasium as gym
+import numpy as np
 
-import gymnasium as gym  # noqa: E402
-import numpy as np  # noqa: E402
-
-import topogym  # noqa: E402,F401
-from topogym import benchmarks, registry  # noqa: E402
-from topogym.rendering.overlay import _draw_text  # noqa: E402
-from topogym.rendering.rgb import render_rgb_2d  # noqa: E402
+import topogym  # noqa: F401
+from topogym import benchmarks, registry
+from topogym.rendering.overlay import _draw_text
+from topogym.rendering.rgb import render_rgb_2d
 
 CELL_PX = 240  # world area of each panel in the contact sheet
 HEADER_PX = 10  # label strip *above* the world, never painted over it

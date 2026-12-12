@@ -25,7 +25,7 @@ import logging
 import math
 import pathlib
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 
 import gymnasium as gym
 
@@ -131,9 +131,9 @@ class StatsRecorder(gym.Wrapper):
 
     @property
     def _core(self) -> TopoEnvCore:
-        return self.env.unwrapped
+        return cast("TopoEnvCore", self.env.unwrapped)
 
-    def reset(self, **kwargs) -> tuple:
+    def reset(self, **kwargs: Any) -> tuple:
         self._flush()
         obs, info = self.env.reset(**kwargs)
         self._episode_index += 1
@@ -333,7 +333,7 @@ class StatsRecorder(gym.Wrapper):
                 "reward_mode": core.reward_mode,
                 "horizon": getattr(core, "_max_steps", None),
                 "topology": core.layout.metadata.to_dict()
-                if core.layout else None,
+                if core.layout and core.layout.metadata else None,
             },
             "metrics": self.metrics().to_dict(),
             "episodes": self.episodes,
@@ -349,7 +349,7 @@ class StatsRecorder(gym.Wrapper):
         """Aggregates over all recorded episodes."""
         eps = self.episodes or [{}]
         n = len(self.episodes)
-        def mean(key):
+        def mean(key: str) -> float:
             return (sum(e.get(key, 0) for e in self.episodes) / n
                     if n else 0.0)
         return {

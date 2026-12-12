@@ -103,7 +103,8 @@ scheduled for removal.
 ## Dependencies and Python
 
 The core install is `gymnasium`, `numpy` and `gudhi`, and supports
-Python 3.9 and later. Features that need anything else live in extras
+Python 3.10 and later (3.9 was dropped in 0.11.0, after its end of life
+in October 2025; the supported range follows CPython's). Features that need anything else live in extras
 (`[export]`, `[graph]`, `[play]`, ...) and fail with an install hint
 when the extra is missing, never at import time.
 

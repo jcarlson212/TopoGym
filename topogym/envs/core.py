@@ -178,7 +178,8 @@ class TopoEnvCore(gym.Env):
         self._overlay = bool(os.environ.get("TOPOGYM_OVERLAY")
                              or os.environ.get("OVERLAY_ENABLED"))
         self._ricci_overlay = bool(os.environ.get("OLLIVIER_HEATMAP"))
-        self.layout = None
+        #: The current world; ``reset()`` sets it before anything reads it.
+        self.layout: Layout = None  # type: ignore[assignment]
         # A prebuilt layout (e.g. a compiled product space) bypasses the
         # generator entirely; it is fixed across episodes.
         self._fixed_layout = layout
@@ -251,10 +252,10 @@ class TopoEnvCore(gym.Env):
         return target
 
     def _reset_runtime(self) -> None:
-        self._bumps = {}
-        self._open = set()
-        self._visited = set()
-        self.visit_counts = {}
+        self._bumps: dict = {}
+        self._open: set = set()
+        self._visited: set = set()
+        self.visit_counts: dict = {}
         self._steps = 0
         self._teleport_start = False
         # Episode length: the larger of the size floor (1.2x the side
@@ -278,13 +279,13 @@ class TopoEnvCore(gym.Env):
                 need = math.ceil(HORIZON_SLACK * optimal / 10) * 10
             self._max_steps = max(floor, need)
         # Observed-region filtration (see module docstring).
-        self._observed_free = set()
+        self._observed_free: set = set()
         self._known_uf = _UnionFind()
         self._known_components = 0
         self._h0_merges = 0
-        self._distractor = None
-        self._decept_dist = None
-        self._decept_prev = None
+        self._distractor: tuple | None = None
+        self._decept_dist: dict | None = None
+        self._decept_prev: int | None = None
         if self.reward_mode == "deceptive":
             self._setup_deception()
         # Chamber-entry instrumentation: interior cell -> chamber index.
@@ -567,6 +568,7 @@ class TopoEnvCore(gym.Env):
             raise RuntimeError(
                 "no layout yet: call reset() (or pass layout=/layout_seed=)"
             )
+        assert layout.metadata is not None, "layouts are certified when built"
         return layout.metadata
 
     def visited_betti(self) -> tuple:

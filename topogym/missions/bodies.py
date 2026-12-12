@@ -38,8 +38,8 @@ Dynamics (see ``topogym.missions.physics``):
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
-from typing import Callable
 
 KINDS = ("thrusters", "torpedo", "wheels", "fixedwing")
 MEDIA = ("vacuum", "ground", "water", "air")

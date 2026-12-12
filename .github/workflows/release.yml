@@ -2,7 +2,7 @@ name: Release
 
 # Build and publish to PyPI when a GitHub release is published.
 # TopoGym is pure Python: one sdist + one universal wheel covers every
-# supported interpreter (3.9+). Uses PyPI trusted publishing (no tokens).
+# supported interpreter (3.10+). Uses PyPI trusted publishing (no tokens).
 
 on:
   release:

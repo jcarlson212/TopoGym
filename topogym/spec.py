@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import dataclasses
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from topogym.complexes.cell_complex import CellComplex2D
 from topogym.core.homology import free_complex_2d
@@ -50,7 +50,7 @@ class Spec2D:
     def name(self) -> str:
         return self.cfg.base
 
-    def _with(self, **kw) -> Spec2D:
+    def _with(self, **kw: Any) -> Spec2D:
         return Spec2D(dataclasses.replace(self.cfg, **kw))
 
     # -- features ------------------------------------------------------------
@@ -105,7 +105,9 @@ class Spec2D:
         return generate_2d(self.cfg, seed)
 
     def metadata(self, seed: int = 0) -> TopologyMetadata:
-        return self.layout(seed).metadata
+        md = self.layout(seed).metadata
+        assert md is not None, "generate_2d always certifies"
+        return md
 
     def complex(self, seed: int = 0) -> CellComplex2D:
         """The free space's cell complex (faces keyed by env cells)."""
@@ -114,14 +116,14 @@ class Spec2D:
             (c, lay.base.face_cycle(c)) for c in lay.free_cells
         )
 
-    def compile(self, seed: int | None = None, **env_kwargs) -> TopoGrid2DEnv:
+    def compile(self, seed: int | None = None, **env_kwargs: Any) -> TopoGrid2DEnv:
         """A ``TopoGrid2DEnv``; ``seed=None`` regenerates per episode."""
         from topogym.envs import TopoGrid2DEnv
 
         return TopoGrid2DEnv(config=self.cfg, layout_seed=seed, **env_kwargs)
 
 
-def _bare_2d(base: str, size: int | tuple, **kw) -> Spec2D:
+def _bare_2d(base: str, size: int | tuple, **kw: Any) -> Spec2D:
     cfg = TopoGenConfig2D(
         base=base, size=size, n_holes=0, n_chambers=0, n_decoys=0, **kw
     )

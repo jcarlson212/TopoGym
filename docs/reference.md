@@ -93,7 +93,8 @@ bespoke builders (`topogym.generation.scenarios`,
 
 `env.unwrapped.topology` (also `info["topology"]` at reset, as a
 dict) — designed to be swept programmatically: identity (base, size,
-style, layout seed, canonical config), composition (chambers, decoys,
+style, layout seed; the canonical config string is
+`StatsRecorder.run_key()` / `registry.manifest()`), composition (chambers, decoys,
 holes, door tries), `betti_z2` + `betti_z2_sealed` + integral homology
 with torsion, Euler characteristic, orientability, genus, the
 `connectivity` block (graph bridges, articulation points,
@@ -151,9 +152,9 @@ none of them — with size-scaled jitter so instances differ while the
 grammar holds. Browse any of it:
 
 ```bash
-python scripts/browse.py TopoGym/Decoys4-50-v0 --split train -n 12
-python scripts/browse.py --all --split test -n 4      # every family
-python scripts/browse.py TopoGym/Maze-50-v0 --play    # interactive
+topogym-browse TopoGym/Decoys4-50-v0 --split train -n 12
+topogym-browse --all --split test -n 4      # every family
+topogym-browse TopoGym/Maze-50-v0 --play    # interactive
 ```
 
 ## Observation modes
@@ -445,7 +446,7 @@ a gradient-scale legend top-left showing the min/max of the scale.
 The field comes from `env.ollivier_ricci()`, cached per layout.
 
 ```bash
-TOPOGYM_DEBUG=1 TOPOGYM_OVERLAY=1 python scripts/play.py TopoGym/Decoys4-50-v0
+TOPOGYM_DEBUG=1 TOPOGYM_OVERLAY=1 topogym-play TopoGym/Decoys4-50-v0
 ```
 
 Rendering always dims cells outside the agent's current line of sight

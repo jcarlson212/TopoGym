@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import dataclasses
 import re
+from typing import Any
 
 from topogym.generation.config import TopoGenConfig2D
 from topogym.generation.modes import spiral_side
@@ -95,7 +96,7 @@ _SIDE = 8
 _SIDE_EPIC = 5
 
 
-def _open_cfg(size: int, **kw) -> TopoGenConfig2D:
+def _open_cfg(size: int, **kw: Any) -> TopoGenConfig2D:
     """The registry's open-mode base: no holes, open width-1 doors."""
     base = TopoGenConfig2D(
         base="square", size=size, style="rooms",
@@ -358,7 +359,7 @@ def canonical_string(cfg: TopoGenConfig2D, seed: int,
         extras += f"-cl{cfg.corridor_len}-rm{cfg.rooms}"
     if cfg.style == "spiral":
         extras += f"-arc{cfg.spiral_arc}-sw{cfg.spiral_width}"
-    if cfg.style == "maze" and getattr(cfg, "braid", 0):
+    if cfg.style == "maze" and cfg.braid:
         extras += f"-br{cfg.braid}"
     # A guaranteed door separation is the defining constraint of the
     # EnlargedChamberCount and OpenFieldChamberCount families; without

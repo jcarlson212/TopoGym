@@ -33,6 +33,7 @@ from functools import cache
 import numpy as np
 
 from topogym.missions import certify
+from topogym.missions.bodies import Body
 from topogym.missions.grid import edt, grid_points
 from topogym.missions.variants import variant
 
@@ -66,7 +67,7 @@ class Layer:
 @dataclass(frozen=True)
 class Baked:
     name: str
-    body: object
+    body: Body
     w: float
     h: float
     wrap: bool

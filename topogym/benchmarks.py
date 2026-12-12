@@ -117,7 +117,7 @@ def families(version: str | None = None) -> dict:
     return benchmark(version)["families"]
 
 
-def declared_family(family: str, version: str | None = None):
+def declared_family(family: str, version: str | None = None) -> str | None:
     """The roster key ``family`` belongs to by longest-prefix match, or
     ``None`` when it belongs to no family in this benchmark.
 
@@ -139,13 +139,13 @@ def in_benchmark(name: str, version: str | None = None) -> bool:
     return declared_family(family_of(name), version) is not None
 
 
-def entry_for(family: str, version: str | None = None):
+def entry_for(family: str, version: str | None = None) -> dict | None:
     """The roster entry governing ``family``, or ``None``."""
     key = declared_family(family, version)
     return families(version)[key] if key else None
 
 
-def sizes_for(family: str, default: int, version: str | None = None):
+def sizes_for(family: str, default: int, version: str | None = None) -> tuple:
     """The sizes ``family`` appears at, by longest-prefix match.
 
     Falls back to ``(default,)`` for families in no benchmark, so
@@ -155,7 +155,7 @@ def sizes_for(family: str, default: int, version: str | None = None):
     return tuple(entry["sizes"]) if entry else (default,)
 
 
-def slice_of(family: str, version: str | None = None):
+def slice_of(family: str, version: str | None = None) -> str | None:
     """The slice (``GridWorld2D``/``Top``/``Texture``) of ``family``."""
     entry = entry_for(family, version)
     return entry["slice"] if entry else None

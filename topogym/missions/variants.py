@@ -18,9 +18,9 @@ holds with margin (see ``certify.margin``).
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from functools import cache
-from typing import Callable
 
 import numpy as np
 

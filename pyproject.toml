@@ -8,7 +8,7 @@ version = "0.10.0"
 description = "Sparse reward environments and benchmarks for topological exploration in reinforcement learning"
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Jason Carlson" }]
 keywords = [
     "reinforcement-learning",
@@ -25,7 +25,6 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -37,6 +36,15 @@ dependencies = ["gymnasium>=0.29", "numpy>=1.21", "gudhi>=3.8"]
 [project.optional-dependencies]
 testing = ["pytest>=7.0", "pytest-xdist>=3.5", "networkx>=3.0", "pyarrow>=12", "scipy>=1.9"]  # pyarrow: export tests; xdist: parallel runs; scipy: reference for the missions grid
 play = ["pygame>=2.1"]
+# Everything a contributor needs: tests, lint, types, hooks, website.
+dev = [
+    "topogym[testing,play,assets]",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "pre-commit>=3.5",
+    "mkdocs-material>=9.5",
+]
+docs = ["mkdocs-material>=9.5"]
 assets = ["imageio>=2.31"]  # GIF generation for the docs gallery
 # Baseline/benchmark runs; never core deps. Ray RLlib supplies the
 # reference algorithms (we do not reimplement PPO), rliable the
@@ -66,6 +74,10 @@ jpeg = ["pyarrow>=12", "pillow>=9"]
 jax = ["jax>=0.4.30"]
 mujoco = ["mujoco>=3.1"]
 
+[project.scripts]
+topogym-play = "topogym.tools.play:main"
+topogym-browse = "topogym.tools.browse:main"
+
 [project.urls]
 Homepage = "https://github.com/jcarlson212/TopoGym"
 Repository = "https://github.com/jcarlson212/TopoGym"
@@ -77,19 +89,92 @@ include = ["topogym*"]
 # The benchmark roster is read at import time, so it must ship in the
 # wheel alongside the code it governs.
 [tool.setuptools.package-data]
-topogym = ["benchmarks.json", "missions/seeds.json"]
+topogym = ["benchmarks.json", "missions/seeds.json", "py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "slow: exercises a real training loop; deselect with -m 'not slow'",
+    "slow: trains for real or builds large worlds (see tests/conftest.py); make test-fast deselects it",
     "golden: every published id against its recorded 0.4.2 rollouts; runs only with TOPOGYM_GOLDEN=1",
 ]
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP"]
 ignore = ["E741"]
+
+[tool.mypy]
+# `make typecheck` / the pre-push hook / CI. Gradual: every module is
+# checked; the public API below must also be fully annotated; modules on
+# the typing-debt list are skipped until someone cleans them up (the list
+# only ever shrinks -- delete a line once its module passes).
+python_version = "3.10"
+files = ["topogym"]
+exclude = ['_private_']  # unpublished, git-ignored code: local runs match CI
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+# The public API: what users import. Fully annotated, no exceptions.
+module = [
+    "topogym.spec",
+    "topogym.registry",
+    "topogym.benchmarks",
+    "topogym.stats",
+    "topogym.missions.env",
+]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[[tool.mypy.overrides]]
+# Typing debt (2026-12-12): modules with known type errors, skipped so
+# the gate is green and every *other* module is held to it. To pay one
+# off: delete its line, run `make typecheck`, fix what it reports.
+module = [
+    "topogym.baselines.gridworld2dv1.comparison",
+    "topogym.baselines.gridworld2dv1.concrete_baselines.goexplore_phase1",
+    "topogym.baselines.gridworld2dv1.concrete_baselines.goexplore_phase1_and_phase2",
+    "topogym.baselines.gridworld2dv1.concrete_baselines.icm_module",
+    "topogym.baselines.gridworld2dv1.concrete_baselines.intrinsic",
+    "topogym.baselines.gridworld2dv1.concrete_baselines.rnd_module",
+    "topogym.baselines.gridworld2dv1.evaluate",
+    "topogym.baselines.gridworld2dv1.instances",
+    "topogym.baselines.gridworld2dv1.protocol",
+    "topogym.baselines.gridworld2dv1.report",
+    "topogym.baselines.gridworld2dv1.single_layout",
+    "topogym.baselines.gridworld2dv1.single_layout_report",
+    "topogym.baselines.utilities.split_utilities",
+    "topogym.canonical.adapter",
+    "topogym.canonical.assemble",
+    "topogym.canonical.codecs",
+    "topogym.canonical.export",
+    "topogym.canonical.render",
+    "topogym.canonical.transforms",
+    "topogym.canonical.video",
+    "topogym.complexes.cell_complex",
+    "topogym.core.basemap",
+    "topogym.envs.core",
+    "topogym.envs.texture2d",
+    "topogym.envs.topo2d",
+    "topogym.generation.controls",
+    "topogym.generation.generator",
+    "topogym.generation.layout",
+    "topogym.generation.partitions",
+    "topogym.generation.scenarios.search_rescue",
+    "topogym.generation.scenarios.space_warp",
+    "topogym.missions.physics",
+    "topogym.missions.physics.jax_backend",
+    "topogym.missions.variants",
+    "topogym.rendering.rgb",
+    "topogym.rendering.window",
+    "topogym.tda.tracker",
+    "topogym.tda.visited",
+    "topogym.tools.browse",
+    "topogym.tools.play",
+]
+ignore_errors = true

@@ -6,35 +6,67 @@ mechanics, bug fixes, docs, and experiment reports.
 
 ## Dev setup
 
+New to the project? Read [docs/start-here.md](docs/start-here.md) first,
+then [docs/architecture.md](docs/architecture.md) for a map of the code
+and [docs/glossary.md](docs/glossary.md) for the vocabulary.
+
 ```bash
-git clone https://github.com/<you>/TopoGym.git
+git clone https://github.com/jcarlson212/TopoGym.git
 cd TopoGym
-pip install -e ".[testing]"
-pip install ruff            # linting
-pytest -q -n auto           # the suite on every core (pytest-xdist, in [testing])
-ruff check .
-pip install pre-commit && pre-commit install   # commit gates (once)
+make setup        # .venv + topogym[dev] (tests, ruff, mypy, pre-commit, mkdocs) + git hooks
+make test-fast    # ~1 min: everything except tests marked slow
+make help         # every other command
 ```
 
-The last line installs the repo's [pre-commit](https://pre-commit.com)
-hooks. Every `git commit` runs `ruff check` and the version-sync check.
+Python 3.10 or newer. `make setup` uses [uv](https://docs.astral.sh/uv/)
+when it is installed and plain `venv` + `pip` otherwise.
 
-Two further checks run only when the staged change can affect them:
-- **The unit-test gate** (every test must pass) runs when code, tests,
-  scripts, dependencies or CI configuration change.
-- **The Croissant check** (the metadata still matches the registry)
-  runs when registry, generation or env code changes.
+| command | what it does |
+|---|---|
+| `make test` | the full suite on every core (~2 min on 12 cores) |
+| `make test-fast` | skips tests marked slow (large worlds, real training) |
+| `make lint` / `make format` | ruff check / ruff autofix |
+| `make typecheck` | mypy (configuration in `pyproject.toml`) |
+| `make docs-serve` | preview the website at http://127.0.0.1:8000 |
+| `make bench-status` / `make bench-fetch` | benchmark raw output: what is local, and download it |
 
-[`scripts/change_scope.py`](scripts/change_scope.py) makes that call,
-for the hooks. Docs, benchmark artefacts, and release commits that
-only move version strings skip both; a change to the gating itself
-runs everything. GitHub Actions workflows (the test matrix, lint,
-Croissant, version sync and the golden replay) run only on demand,
-from the Actions tab or `gh workflow run <workflow>.yml`, where a
-manual run runs every job. The local gate is what checks each commit. Run
-`python scripts/change_scope.py --staged` to see what a commit will
-run. Bypass deliberately with `git commit --no-verify`, and then run the
-suite yourself.
+### What runs automatically
+
+**On every commit** (a few seconds): ruff, the version-sync check, a
+check that no raw benchmark output is staged, and the benchmark-roster
+test when the roster changes.
+
+**On every push** (minutes, only what the pushed commits can affect):
+the full test suite (every test must pass), the missions suite, mypy,
+and the Croissant metadata check.
+[`scripts/change_scope.py`](scripts/change_scope.py) decides what applies:
+docs, benchmark artefacts and version-only commits skip the expensive
+checks; a change to the gating itself runs everything. Run
+`python scripts/change_scope.py --staged` to see what a commit would need.
+
+**In CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), on
+every push to `main` and every pull request: the test matrix (Python
+3.10-3.13), the mission physics backends, lint, mypy, the Croissant
+check and the benchmark-artifact check, by the same change-scope rules.
+The website builds on every docs change and publishes from `main`.
+
+Bypass a hook deliberately with `--no-verify`, then run `make check`
+yourself.
+
+### Types
+
+mypy checks every module. The public API (`topogym.spec`,
+`topogym.registry`, `topogym.benchmarks`, `topogym.stats`,
+`topogym.missions.env`) must be fully annotated. Modules with known type
+errors sit on a typing-debt list in `pyproject.toml`; new code should
+not add to it, and deleting a line from it (then fixing what `make
+typecheck` reports) is a welcome first PR.
+
+### Benchmark raw output
+
+Per-world results, telemetry, plots and GIFs are release assets, not
+git files; see [benchmarks/README.md](benchmarks/README.md#raw-output-lives-in-release-assets)
+for how to fetch them and the protocol for publishing new ones.
 
 ## What to contribute
 
@@ -115,7 +147,7 @@ it walks the same fork → generate → verify → PR flow with the env tooling.
 
 ## PR checklist
 
-- [ ] `pytest -q` and `ruff check .` pass
+- [ ] `make check` passes (lint, mypy, full tests)
 - [ ] new behavior has tests; new envs have certified-topology tests
 - [ ] gallery/GIFs regenerated if registry entries changed
 - [ ] docs updated (README tables, gallery, or the environments guide)

@@ -1,8 +1,10 @@
 # TopoGym
 
-[![CI](https://github.com/jcarlson212/TopoGym/actions/workflows/ci.yml/badge.svg)](https://github.com/jcarlson212/TopoGym/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/topogym.svg)](https://pypi.org/project/topogym/) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](.pre-commit-config.yaml) [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![Discord](https://img.shields.io/badge/discord-join-5865F2.svg?logo=discord&logoColor=white)](https://discord.gg/2Sn6cTYbbw)
+[![CI](https://github.com/jcarlson212/TopoGym/actions/workflows/ci.yml/badge.svg)](https://github.com/jcarlson212/TopoGym/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/topogym.svg)](https://pypi.org/project/topogym/) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](.pre-commit-config.yaml) [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![Discord](https://img.shields.io/badge/discord-join-5865F2.svg?logo=discord&logoColor=white)](https://discord.gg/2Sn6cTYbbw)
 
 **Sparse reward environments with certified topology, for exploration research.**
+
+**New here?** [Start here](docs/start-here.md) · [Website](https://jcarlson212.github.io/TopoGym/) · [Status & direction](docs/status.md) · [Glossary](docs/glossary.md) · [Architecture](docs/architecture.md)
 
 TopoGym is a [Gymnasium](https://gymnasium.farama.org) environment library where the shape of every world — its chambers (sort of like rooms), decoys (filled rooms, large icebergs, or other blatant & large obstructions), and identifications (going in a circle or going in a circle while twisting in space) — is known exactly: computed from the free-space cell complex by [GUDHI](https://gudhi.inria.fr/) and cross-checked against the analytic expectation at generation time. Everything is **deterministic up to seeds**, end to end. We provide benchmarks for reinforcement learning researchers to test how good their agents are at exploring complex environment shapes.
 
@@ -112,7 +114,7 @@ pip install "topogym[jax]"       # + jax, the vmappable mission physics backend
 pip install "topogym[mujoco]"    # + mujoco, the MuJoCo mission physics backend
 ```
 
-Development: `git clone`, then `pip install -e ".[testing,play,assets]"`.
+Development: `git clone`, then `make setup` (a `.venv` with every dev extra and the git hooks; `make help` lists the rest). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quick start
 
@@ -199,7 +201,7 @@ python scripts/benchmarks/run_baselines_gridworld_v1_benchmark.py --smoke   # pi
 
 Environment stepping is the bottleneck — the policy is a small MLP over a 49-dimensional vector — so throughput comes from `--num-env-runners` and `--envs-per-runner`, not from an accelerator. `--gpus-per-learner` is there for CUDA machines; Apple MPS is not a Ray GPU resource.
 
-Published artefacts land in [`benchmarks/`](benchmarks/README.md) and are committed; Ray logs, checkpoints, and per-step traces land in `runs/` and are not.
+Published summaries and figures land in [`benchmarks/`](benchmarks/README.md) and are committed; raw per-world output (results, telemetry, plots, GIFs) goes to a release asset (`make bench-fetch` restores it); Ray logs, checkpoints, and per-step traces land in `runs/` and are not kept.
 
 **All three slices are in every split** — GridWorld2D, Texture, and Top — across 63 family-size units. The splits differ only in *which seeds* they draw, never in which environments they contain: every unit appears in all four, so tune, train, val, and test are samples of the same task rather than different ones.
 
@@ -225,14 +227,14 @@ with open("docs/splits/train.csv") as f:
         # ... train; row["optimal_actions"] is the turn-aware optimum
 ```
 
-Regenerate with `python scripts/benchmarks/generate_splits.py`; browse any split visually with `python scripts/browse.py --all --split test -n 4`.
+Regenerate with `python scripts/benchmarks/generate_splits.py`; browse any split visually with `topogym-browse --all --split test -n 4`.
 
 ## Play any environment yourself
 
 ```bash
-python scripts/play.py --list
-python scripts/play.py TopoGym/SpaceWarp-v0
-python scripts/play.py TopoGym/SpaceWarp-v0 --theme classic   # the envs' default look (play uses hd)
+topogym-play --list
+topogym-play TopoGym/SpaceWarp-v0
+topogym-play TopoGym/SpaceWarp-v0 --theme classic   # the envs' default look (play uses hd)
 ```
 
 `play.py` drives the grid ids (GridWorld2D, Texture, Top); mission ids are not playable yet. Arrow keys move; `Tab` reveals hidden structure; `r` resets; `Backspace` regenerates the layout. Rendering dims everything outside the agent's current line of sight (reveal mode shows all). Set `TOPOGYM_DEBUG=1` to stream everything the env computes each step to the console, and `TOPOGYM_OVERLAY=1` (alias `OVERLAY_ENABLED=1`) for the live H1 overlay: every step, the known region's holes are drawn on the grid — representative cycles in yellow, enclosed-wall rims in green (a yellow cycle with no green rim is a transient belief), with a legend and live H1 count top-right.
@@ -246,11 +248,12 @@ python scripts/play.py TopoGym/SpaceWarp-v0 --theme classic   # the envs' defaul
   sorted so nothing depends on interpreter hash state; a cross-process
   test enforces it.
 - **Certified metadata on every env** (`info["topology"]`): Betti
-  numbers in both door conventions, Euler characteristic,
-  orientability, genus, bottleneck descriptors, the full generator
-  configuration, and the canonical config string
-  (`TG-GridWorld2D-S50-C1-D4-...`) as the run-log key.
-  `topogym.registry.manifest()` emits the validity manifest.
+  numbers in both door conventions, integral homology, Euler
+  characteristic, orientability, genus, bottleneck descriptors, and
+  the world's composition (chambers, decoys, holes). The canonical
+  config string (`TG-GridWorld2D-S50-C1-D4-...`), the run-log key,
+  comes from `StatsRecorder.run_key()`; `topogym.registry.manifest()`
+  emits it for every pinned id, with the validity manifest.
 - **Stats built in**: `info` tracks within-episode coverage, lifetime
   (cross-episode) coverage, chamber entries, and return;
   `StatsRecorder` accumulates pandas-ready rows.
@@ -315,6 +318,17 @@ python scripts/benchmarks/profiles/step_throughput.py
 
 ## Documentation
 
+The same pages, browsable: **[jcarlson212.github.io/TopoGym](https://jcarlson212.github.io/TopoGym/)**.
+
+- [docs/start-here.md](docs/start-here.md) — the ten-minute path, and
+  where to go next for robotics, RL and contributing.
+- [docs/status.md](docs/status.md) — what is stable, what is preview,
+  what is planned, and where the project is heading.
+- [docs/glossary.md](docs/glossary.md) — the topology vocabulary in
+  plain words (with robotics analogies);
+  [docs/architecture.md](docs/architecture.md) — a map of the package.
+- [docs/missions/quickstart.md](docs/missions/quickstart.md) — a
+  robotics-first tutorial for the continuous missions.
 - **[`docs/specs/topo_gym_overview.pdf`](docs/specs/topo_gym_overview.pdf)**
   — the detailed environment specification: world model, registry,
   generator schema, modes, reward semantics, complex backends, and the
@@ -336,8 +350,9 @@ python scripts/benchmarks/profiles/step_throughput.py
 - [`croissant.json`](croissant.json) +
   [`docs/manifest.csv`](docs/manifest.csv) — MLCommons Croissant
   metadata over the pinned registry (one record per environment id
-  with its canonical config and certified topology), auto-generated by
-  `scripts/generate_croissant.py`.
+  with its canonical config and certified topology) and the missions
+  ([`docs/missions/manifest.csv`](docs/missions/manifest.csv) and their
+  splits), auto-generated by `scripts/generate_croissant.py`.
 
 ## Contributing 🤝
 

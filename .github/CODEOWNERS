@@ -1,0 +1,30 @@
+# Who reviews what. Pull requests are not required on main, so this is
+# advisory: GitHub requests a review from the owner whenever a PR touches
+# these paths. They are the frozen or published parts of TopoGym, where a
+# change can alter an existing environment id, a published world or a
+# reported number (see COMPATIBILITY.md).
+
+# Default: the maintainer.
+*                                   @jcarlson212
+
+# Frozen registry, worlds and their certificates.
+/topogym/registry.py                @jcarlson212
+/topogym/benchmarks.json            @jcarlson212
+/topogym/missions/variants.py       @jcarlson212
+/topogym/missions/seeds.json        @jcarlson212
+/topogym/core/                      @jcarlson212
+/topogym/generation/                @jcarlson212
+/tests/compat/                      @jcarlson212
+/tests/missions/golden.json         @jcarlson212
+
+# Published benchmark data and its metadata.
+/benchmarks/                        @jcarlson212
+/docs/splits/                       @jcarlson212
+/docs/missions/splits/              @jcarlson212
+/croissant.json                     @jcarlson212
+
+# Gates and release machinery.
+/.github/                           @jcarlson212
+/.pre-commit-config.yaml            @jcarlson212
+/scripts/change_scope.py            @jcarlson212
+/pyproject.toml                     @jcarlson212

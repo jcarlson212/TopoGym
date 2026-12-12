@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Shim: the tool lives in :mod:`topogym.tools.play` (installed as
+``topogym-play``); this path keeps old instructions working."""
+
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+from topogym.tools.play import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

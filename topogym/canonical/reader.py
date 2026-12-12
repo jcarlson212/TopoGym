@@ -23,7 +23,7 @@ from topogym.canonical.export import (
     SIDE_PATH,
     VIDEO_PATH,
     _pa,
-    _read_task_list,
+    _read_task_list,  # lives in topogym.canonical.assemble
 )
 
 

@@ -1,10 +1,9 @@
-#!/usr/bin/env python3
 """Play a TopoGym environment with the keyboard (MiniGrid-style).
 
-    python scripts/play.py                              # default env
-    python scripts/play.py TopoGym/Decoys4-50-v0 --seed 3
-    python scripts/play.py --list                       # all env ids
-    python scripts/play.py --theme classic              # the envs' default look
+    topogym-play                              # default env
+    topogym-play TopoGym/Decoys4-50-v0 --seed 3
+    topogym-play --list                       # all env ids
+    topogym-play --theme classic              # the envs' default look
 
 Controls
 --------
@@ -20,15 +19,11 @@ Requires pygame: ``pip install topogym[play]`` (or ``pip install pygame``).
 from __future__ import annotations
 
 import argparse
-import pathlib
-import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import gymnasium as gym
 
-import gymnasium as gym  # noqa: E402
-
-import topogym  # noqa: E402,F401  (registers the TopoGym/* env ids)
-from topogym import registry  # noqa: E402
+import topogym  # noqa: F401  (registers the TopoGym/* env ids)
+from topogym import registry
 
 
 def parse_args() -> argparse.Namespace:

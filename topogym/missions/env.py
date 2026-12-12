@@ -52,6 +52,7 @@ Mechanics:
 from __future__ import annotations
 
 import math
+from typing import Any
 
 import gymnasium as gym
 import numpy as np
@@ -94,7 +95,7 @@ _COL = {"free": (232, 228, 218), "wall": (52, 56, 66), "hazard": (196, 72, 40),
 _GRIDS: dict = {}
 
 
-def _check_seed(seed) -> int | None:
+def _check_seed(seed: object) -> int | None:
     """The world seed as an ``int`` (``None`` for the canonical world).
 
     ``None`` and ``0`` mean the canonical world and ``n >= 1`` a
@@ -113,7 +114,7 @@ def _check_seed(seed) -> int | None:
     return int(seed) or None
 
 
-def _grid(baked, key, a):
+def _grid(baked: Any, key: object, a: np.ndarray) -> Grid:
     k = (baked.name, baked.body.name, baked.seed, key)
     if k not in _GRIDS:
         _GRIDS[k] = Grid(a, bake_mod.RES, baked.wrap)
@@ -175,29 +176,30 @@ class MissionEnv(gym.Env):
             self.observation_space = spaces.Box(low, high, dtype=np.float32)
         else:
             self.observation_space = spaces.Box(0, 255, (RGB_SIZE, RGB_SIZE, 3), np.uint8)
-        self._state = None
+        self._state: Any = None  # (x, y, th, vx, vy, w, level) after reset()
 
-    def certificate(self):
+    def certificate(self) -> tuple[int, int, int, int]:
         """``(goals reached, goals, beta1, sealed pockets)`` of this world for this body."""
         return certify.reach(self.v, self.body)
 
     # -- layers ---------------------------------------------------------------------
 
-    def _layer(self):
+    def _layer(self) -> Any:
         return self.baked.phases[self.phase][self.level]
 
-    def _wall(self, phase=None, level=None):
+    def _wall(self, phase: int | None = None, level: int | None = None) -> Grid:
         p = self.phase if phase is None else phase
         lv = self.level if level is None else level
         return _grid(self.baked, ("wall", p, lv), self.baked.phases[p][lv].wall)
 
-    def _hazard(self):
+    def _hazard(self) -> Grid | None:
         hz = self.baked.phases[self.phase][0].hazard
         return None if hz is None or self.level else _grid(self.baked, ("hz", self.phase), hz)
 
     # -- gym API --------------------------------------------------------------------
 
-    def reset(self, *, seed=None, options=None):
+    def reset(self, *, seed: int | None = None,
+              options: dict | None = None) -> tuple[np.ndarray, dict]:
         super().reset(seed=seed)
         x, y, th = self.v.start
         self._state = self.sim.reset_state(x, y, th)
@@ -216,7 +218,7 @@ class MissionEnv(gym.Env):
         self.trail = [(x, y)]
         return self._obs(), self._info()
 
-    def step(self, action):
+    def step(self, action: Any) -> tuple[np.ndarray, float, bool, bool, dict]:
         if self._state is None:
             raise RuntimeError("call reset() before step()")
         act = self._native(action)
@@ -258,7 +260,7 @@ class MissionEnv(gym.Env):
 
     # -- mechanics ------------------------------------------------------------------
 
-    def _native(self, action):
+    def _native(self, action: Any) -> list[float]:
         kind = self.body.kind
         if self.action_mode == "discrete":
             return [float(a) for a in DISCRETE[kind][int(action)]]
@@ -267,11 +269,11 @@ class MissionEnv(gym.Env):
             raise ValueError(f"expected an action of shape ({NATIVE_DIM[kind]},), got {a.shape}")
         return [min(max(float(c), -1.0), 1.0) for c in a]
 
-    def _near_portal(self, x, y, radius=PORTAL_R):
+    def _near_portal(self, x: float, y: float, radius: float = PORTAL_R) -> bool:
         return any((x - px) ** 2 + (y - py) ** 2 <= radius * radius
                    for px, py in self.v.portals)
 
-    def _portal(self):
+    def _portal(self) -> None:
         """Switch level once per portal visit, at the first point within
         ``PORTAL_R`` where the body fits on the other level."""
         if self.levels < 2:
@@ -287,7 +289,7 @@ class MissionEnv(gym.Env):
                 self._state[3] = self._state[4] = 0.0
                 self._in_portal = True
 
-    def _goals(self):
+    def _goals(self) -> int:
         x, y = self._state[0], self._state[1]
         layers = list(self.v.goal_layers) + [0] * (len(self.v.goals) - len(self.v.goal_layers))
         tol2 = self.v.goal_tol * self.v.goal_tol
@@ -303,7 +305,7 @@ class MissionEnv(gym.Env):
                 new += 1
         return new
 
-    def _visit(self):
+    def _visit(self) -> int:
         k = bake_mod.RES * bake_mod.COVER_CELLS
         cover = self.baked.cover[self.level]
         i = min(int(self._state[1] / k), cover.shape[0] - 1)
@@ -314,14 +316,14 @@ class MissionEnv(gym.Env):
             return 1
         return 0
 
-    def tether_slack(self):
+    def tether_slack(self) -> float:
         if self.rope is None:
             return -1.0
         return self.rope.L - self.rope.length((self._state[0], self._state[1]))
 
     # -- observations ----------------------------------------------------------------
 
-    def lidar(self):
+    def lidar(self) -> np.ndarray:
         """Ranges (m) along the rays, by sphere tracing the sense grid."""
         x, y, th = self._state[0], self._state[1], self._state[2]
         s, c = sincos(th)
@@ -376,7 +378,7 @@ class MissionEnv(gym.Env):
                 t[j] = tj
         return np.minimum(t, tmax)
 
-    def _layer_rows(self):
+    def _layer_rows(self) -> list:
         """The current layer's sense grid as nested lists (fast scalar lookups)."""
         key = (self.baked.name, self.baked.body.name, self.baked.seed, "rows", self.phase,
                self.level)
@@ -384,7 +386,7 @@ class MissionEnv(gym.Env):
             _GRIDS[key] = self._layer().sense.tolist()
         return _GRIDS[key]
 
-    def _obs(self):
+    def _obs(self) -> np.ndarray:
         x, y, th, vx, vy, w, _ = self._state
         level = float(self.level)
         slack = self.tether_slack()
@@ -396,7 +398,7 @@ class MissionEnv(gym.Env):
         u, v = c * vx + s * vy, -s * vx + c * vy
         return np.r_[self.lidar(), u, v, w, level, slack].astype(np.float32)
 
-    def _info(self):
+    def _info(self) -> dict:
         x, y, th = self._state[0], self._state[1], self._state[2]
         return {
             "position": (x, y), "heading": th, "level": self.level, "phase": self.phase,
@@ -409,7 +411,7 @@ class MissionEnv(gym.Env):
 
     # -- rendering --------------------------------------------------------------------
 
-    def _paint(self, px, py):
+    def _paint(self, px: np.ndarray, py: np.ndarray) -> np.ndarray:
         """Colours of world points (arrays) on the body's current layer."""
         layer = self._layer()
         res = bake_mod.RES
@@ -432,7 +434,7 @@ class MissionEnv(gym.Env):
                 img[g] = _COL["found" if f else "goal"]
         return img
 
-    def _rgb_crop(self):
+    def _rgb_crop(self) -> np.ndarray:
         x, y = self._state[0], self._state[1]
         k = (np.arange(RGB_SIZE) + 0.5 - RGB_SIZE / 2) / RGB_PPM
         py, px = np.meshgrid(y + k, x + k, indexing="ij")
@@ -441,7 +443,7 @@ class MissionEnv(gym.Env):
         img[body] = _COL["body"]
         return img
 
-    def render(self):
+    def render(self) -> np.ndarray | None:  # type: ignore[override]
         if self.render_mode != "rgb_array" or self._state is None:
             return None
         ppm = 40.0

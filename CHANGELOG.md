@@ -3,6 +3,32 @@
 Releases follow [COMPATIBILITY.md](COMPATIBILITY.md): minor versions
 are additive, and no existing id changes behaviour.
 
+## Unreleased
+
+### Changed
+
+- **Python 3.10 or newer** (3.9 reached end of life in October 2025).
+- Benchmark raw output (per-world results, telemetry, plots, GIFs) moved
+  out of git into `benchmark-data` release assets, one tarball per study,
+  described by `benchmarks/ARTIFACTS.json`;
+  `scripts/benchmarks/artifacts.py` fetches, packs and publishes them.
+- `scripts/play.py` and `scripts/browse.py` are now installed commands,
+  `topogym-play` and `topogym-browse` (the script paths still work).
+- `single_layout` figures/GIFs/SUMMARY.md moved to `single_layout_report`,
+  and `canonical.export`'s `assemble` and video encoding to
+  `canonical.assemble` and `canonical.video`; every old import path still
+  works.
+
+### Added
+
+- `make` targets for setup, tests, lint, types, docs and benchmark data;
+  a `dev` extra; mypy (strict on the public API) and a `py.typed` marker.
+- A website built from `docs/` (MkDocs Material) published to GitHub
+  Pages, with new onboarding pages: start here, status & direction,
+  glossary, architecture, and a missions quickstart.
+- CI on every push to `main` and every pull request; slow checks moved
+  from the commit hook to a pre-push hook; `CODEOWNERS`.
+
 ## 0.10.0 (2026-11-02)
 
 Seeded mission worlds and splits, and two more mission physics backends.
