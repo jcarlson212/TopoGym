@@ -11,6 +11,9 @@ on:
 
 jobs:
   build:
+    # Only version releases (tags v*) publish. Other releases -- e.g. the
+    # benchmark-data release that holds raw benchmark output -- must not.
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
