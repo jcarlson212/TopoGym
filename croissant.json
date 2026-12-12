@@ -24,7 +24,7 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "TopoGym-v1",
-  "description": "The pinned environment registry and benchmark splits of TopoGym: sparse reward reinforcement-learning environments with certified topology for exploration research. This dataset covers the gridworld slices of TopoGym-v1 (GridWorld2D, Texture, Top); the 2DContinuousMissions preview is not included. One record per stable environment id, with its canonical generator configuration and the certified Betti numbers (in both door conventions) at the reference seed. Environments are deterministic up to seeds, end to end.",
+  "description": "The pinned environment registry and benchmark splits of TopoGym: sparse reward reinforcement-learning environments with certified topology for exploration research. The gridworld slices of TopoGym-v1 (GridWorld2D, Texture, Top) have one record per stable environment id, with its canonical generator configuration and the certified Betti numbers (in both door conventions) at the reference seed. The 2DContinuousMissions preview has one record per mission id with its canonical world's certificate, plus seeded tune/train/val/test splits. Environments are deterministic up to seeds, end to end.",
   "url": "https://github.com/jcarlson212/TopoGym",
   "version": "0.10.0",
   "license": "https://spdx.org/licenses/MIT.html",
@@ -114,6 +114,51 @@
       "contentUrl": "https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/splits/val.csv",
       "encodingFormat": "text/csv",
       "sha256": "4e24071b2b84a626aaf07d8a87251ba03969833a2b6ff4350e3e6c861c91e354"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "missions/manifest.csv",
+      "name": "manifest.csv",
+      "description": "2DContinuousMissions (preview): one record per mission id, certified on its canonical world.",
+      "contentUrl": "https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/manifest.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "d868cf537a4e244c04fb0e779e0d02940590d09e04ad7fff95185172780728c2"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "missions/splits/test.csv",
+      "name": "test.csv",
+      "description": "Mission split: Mission seeds 4000+: hold-out; reported once. 210 worlds.",
+      "contentUrl": "https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/splits/test.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "f5395e3a2c14ebd018b4392eefa2799f54eeb0ca79b7c69d7ddcabb9d6ef875c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "missions/splits/train.csv",
+      "name": "train.csv",
+      "description": "Mission split: Mission seeds 2000+: training worlds. 420 worlds.",
+      "contentUrl": "https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/splits/train.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "a309193fe8805402968d63a63f44bd07d25a7632ed3c06b72210b30b70c465f7"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "missions/splits/tune.csv",
+      "name": "tune.csv",
+      "description": "Mission split: Mission seeds 1000+: hyperparameter selection only. 210 worlds.",
+      "contentUrl": "https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/splits/tune.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "a352f22b74b0bbe0428335ff162c0aefa19361a832b89737d484997862de70f2"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "missions/splits/val.csv",
+      "name": "val.csv",
+      "description": "Mission split: Mission seeds 3000+: model selection. 210 worlds.",
+      "contentUrl": "https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/splits/val.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "776b8d8f7bf9020db6f25529cbe5e4a325deaabca242f611008cd2476bd824f5"
     },
     {
       "@type": "cr:FileObject",
@@ -2188,6 +2233,721 @@
             },
             "extract": {
               "column": "betti_z2_sealed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "missions",
+      "name": "missions",
+      "description": "2DContinuousMissions (preview): every mission id with its canonical world's certificate for that body.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "missions/env_id",
+          "name": "env_id",
+          "description": "Gymnasium id, e.g. TopoGym/MissionOrbitDock-rcs-v0.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "env_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/variant",
+          "name": "variant",
+          "description": "Mission variant (world).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "variant"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/mission",
+          "name": "mission",
+          "description": "Mission domain: orbital, lava, mine, ice, uav or plant.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "mission"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/body",
+          "name": "body",
+          "description": "Embodiment the topology is certified for.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "body"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/seed",
+          "name": "seed",
+          "description": "World seed: 0 is the canonical world, >= 1 a certified procedural instance.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "seed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/goals_reached",
+          "name": "goals_reached",
+          "description": "Goals reachable by this body.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "goals_reached"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/goals",
+          "name": "goals",
+          "description": "Goals in the world.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "goals"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/beta1",
+          "name": "beta1",
+          "description": "Certified first Betti number of the body's free space.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "beta1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/sealed_pockets",
+          "name": "sealed_pockets",
+          "description": "Free regions the body cannot reach.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/manifest.csv"
+            },
+            "extract": {
+              "column": "sealed_pockets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "missions/split/test",
+      "name": "missions/split/test",
+      "description": "Mission seeds 4000+: hold-out; reported once. One record per (world seed, body); gym.make(env_id, seed=seed) rebuilds the world.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/env_id",
+          "name": "env_id",
+          "description": "Gymnasium id, e.g. TopoGym/MissionOrbitDock-rcs-v0.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "env_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/variant",
+          "name": "variant",
+          "description": "Mission variant (world).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "variant"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/mission",
+          "name": "mission",
+          "description": "Mission domain: orbital, lava, mine, ice, uav or plant.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "mission"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/body",
+          "name": "body",
+          "description": "Embodiment the topology is certified for.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "body"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/seed",
+          "name": "seed",
+          "description": "World seed: 0 is the canonical world, >= 1 a certified procedural instance.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "seed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/goals_reached",
+          "name": "goals_reached",
+          "description": "Goals reachable by this body.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "goals_reached"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/goals",
+          "name": "goals",
+          "description": "Goals in the world.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "goals"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/beta1",
+          "name": "beta1",
+          "description": "Certified first Betti number of the body's free space.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "beta1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/test/sealed_pockets",
+          "name": "sealed_pockets",
+          "description": "Free regions the body cannot reach.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/test.csv"
+            },
+            "extract": {
+              "column": "sealed_pockets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "missions/split/train",
+      "name": "missions/split/train",
+      "description": "Mission seeds 2000+: training worlds. One record per (world seed, body); gym.make(env_id, seed=seed) rebuilds the world.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/env_id",
+          "name": "env_id",
+          "description": "Gymnasium id, e.g. TopoGym/MissionOrbitDock-rcs-v0.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "env_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/variant",
+          "name": "variant",
+          "description": "Mission variant (world).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "variant"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/mission",
+          "name": "mission",
+          "description": "Mission domain: orbital, lava, mine, ice, uav or plant.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "mission"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/body",
+          "name": "body",
+          "description": "Embodiment the topology is certified for.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "body"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/seed",
+          "name": "seed",
+          "description": "World seed: 0 is the canonical world, >= 1 a certified procedural instance.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "seed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/goals_reached",
+          "name": "goals_reached",
+          "description": "Goals reachable by this body.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "goals_reached"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/goals",
+          "name": "goals",
+          "description": "Goals in the world.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "goals"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/beta1",
+          "name": "beta1",
+          "description": "Certified first Betti number of the body's free space.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "beta1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/train/sealed_pockets",
+          "name": "sealed_pockets",
+          "description": "Free regions the body cannot reach.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/train.csv"
+            },
+            "extract": {
+              "column": "sealed_pockets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "missions/split/tune",
+      "name": "missions/split/tune",
+      "description": "Mission seeds 1000+: hyperparameter selection only. One record per (world seed, body); gym.make(env_id, seed=seed) rebuilds the world.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/env_id",
+          "name": "env_id",
+          "description": "Gymnasium id, e.g. TopoGym/MissionOrbitDock-rcs-v0.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "env_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/variant",
+          "name": "variant",
+          "description": "Mission variant (world).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "variant"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/mission",
+          "name": "mission",
+          "description": "Mission domain: orbital, lava, mine, ice, uav or plant.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "mission"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/body",
+          "name": "body",
+          "description": "Embodiment the topology is certified for.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "body"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/seed",
+          "name": "seed",
+          "description": "World seed: 0 is the canonical world, >= 1 a certified procedural instance.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "seed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/goals_reached",
+          "name": "goals_reached",
+          "description": "Goals reachable by this body.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "goals_reached"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/goals",
+          "name": "goals",
+          "description": "Goals in the world.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "goals"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/beta1",
+          "name": "beta1",
+          "description": "Certified first Betti number of the body's free space.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "beta1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/tune/sealed_pockets",
+          "name": "sealed_pockets",
+          "description": "Free regions the body cannot reach.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/tune.csv"
+            },
+            "extract": {
+              "column": "sealed_pockets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "missions/split/val",
+      "name": "missions/split/val",
+      "description": "Mission seeds 3000+: model selection. One record per (world seed, body); gym.make(env_id, seed=seed) rebuilds the world.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/env_id",
+          "name": "env_id",
+          "description": "Gymnasium id, e.g. TopoGym/MissionOrbitDock-rcs-v0.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "env_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/variant",
+          "name": "variant",
+          "description": "Mission variant (world).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "variant"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/mission",
+          "name": "mission",
+          "description": "Mission domain: orbital, lava, mine, ice, uav or plant.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "mission"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/body",
+          "name": "body",
+          "description": "Embodiment the topology is certified for.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "body"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/seed",
+          "name": "seed",
+          "description": "World seed: 0 is the canonical world, >= 1 a certified procedural instance.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "seed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/goals_reached",
+          "name": "goals_reached",
+          "description": "Goals reachable by this body.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "goals_reached"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/goals",
+          "name": "goals",
+          "description": "Goals in the world.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "goals"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/beta1",
+          "name": "beta1",
+          "description": "Certified first Betti number of the body's free space.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "beta1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "missions/split/val/sealed_pockets",
+          "name": "sealed_pockets",
+          "description": "Free regions the body cannot reach.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "missions/splits/val.csv"
+            },
+            "extract": {
+              "column": "sealed_pockets"
             }
           }
         }

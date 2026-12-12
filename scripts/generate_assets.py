@@ -188,6 +188,11 @@ def record_gif(env_id: str, path: pathlib.Path, seed: int = 0,
             env, (nxt[0] - cur[0], nxt[1] - cur[1]), heading, emit
         )
         emit()
+    # Drop frames identical to their predecessor (the agent can stall,
+    # e.g. after an episode-ending hazard): GIF encoders merge them into
+    # one long frame, which played as a 17 s pause in EnvironmentalIceShip.
+    frames = [f for i, f in enumerate(frames)
+              if i == 0 or not np.array_equal(f, frames[i - 1])]
     frames += [frames[-1]] * 6  # hold the final frame
     if THEME == "classic":
         iio.imwrite(path, np.stack(frames), duration=90, loop=0)

@@ -105,6 +105,88 @@ def _rows() -> list:
     return out
 
 
+#: Columns of the 2DContinuousMissions manifest and split files.
+MISSION_FIELDS = {
+    "env_id": ("sc:Text", "Gymnasium id, e.g. TopoGym/MissionOrbitDock-rcs-v0."),
+    "variant": ("sc:Text", "Mission variant (world)."),
+    "mission": ("sc:Text", "Mission domain: orbital, lava, mine, ice, uav or plant."),
+    "body": ("sc:Text", "Embodiment the topology is certified for."),
+    "seed": ("sc:Integer", "World seed: 0 is the canonical world, >= 1 a "
+                           "certified procedural instance."),
+    "goals_reached": ("sc:Integer", "Goals reachable by this body."),
+    "goals": ("sc:Integer", "Goals in the world."),
+    "beta1": ("sc:Integer", "Certified first Betti number of the body's "
+                            "free space."),
+    "sealed_pockets": ("sc:Integer", "Free regions the body cannot reach."),
+}
+
+#: What each mission split file is for, keyed by stem.
+MISSION_SPLIT_DESCRIPTIONS = {
+    "tune": "Mission seeds 1000+: hyperparameter selection only.",
+    "train": "Mission seeds 2000+: training worlds.",
+    "val": "Mission seeds 3000+: model selection.",
+    "test": "Mission seeds 4000+: hold-out; reported once.",
+}
+
+
+def _mission_row(name: str) -> list:
+    from topogym.missions import certify, env_id
+    from topogym.missions import variants as V
+
+    v = V.variant(name)
+    out = []
+    for b in v.bodies:
+        g, n, b1, p = certify.reach(v, b)
+        out.append({"env_id": env_id(name, b.name), "variant": name,
+                    "mission": v.mission, "body": b.name, "seed": 0,
+                    "goals_reached": g, "goals": n, "beta1": b1,
+                    "sealed_pockets": p})
+    return out
+
+
+def _mission_rows() -> list:
+    """One row per mission id: the canonical world's certificate."""
+    from topogym.missions import variants as V
+
+    names = [v.name for v in V.all_variants()]
+    with ProcessPoolExecutor() as pool:
+        return [r for rows in pool.map(_mission_row, names) for r in rows]
+
+
+def _mission_split_files() -> list:
+    """``(stem, sha256, n_rows)`` per mission split on disk."""
+    out = []
+    for path in sorted((ROOT / "docs" / "missions" / "splits").glob("*.csv")):
+        text = path.read_text()
+        out.append((path.stem, hashlib.sha256(text.encode()).hexdigest(),
+                    max(0, len(text.splitlines()) - 1)))
+    return out
+
+
+def _file(file_id: str, path: str, description: str, sha: str) -> dict:
+    return {
+        "@type": "cr:FileObject",
+        "@id": file_id,
+        "name": file_id.rsplit("/", 1)[-1],
+        "description": description,
+        "contentUrl": ("https://raw.githubusercontent.com/jcarlson212/"
+                       f"TopoGym/main/{path}"),
+        "encodingFormat": "text/csv",
+        "sha256": sha,
+    }
+
+
+def _mission_record_set(record_id: str, file_id: str, description: str) -> dict:
+    return {
+        "@type": "cr:RecordSet",
+        "@id": record_id,
+        "name": record_id,
+        "description": description,
+        "field": [_field(name, dtype, desc, record_set=record_id, file_id=file_id)
+                  for name, (dtype, desc) in MISSION_FIELDS.items()],
+    }
+
+
 def _field(name: str, dtype: str, description: str,
            record_set: str = "environments",
            file_id: str = "manifest.csv") -> dict:
@@ -197,6 +279,17 @@ def main() -> int:
         manifest.write_text(manifest_text)
     sha = hashlib.sha256(manifest_text.encode()).hexdigest()
 
+    mission_manifest = ROOT / "docs" / "missions" / "manifest.csv"
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(MISSION_FIELDS),
+                            lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(_mission_rows())
+    mission_text = buffer.getvalue()
+    if not check:
+        mission_manifest.write_text(mission_text)
+    mission_sha = hashlib.sha256(mission_text.encode()).hexdigest()
+
     croissant = {
         "@context": {
             "@language": "en",
@@ -221,13 +314,15 @@ def main() -> int:
             "The pinned environment registry and benchmark splits of "
             "TopoGym: sparse reward reinforcement-learning "
             "environments with certified topology for exploration "
-            "research. This dataset covers the gridworld slices of "
-            "TopoGym-v1 (GridWorld2D, Texture, Top); the "
-            "2DContinuousMissions preview is not included. One record "
-            "per stable environment id, with its canonical generator "
+            "research. The gridworld slices of TopoGym-v1 "
+            "(GridWorld2D, Texture, Top) have one record per stable "
+            "environment id, with its canonical generator "
             "configuration and the certified Betti numbers (in both "
-            "door conventions) at the reference seed. Environments "
-            "are deterministic up to seeds, end to end."
+            "door conventions) at the reference seed. The "
+            "2DContinuousMissions preview has one record per mission "
+            "id with its canonical world's certificate, plus seeded "
+            "tune/train/val/test splits. Environments are "
+            "deterministic up to seeds, end to end."
         ),
         "url": "https://github.com/jcarlson212/TopoGym",
         "version": topogym.__version__,
@@ -270,6 +365,17 @@ def main() -> int:
                     "sha256": sha,
                 }
                 for stem, _path, sha, rows in _split_files()
+            ],
+            _file("missions/manifest.csv", "docs/missions/manifest.csv",
+                  "2DContinuousMissions (preview): one record per "
+                  "mission id, certified on its canonical world.",
+                  mission_sha),
+            *[
+                _file(f"missions/splits/{stem}.csv",
+                      f"docs/missions/splits/{stem}.csv",
+                      f"Mission split: {MISSION_SPLIT_DESCRIPTIONS.get(stem, '')}"
+                      f" {n} worlds.", msha)
+                for stem, msha, n in _mission_split_files()
             ],
             {
                 "@type": "cr:FileObject",
@@ -348,6 +454,18 @@ def main() -> int:
                 }
                 for stem, _path, _sha, _rows in _split_files()
             ],
+            _mission_record_set(
+                "missions", "missions/manifest.csv",
+                "2DContinuousMissions (preview): every mission id with "
+                "its canonical world's certificate for that body."),
+            *[
+                _mission_record_set(
+                    f"missions/split/{stem}", f"missions/splits/{stem}.csv",
+                    f"{MISSION_SPLIT_DESCRIPTIONS.get(stem, 'Mission split.')}"
+                    " One record per (world seed, body); "
+                    "gym.make(env_id, seed=seed) rebuilds the world.")
+                for stem, _msha, _n in _mission_split_files()
+            ],
         ],
     }
     croissant_text = json.dumps(croissant, indent=2) + "\n"
@@ -358,6 +476,9 @@ def main() -> int:
                 ("docs/manifest.csv",
                  manifest.read_text() if manifest.exists() else "",
                  manifest_text),
+                ("docs/missions/manifest.csv",
+                 mission_manifest.read_text() if mission_manifest.exists()
+                 else "", mission_text),
                 ("croissant.json",
                  croissant_path.read_text() if croissant_path.exists()
                  else "", croissant_text),

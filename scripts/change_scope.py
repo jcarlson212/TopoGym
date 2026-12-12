@@ -77,7 +77,8 @@ TRIGGERS = {
     "missions": MISSIONS,
     "croissant": (
         "topogym/*", "scripts/generate_croissant.py", "croissant.json",
-        "docs/manifest.csv", "pyproject.toml",
+        "docs/manifest.csv", "docs/missions/manifest.csv",
+        "docs/missions/splits/*", "pyproject.toml",
     ),
     "golden": (
         "topogym/envs/*", "topogym/generation/*", "topogym/core/*",
@@ -87,13 +88,24 @@ TRIGGERS = {
     ),
 }
 
+#: Mission modules that cannot change a canonical world's certificate
+#: (dynamics, rendering, seeded instances): croissant's mission records
+#: are read from variants/bodies/certify/grid/geometry and the split files.
+MISSIONS_OUTSIDE_CROISSANT = (
+    "topogym/missions/env.py", "topogym/missions/bake.py",
+    "topogym/missions/physics/*", "topogym/missions/rope.py",
+    "topogym/missions/procedural.py", "topogym/missions/jitter.py",
+    "topogym/missions/seeds.json",
+)
+
 #: Meaningful changes here never trigger the check (it cannot observe
-#: them): croissant is generated from the gridworld registry, not from
-#: the canonical layer, the baselines or the missions; the missions have
-#: their own suite.
+#: them): croissant is generated from the registry and the missions'
+#: canonical certificates, not from the canonical layer, the baselines or
+#: mission dynamics; the missions have their own suite.
 EXEMPT = {
     "tests": MISSIONS,
-    "croissant": ("topogym/canonical/*", "topogym/baselines/*", "topogym/missions/*"),
+    "croissant": ("topogym/canonical/*", "topogym/baselines/*",
+                  *MISSIONS_OUTSIDE_CROISSANT),
 }
 
 #: Changing the gating itself runs every check.

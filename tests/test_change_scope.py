@@ -89,11 +89,18 @@ def test_baselines_skip_croissant_and_golden():
 
 
 @pytest.mark.parametrize("path", ["topogym/missions/env.py",
+                                  "topogym/missions/physics/ref.py",
                                   "tests/missions/test_env.py",
-                                  "docs/missions/splits/test.csv",
                                   "scripts/generate_mission_seeds.py"])
 def test_missions_changes_run_only_the_missions_suite(path):
     assert ran(decide((path, ["a"], ["b"]))) == {"missions"}
+
+
+@pytest.mark.parametrize("path", ["topogym/missions/certify.py",
+                                  "topogym/missions/variants.py",
+                                  "docs/missions/splits/test.csv"])
+def test_mission_certificate_changes_also_check_croissant(path):
+    assert ran(decide((path, ["a"], ["b"]))) == {"missions", "croissant"}
 
 
 def test_registering_the_missions_runs_the_full_suite():
