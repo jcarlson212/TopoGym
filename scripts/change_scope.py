@@ -194,17 +194,29 @@ def _git(*args) -> str:
                           check=True).stdout
 
 
+def _judge(*rev: str) -> dict:
+    """Changed lines of every added/modified/renamed file, plus a sentinel
+    for each deleted one. Deleted files are listed by name only: their
+    content cannot make a change version-only, and reading it would make
+    a large deletion (thousands of artefacts) cost minutes."""
+    diff = ["diff", "-U0", "--no-color", "--no-ext-diff", "-M"]
+    files = parse_diff(_git(*diff, "--diff-filter=d", *rev))
+    for path in _git("diff", "--name-only", "--diff-filter=D", *rev).splitlines():
+        if path:
+            files.setdefault(path, []).append("\0deleted file")
+    return files
+
+
 def changes_for(args) -> dict | None:
     """The change to judge, or None when it cannot be determined (then
     every check runs)."""
-    diff = ["diff", "-U0", "--no-color", "--no-ext-diff", "-M"]
     if args.staged:
-        return parse_diff(_git(*diff, "--cached"))
+        return _judge("--cached")
     if not args.base or set(args.base) == {"0"}:
         return None  # a new branch, or no base: judge nothing, run all
     try:
         base = _git("merge-base", args.base, args.head).strip()
-        return parse_diff(_git(*diff, base, args.head))
+        return _judge(base, args.head)
     except subprocess.CalledProcessError:
         return None
 

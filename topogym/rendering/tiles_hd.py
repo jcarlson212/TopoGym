@@ -750,9 +750,9 @@ def drop_shadows(img: np.ndarray, solid: np.ndarray, px: int,
     apply(open_ & above, above_p)
     apply(open_ & left, left_p)
     apply(open_ & diag & ~above & ~left, corner_p)
-    f = f.reshape(rows * px, cols * px, 1)
+    shade = f.reshape(rows * px, cols * px, 1)
     img[:rows * px, :cols * px] = np.clip(
-        img[:rows * px, :cols * px] * f, 0, 255).astype(np.uint8)
+        img[:rows * px, :cols * px] * shade, 0, 255).astype(np.uint8)
 
 
 def goal_marker(img: np.ndarray, x: int, y: int, px: int) -> None:

@@ -443,7 +443,7 @@ class MissionEnv(gym.Env):
         img[body] = _COL["body"]
         return img
 
-    def render(self) -> np.ndarray | None:  # type: ignore[override]
+    def render(self) -> np.ndarray | None:  # type: ignore[override, unused-ignore]
         if self.render_mode != "rgb_array" or self._state is None:
             return None
         ppm = 40.0
