@@ -46,12 +46,5 @@ This family pins its horizon at **180 steps** rather than deriving it from the l
 | `TopoGym/EpicChase6-110-v0` | `[1, 0, 0]` |
 | `TopoGym/EpicChase8-120-v0` | `[1, 0, 0]` |
 | `TopoGym/EpicChase12-150-v0` | `[1, 0, 0]` |
-| `TopoGym/EpicChaseDoors1-60-v0` | `[1, 0, 0]` |
-| `TopoGym/EpicChaseDoors2-70-v0` | `[1, 0, 0]` |
-| `TopoGym/EpicChaseDoors3-70-v0` | `[1, 0, 0]` |
-| `TopoGym/EpicChaseDoors4-90-v0` | `[1, 0, 0]` |
-| `TopoGym/EpicChaseDoors6-110-v0` | `[1, 0, 0]` |
-| `TopoGym/EpicChaseDoors8-120-v0` | `[1, 0, 0]` |
-| `TopoGym/EpicChaseDoors12-150-v0` | `[1, 0, 0]` |
 
 Make with `gym.make(id, seed=n)`; the seed drives layout variation within the frozen configuration.

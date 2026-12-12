@@ -133,3 +133,19 @@ def test_env_builds_the_seeded_world():
     assert env.observation_space.contains(obs)
     canon = MissionEnv("LavaStubs4", "rover")
     assert canon.layout_seed is None and canon.baked is not env.baked
+
+
+@pytest.mark.parametrize("seed", [1.7, 1.0, True, False, "1"])
+def test_non_integer_seed_is_rejected(seed):
+    with pytest.raises(TypeError, match="seed must be an int"):
+        MissionEnv("LavaStubs4", "rover", seed=seed)
+
+
+def test_negative_seed_is_rejected():
+    with pytest.raises(ValueError, match=">= 1"):
+        MissionEnv("LavaStubs4", "rover", seed=-1)
+
+
+def test_zero_and_numpy_seeds():
+    assert MissionEnv("LavaStubs4", "rover", seed=0).layout_seed is None
+    assert MissionEnv("LavaStubs4", "rover", seed=np.int64(4000)).layout_seed == 4000

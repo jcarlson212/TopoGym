@@ -15,9 +15,11 @@ Every (variant, body) pair is a gymnasium id::
 
     env = gym.make("TopoGym/MissionOrbitDock-rcs-v0", obs_mode="lidar")
 
-Preview: the ids, observations and ``ref`` dynamics are frozen (see
-``tests/missions/golden.json``); seed bands, splits and baselines are
-not published yet.
+Preview: the ids, observations, ``ref`` dynamics and canonical worlds
+are frozen (see ``tests/missions/golden.json``). ``gym.make(id, seed=n)``
+with ``n >= 1`` builds a certified procedural world; the published seed
+table and splits are ``topogym/missions/seeds.json`` and
+``docs/missions/splits/``. Baselines are not published yet.
 
 - :mod:`~topogym.missions.env`: :class:`MissionEnv`, the gymnasium env.
 - :mod:`~topogym.missions.variants`: the 36 variants as data.

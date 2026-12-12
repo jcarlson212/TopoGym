@@ -130,12 +130,12 @@ tests for both the mechanic and the (unchanged or documented) homology.
 
 ### New Texture scenario
 Add a builder in
-[`topogym/generation/scenarios.py`](../topogym/generation/scenarios.py)
+the [`topogym/generation/scenarios/`](../topogym/generation/scenarios/) package
 returning a certified `Layout` with a texture payload in
 `layout.extras`, register it in `SCENARIOS` +
 `registry.TEXTURE_SCENARIOS`, document its semantic slots, and pin its
 certified Betti numbers (both door conventions) in
-`tests/test_scenarios.py`. Guarantee structural claims with explicit
+`tests/envs/test_scenarios.py`. Guarantee structural claims with explicit
 tests (see IceShip's channel and SpaceWarp's reachability tests).
 
 ### New generation style
@@ -152,8 +152,8 @@ Subclass `BaseMap2D` in
 frame transport (`forward`, `turn_left`, `turn_right`),
 `face_cycle(cell)` returning canonical corner-vertex ids — the only
 thing homology needs — plus `layout_coords` and a `BaseMapInfo` with
-the analytic facts. Extend `tests/test_homology.py` /
-`tests/test_basemap.py` with its textbook invariants.
+the analytic facts. Extend `tests/core/test_homology.py` /
+`tests/core/test_basemap.py` with its textbook invariants.
 
 ### New metadata
 Keep the schema canonical: new invariants become new typed fields on

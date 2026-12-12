@@ -7,7 +7,7 @@ Quick start::
 
     env = gym.make("TopoGym/Grid2D-v0", base="torus", n_holes=3, layout_seed=7)
     obs, info = env.reset(seed=0)
-    print(info["topology"]["betti_z2"])  # certified: [1, 6, 0]
+    print(info["topology"]["betti_z2"])  # certified: [1, 5, 0]
 
 Or compose spaces directly (see :mod:`topogym.spec`)::
 

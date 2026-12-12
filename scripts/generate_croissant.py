@@ -219,10 +219,12 @@ def main() -> int:
         "name": "TopoGym-v1",
         "description": (
             "The pinned environment registry and benchmark splits of "
-            "TopoGym: gridworld "
-            "reinforcement-learning environments with certified "
-            "topology for exploration research. One record per stable "
-            "environment id, with its canonical generator "
+            "TopoGym: sparse reward reinforcement-learning "
+            "environments with certified topology for exploration "
+            "research. This dataset covers the gridworld slices of "
+            "TopoGym-v1 (GridWorld2D, Texture, Top); the "
+            "2DContinuousMissions preview is not included. One record "
+            "per stable environment id, with its canonical generator "
             "configuration and the certified Betti numbers (in both "
             "door conventions) at the reference seed. Environments "
             "are deterministic up to seeds, end to end."

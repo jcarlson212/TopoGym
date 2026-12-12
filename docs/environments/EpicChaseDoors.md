@@ -1,10 +1,10 @@
-# EnlargedChamberCount10-180
+# EpicChaseDoors
 
-<img src="../envs/EnlargedChamberCount10-180.png" width="360"/>
+<img src="../envs/EpicChaseDoors1-60.png" width="360"/>
 
+EpicChase with the door slot switched on: the same world cell for cell, differing only in whether 'this is a door' is observable.
 
-
-> **In no benchmark.** Breaks the property every rostered family holds: that the goal lies within one episode horizon L of the start, so a policy alone can reach it. Here the goal sits beyond L, so only a method that chains episodes through an archive can ever arrive, and a policy-only baseline scores zero by construction rather than by being bad. That makes these instruments for archival methods specifically -- niche, and without a roster home. EnlargedChamberCount does the same without the spiral: door separation is guaranteed at generation time, which isolates the chamber count from the corridor depth it is confounded with in EpicChase, at the cost of a world that grows with k.
+> **In no benchmark.** Breaks the property every rostered family holds: that the goal lies within one episode horizon L of the start, so a policy alone can reach it. Here the goal sits beyond L, so only a method that chains episodes through an archive can ever arrive, and a policy-only baseline scores zero by construction rather than by being bad. That makes these instruments for archival methods specifically -- niche, and without a roster home. EpicChase spaces k chambers one episode apart along a spiral, so entering all k costs at least k chained episodes.
 
 ## Action space
 
@@ -33,12 +33,18 @@ goal entirely. Episodes truncate after a pre-determined `1.2 * max(W, H)`
 steps (`max_steps` overrides). Layouts, metadata, and rollouts are
 deterministic up to seeds.
 
-This family pins its horizon at **60 steps** rather than deriving it from the layout: the budget is the premise, and the world is sized to fit it.
+This family pins its horizon at **180 steps** rather than deriving it from the layout: the budget is the premise, and the world is sized to fit it.
 
 ## Registered configurations
 
 | id | certified b(Z/2) |
 |---|---|
-| `TopoGym/EnlargedChamberCount10-180-v0` | `[1, 0, 0]` |
+| `TopoGym/EpicChaseDoors1-60-v0` | `[1, 0, 0]` |
+| `TopoGym/EpicChaseDoors2-70-v0` | `[1, 0, 0]` |
+| `TopoGym/EpicChaseDoors3-70-v0` | `[1, 0, 0]` |
+| `TopoGym/EpicChaseDoors4-90-v0` | `[1, 0, 0]` |
+| `TopoGym/EpicChaseDoors6-110-v0` | `[1, 0, 0]` |
+| `TopoGym/EpicChaseDoors8-120-v0` | `[1, 0, 0]` |
+| `TopoGym/EpicChaseDoors12-150-v0` | `[1, 0, 0]` |
 
 Make with `gym.make(id, seed=n)`; the seed drives layout variation within the frozen configuration.

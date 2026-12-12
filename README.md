@@ -8,16 +8,16 @@ TopoGym is a [Gymnasium](https://gymnasium.farama.org) environment library where
 
 <table>
 <tr>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/orbital-debris-band.gif" width="215" height="138"/><br><sub><b>OrbitDebrisBand</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/orbital-dock.gif" width="215" height="138"/><br><sub><b>OrbitDock</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/lava-braid.gif" width="215" height="138"/><br><sub><b>LavaBraid3</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/mine-raise.gif" width="215" height="138"/><br><sub><b>MineRaise</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/orbital-debris-band.gif" width="180" height="116"/><br><sub><b>OrbitDebrisBand</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/orbital-dock.gif" width="180" height="116"/><br><sub><b>OrbitDock</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/lava-braid.gif" width="180" height="116"/><br><sub><b>LavaBraid3</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/mine-raise.gif" width="180" height="116"/><br><sub><b>MineRaise</b></sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/underice-cavity.gif" width="215" height="138"/><br><sub><b>IceKeelCavity</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/uav-rubble.gif" width="215" height="138"/><br><sub><b>RubbleVoids</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/uav-forest.gif" width="215" height="138"/><br><sub><b>ForestCorridor</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/plant-catwalk.gif" width="215" height="138"/><br><sub><b>CatwalkRing2</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/underice-cavity.gif" width="180" height="116"/><br><sub><b>IceKeelCavity</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/uav-rubble.gif" width="180" height="116"/><br><sub><b>RubbleVoids</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/uav-forest.gif" width="180" height="116"/><br><sub><b>ForestCorridor</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/missions/plant-catwalk.gif" width="180" height="116"/><br><sub><b>CatwalkRing2</b></sub></td>
 </tr>
 </table>
 
@@ -25,16 +25,16 @@ TopoGym is a [Gymnasium](https://gymnasium.farama.org) environment library where
 
 <table>
 <tr>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/EnvironmentalIceShip.gif" width="215" height="215"/><br><sub><b>EnvironmentalIceShip</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/ClownChase.gif" width="215" height="215"/><br><sub><b>ClownChase</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/SpaceWarp.gif" width="215" height="215"/><br><sub><b>SpaceWarp</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/DontFall.gif" width="215" height="215"/><br><sub><b>DontFall</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/EnvironmentalIceShip.gif" width="180" height="180"/><br><sub><b>EnvironmentalIceShip</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/ClownChase.gif" width="180" height="180"/><br><sub><b>ClownChase</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/SpaceWarp.gif" width="180" height="180"/><br><sub><b>SpaceWarp</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/DontFall.gif" width="180" height="180"/><br><sub><b>DontFall</b></sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/SearchRescue.gif" width="215" height="215"/><br><sub><b>SearchRescue</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/BankRobber.gif" width="215" height="215"/><br><sub><b>BankRobber</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/Nested3-50.gif" width="215" height="215"/><br><sub><b>Nested3-50</b></sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/TopTorus-50.gif" width="215" height="215"/><br><sub><b>TopTorus-50</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/SearchRescue.gif" width="180" height="180"/><br><sub><b>SearchRescue</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/BankRobber.gif" width="180" height="180"/><br><sub><b>BankRobber</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/Nested3-50.gif" width="180" height="180"/><br><sub><b>Nested3-50</b></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/jcarlson212/TopoGym/main/docs/envs/TopTorus-50.gif" width="180" height="180"/><br><sub><b>TopTorus-50</b></sub></td>
 </tr>
 </table>
 
@@ -42,16 +42,16 @@ TopoGym is a [Gymnasium](https://gymnasium.farama.org) environment library where
 
 ## Environments
 
-One benchmark, **TopoGym-v1**, in three slices under a universal interface (egocentric `Discrete(3)` turn-left / turn-right / forward actions with an occluded egocentric view by default — the rendered agent is a MiniGrid-style arrow, so its heading is always visible; `actions="fourway"` opts into `Discrete(4)` screen-direction actions with the universal `(x, y)` + 16-slot texture vector):
+One benchmark, **TopoGym-v1**, in three slices (plus the **2DContinuousMissions** preview, last row) under a universal interface (egocentric `Discrete(3)` turn-left / turn-right / forward actions with an occluded egocentric view by default — the rendered agent is a MiniGrid-style arrow, so its heading is always visible; `actions="fourway"` opts into `Discrete(4)` screen-direction actions with the universal `(x, y)` + 16-slot texture vector):
 
 | slice | families | axis | status |
 |---|---|---|---|
-| **GridWorld2D** | `Dilution`, `Chambers2`, `ChamberCount`, `Decoys`, `Shape{Sq,Ci,Tr,St}`, `Nested`, `GiveUp`, `Bottleneck`, `Maze` | world size, chamber/decoy count, shape, nesting depth, corridor length, braiding | 🟢 Live; Beta |
+| **GridWorld2D** | `Dilution`, `Chambers2`, `ChamberCount`, `EnlargedChamberCount`, `OpenFieldChamberCount`, `EpicChase`, `Decoys`, `Shape{Sq,Ci,Tr,St}`, `Nested`, `GiveUp`, `Bottleneck`, `Maze`; `…Doors` twins of `EnlargedChamberCount`, `OpenFieldChamberCount` and `EpicChase` | world size, chamber/decoy count, shape, nesting depth, corridor length, braiding, open-field search | 🟢 Live; Beta |
 | **Texture** | `IceShip`, `EnvironmentalIceShip`, `Ladders`, `BankRobber`, `DontFall`, `SpaceWarp`, `ClownChase`, `SearchRescue` | semantic local signals — and exactly where they fail | 🟢 Live; Beta |
 | **Top** | `TopPlane`, `TopCylinder`, `TopMobius`, `TopTorus`, `TopKlein`, `TopRP2` | global topology with zero local signal | 🟢 Live; Beta |
 | **2DContinuousMissions** | 36 variants across `Orbit*`, `Lava*`, `Mine*`, `Ice*`, UAV (`Rubble*`, `ForestCorridor`, `Courtyard`, `CityBlocks6`) and plant (`Catwalk*`, `Plant*`) missions, 12 bodies | continuous physics and embodiment: chambers, decoys, nesting, bottlenecks, loops, a glued world, levels, tethers, currents, scheduled change; topology certified per body and per seed | 🟡 Preview (not yet in TopoGym-v1) |
 
-Every id is stable: `gym.make("TopoGym/{Family}-{size}-v0", seed=n)`. Details per family: [docs/environments/](docs/environments/README.md). Mission ids are `TopoGym/Mission{Variant}-{body}-v0` (70 of them, continuous `Box` actions and lidar by default): [docs/missions/](docs/missions/README.md).
+Every id is stable: `gym.make("TopoGym/{Family}-{size}-v0", seed=n)`. Details per family: [docs/environments/](docs/environments/README.md). Mission ids are `TopoGym/Mission{Variant}-{body}-v0` (70 of them, continuous `Box` actions and lidar by default): [docs/missions/](docs/missions/README.md). Outside the benchmark, `TopoGym/Grid2D-v0` is an unpinned sandbox that builds any base space and hole count from keyword arguments, e.g. `gym.make("TopoGym/Grid2D-v0", base="torus", n_holes=3, layout_seed=7)`.
 
 ### Actions
 
@@ -153,9 +153,17 @@ env.episodes           # per-episode rows: return, coverage, chamber entries
 Archive-style (Go-Explore) resets are built in:
 
 ```python
+from topogym import FORWARD
+
 env = gym.make("TopoGym/Maze-100-v0", seed=1, teleport=True)
-env.reset(options={"teleport": (12, 40)})  # any previously visited cell
+obs, info = env.reset(seed=0)
+for _ in range(50):                        # stand-in for your policy
+    obs, r, term, trunc, info = env.step(FORWARD)
+cell = info["position"]                    # a cell this episode reached
+env.reset(options={"teleport": cell})      # restart there next episode
 ```
+
+A teleport target must have been visited in an earlier episode on the same layout (or be passed in `demonstration=`); anything else raises `ValueError`, so an archive can only return you where you have been.
 
 ## Benchmarks
 
@@ -180,7 +188,7 @@ The transfer question — hyperparameters on `tune`, gradients on `train`, early
 
 A framing worth keeping in mind when reading the numbers: the current baselines are deliberately *unintelligent* users of powerful primitives. The archive methods pair an exploration primitive that is strong on its own — remember every cell reached, restart from the frontier — with a policy that is essentially random; the curiosity methods (RND, ICM) learn a policy but explore without any archive at all. Neither half is the ceiling. Pairing them — a learned policy on top of an archive, trained with shared experience across the `train` split — should do far better than either: ICM + Go-Explore is the obvious first hybrid, and a PPO policy that learns *how to use* the archive (when to return to a frontier, which frontier to extend) is the more interesting one. Such a hybrid would not be compute-efficient on a handful of worlds — the pure primitive wins any single-world race — but it is the version that could learn to explore *in general*, and with transfer, amortize its training into a compute efficiency of its own. The interface above is small precisely so that these combinations are cheap to try.
 
-`--group` decides what one policy is trained on, and therefore what is being measured. `family` (the default) trains a policy per family across its sizes and seeds, in the spirit of Procgen's train-on-levels, test-on-held-out-levels design; `unit` is the strictest per-world version; `all` asks instead for a single general explorer across every family at once.
+`--group` decides what one policy is trained on, and therefore what is being measured. `all` (the default) asks for a single general explorer across every family at once. The others are diagnostics: `slice` trains one policy per slice, `family` one per family across its sizes and seeds (in the spirit of Procgen's train-on-levels, test-on-held-out-levels design), and `unit` is the strictest per-world version.
 
 ```bash
 pip install topogym[benchmarks]
@@ -227,7 +235,7 @@ python scripts/play.py TopoGym/SpaceWarp-v0
 python scripts/play.py TopoGym/SpaceWarp-v0 --theme classic   # the envs' default look (play uses hd)
 ```
 
-Arrow keys move; `Tab` reveals hidden structure; `r` resets; `Backspace` regenerates the layout. Rendering dims everything outside the agent's current line of sight (reveal mode shows all). Set `TOPOGYM_DEBUG=1` to stream everything the env computes each step to the console, and `TOPOGYM_OVERLAY=1` (alias `OVERLAY_ENABLED=1`) for the live H1 overlay: every step, the known region's holes are drawn on the grid — representative cycles in yellow, enclosed-wall rims in green (a yellow cycle with no green rim is a transient belief), with a legend and live H1 count top-right.
+`play.py` drives the grid ids (GridWorld2D, Texture, Top); mission ids are not playable yet. Arrow keys move; `Tab` reveals hidden structure; `r` resets; `Backspace` regenerates the layout. Rendering dims everything outside the agent's current line of sight (reveal mode shows all). Set `TOPOGYM_DEBUG=1` to stream everything the env computes each step to the console, and `TOPOGYM_OVERLAY=1` (alias `OVERLAY_ENABLED=1`) for the live H1 overlay: every step, the known region's holes are drawn on the grid — representative cycles in yellow, enclosed-wall rims in green (a yellow cycle with no green rim is a transient belief), with a legend and live H1 count top-right.
 
 ## Determinism, certification, and stats
 
@@ -250,20 +258,6 @@ Arrow keys move; `Tab` reveals hidden structure; `r` resets; `Backspace` regener
 ## Learning from the topology w/ a map
 
 Agents can choose to consume TopoGym's topology through [`VisitedComplex`](docs/reference.md#visitedcomplex-build-your-own-topological-algorithms): feed it the states you have visited and read back the shape of what you know: a map of the holes you have found and the loops enclosing them. The representative cycles are closed walks through archive-restorable states, so an agent can treat them as places to return to, frontiers to push, or features to encode. The certified metadata stays the answer key for scoring; this is the signal.
-
-Actions are named constants — `env.step(FORWARD)` says what `env.step(2)` only implies:
-
-```python
-from topogym import TURN_LEFT, TURN_RIGHT, FORWARD    # Discrete(3)
-from topogym import MOVE_UP, MOVE_DOWN, MOVE_LEFT, MOVE_RIGHT  # fourway
-```
-
-Actions are named constants — `env.step(FORWARD)` says what `env.step(2)` only implies:
-
-```python
-from topogym import TURN_LEFT, TURN_RIGHT, FORWARD    # Discrete(3)
-from topogym import MOVE_UP, MOVE_DOWN, MOVE_LEFT, MOVE_RIGHT  # fourway
-```
 
 ```python
 from topogym.tda import VisitedComplex
@@ -369,5 +363,10 @@ If you use TopoGym in your research, please cite:
   version = {0.10.0}
 }
 ```
+
+## Acknowledgements
+
+This work was supported in part through the NYU IT High Performance
+Computing resources, services, and staff expertise.
 
 [MIT](LICENSE). See also [`CITATION.cff`](CITATION.cff).

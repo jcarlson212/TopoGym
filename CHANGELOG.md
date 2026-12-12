@@ -18,7 +18,8 @@ canonical mission worlds are those 0.9.0 published.
   walls. Both are held to `ref` by conformance tests
   (`tests/missions/test_backends.py`) and keep every invariant `ref`
   does; benchmark numbers still use `ref`.
-- `scripts/profile_backends.py` profiles every installed backend.
+- `scripts/profile_backends.py` (added in 0.9.0) now profiles every
+  installed backend, `jax` and `mujoco` included.
 - **Seeded mission worlds**: `gym.make(id, seed=n)` with `n >= 1` builds
   a procedural instance of the variant (mirrored, its geometry moved
   within ranges, decoys and clutter redrawn), kept only if every body

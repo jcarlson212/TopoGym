@@ -94,6 +94,25 @@ _COL = {"free": (232, 228, 218), "wall": (52, 56, 66), "hazard": (196, 72, 40),
 _GRIDS: dict = {}
 
 
+def _check_seed(seed) -> int | None:
+    """The world seed as an ``int`` (``None`` for the canonical world).
+
+    ``None`` and ``0`` mean the canonical world and ``n >= 1`` a
+    procedural one. Anything else is rejected rather than coerced: a
+    float or bool seed from a config file would otherwise land silently
+    on a different world than the one meant.
+    """
+    if seed is None:
+        return None
+    if isinstance(seed, (bool, np.bool_)) or not isinstance(seed, (int, np.integer)):
+        raise TypeError(f"seed must be an int (None or 0 for the canonical world, "
+                        f">= 1 for a procedural one); got {seed!r}")
+    if seed < 0:
+        raise ValueError(f"seed must be None, 0 (the canonical world) or >= 1 "
+                         f"(a procedural one); got {seed}")
+    return int(seed) or None
+
+
 def _grid(baked, key, a):
     k = (baked.name, baked.body.name, baked.seed, key)
     if k not in _GRIDS:
@@ -115,7 +134,7 @@ class MissionEnv(gym.Env):
         if reward_mode not in REWARD_MODES:
             raise ValueError(f"unknown reward_mode {reward_mode!r}; expected one of "
                              f"{REWARD_MODES}")
-        self.layout_seed = int(seed) if seed else None
+        self.layout_seed = _check_seed(seed)
         self.v = get_variant(variant, self.layout_seed)
         self.baked = bake_mod.bake(variant, body, self.layout_seed)
         self.body = self.baked.body

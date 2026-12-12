@@ -280,6 +280,26 @@ FAMILY_DOCS = {
                  "spiral corridor: no single episode can reach the "
                  "goal, so progress requires resuming where the last "
                  "one stopped.",
+    "EnlargedChamberCount": "ChamberCount with the separation "
+                            "guaranteed: every pair of doors is more "
+                            "than an episode apart, so entering j "
+                            "chambers takes at least j chained "
+                            "episodes; the world grows with k to keep "
+                            "that guarantee.",
+    "OpenFieldChamberCount": "EnlargedChamberCount with the wall out "
+                             "of reach: the chambers ride a ring "
+                             "around the start, with open floor "
+                             "between it and the boundary, so "
+                             "following the wall cannot link them.",
+    "EnlargedChamberCountDoors": "EnlargedChamberCount with the door slot switched on: the same "
+                  "world cell for cell, differing only in whether 'this "
+                  "is a door' is observable.",
+    "OpenFieldChamberCountDoors": "OpenFieldChamberCount with the door slot switched on: the same "
+                  "world cell for cell, differing only in whether 'this "
+                  "is a door' is observable.",
+    "EpicChaseDoors": "EpicChase with the door slot switched on: the same "
+                  "world cell for cell, differing only in whether 'this "
+                  "is a door' is observable.",
     "TopPlane": "The canonical corner-chamber layout on the walled "
                 "plane — the control for the Top slice.",
     "TopCylinder": "Corner chambers on a cylinder: one wrapping axis.",

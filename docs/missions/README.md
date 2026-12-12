@@ -51,6 +51,9 @@ lists all 70.
 | `actions` | `"native"` (default): `Box([-1, 1]^k)` per body kind: thrusters `(surge, sway, yaw)`, torpedo and wheels `(surge, yaw)`, fixed-wing `(throttle, turn)`. `"discrete"`: a fixed table of motor primitives. |
 | `reward_mode` | `"sparse"` (default; +1 per goal, ends when all are found), `"coverage"` (+1 per new 0.25 m cell of the certified reachable space), `"none"`. Entering a hazard ends the episode. |
 | `physics` | `"ref"` (default), the reference backend and the benchmark of record; `"jax"` or `"mujoco"` with their extras (see [Physics backends](#physics-backends)). |
+| `n_rays` | lidar rays in `obs_mode="lidar"` (default `64`), evenly spaced anticlockwise from straight ahead. |
+| `lidar_range` | lidar range in metres (default `6.0`); longer rays read as this value. |
+| `max_steps` | episode horizon in decisions (default: `2000` for orbital missions, `1000` for the rest). |
 | `render_mode` | `"rgb_array"`: the full map, top-down. |
 | `seed` | `None`/`0` (default): the variant's canonical world. `>= 1`: a procedural instance, certified per seed (see [Seeds and splits](#seeds-and-splits)). |
 

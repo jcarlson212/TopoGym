@@ -1,8 +1,8 @@
-# EnlargedChamberCount4-80
+# EnlargedChamberCountDoors
 
-<img src="../envs/EnlargedChamberCount4-80.png" width="360"/>
+<img src="../envs/EnlargedChamberCountDoors2-60.png" width="360"/>
 
-
+EnlargedChamberCount with the door slot switched on: the same world cell for cell, differing only in whether 'this is a door' is observable.
 
 > **In no benchmark.** Breaks the property every rostered family holds: that the goal lies within one episode horizon L of the start, so a policy alone can reach it. Here the goal sits beyond L, so only a method that chains episodes through an archive can ever arrive, and a policy-only baseline scores zero by construction rather than by being bad. That makes these instruments for archival methods specifically -- niche, and without a roster home. EnlargedChamberCount does the same without the spiral: door separation is guaranteed at generation time, which isolates the chamber count from the corridor depth it is confounded with in EpicChase, at the cost of a world that grows with k.
 
@@ -39,6 +39,12 @@ This family pins its horizon at **60 steps** rather than deriving it from the la
 
 | id | certified b(Z/2) |
 |---|---|
-| `TopoGym/EnlargedChamberCount4-80-v0` | `[1, 0, 0]` |
+| `TopoGym/EnlargedChamberCountDoors2-60-v0` | `[1, 0, 0]` |
+| `TopoGym/EnlargedChamberCountDoors3-60-v0` | `[1, 0, 0]` |
+| `TopoGym/EnlargedChamberCountDoors4-80-v0` | `[1, 0, 0]` |
+| `TopoGym/EnlargedChamberCountDoors5-100-v0` | `[1, 0, 0]` |
+| `TopoGym/EnlargedChamberCountDoors6-120-v0` | `[1, 0, 0]` |
+| `TopoGym/EnlargedChamberCountDoors8-150-v0` | `[1, 0, 0]` |
+| `TopoGym/EnlargedChamberCountDoors10-180-v0` | `[1, 0, 0]` |
 
 Make with `gym.make(id, seed=n)`; the seed drives layout variation within the frozen configuration.
