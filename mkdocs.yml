@@ -13,6 +13,7 @@ docs_dir: docs
 exclude_docs: |
   specs/
   hooks/
+  history/commit-map-*.txt
   *.tex
 
 theme:
