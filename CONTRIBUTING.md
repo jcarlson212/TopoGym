@@ -108,7 +108,7 @@ access to contribute:
    git clone https://github.com/<you>/TopoGym.git
    cd TopoGym
    git remote add upstream https://github.com/jcarlson212/TopoGym.git
-   pip install -e ".[testing]"
+   make setup
    ```
 
 3. **Create a branch** off an up-to-date `main` — never work on `main`
@@ -120,9 +120,11 @@ access to contribute:
    ```
 
    Prefixes we use: `feat/`, `fix/`, `env/` (new environments), `docs/`.
-4. **Make your changes**, keeping commits focused; run the checks locally
-   (`pytest -q`, `ruff check .`, and `python scripts/generate_assets.py`
-   if benchmarks changed).
+4. **Make your changes**, keeping commits focused, and **sign off every
+   commit** with `git commit -s` (see
+   [Signing off your commits](#signing-off-your-commits)). Run
+   `make check` before pushing, and `python scripts/generate_assets.py`
+   if benchmarks changed.
 5. **Push to your fork** and open the PR against `jcarlson212/TopoGym`'s
    `main`:
 
@@ -131,9 +133,8 @@ access to contribute:
    gh pr create --fill   # or use the "Compare & pull request" button
    ```
 
-   The PR template checklist will guide you. Your commits were checked
-   locally by the pre-commit gate; a maintainer can also run CI on
-   demand.
+   The PR template checklist will guide you. CI runs on every PR,
+   including a check that each commit is signed off.
 6. **Keep it up to date** if `main` moves under you:
 
    ```bash
@@ -145,9 +146,42 @@ For new environments specifically, follow
 [docs/contributing_environments.md](docs/contributing_environments.md) —
 it walks the same fork → generate → verify → PR flow with the env tooling.
 
+## Signing off your commits
+
+TopoGym uses the [Developer Certificate of Origin](https://developercertificate.org/)
+(DCO) instead of a contributor license agreement. Signing off a commit
+certifies that you wrote it, or otherwise have the right to submit it,
+under the project's MIT license. You keep the copyright to your
+contribution; the sign-off records that it is licensed to everyone
+under MIT, like the rest of the code.
+
+Sign off by adding `-s` when you commit:
+
+```bash
+git commit -s -m "Fix the doors twin's reset seed"
+```
+
+This appends a trailer with the name and email from your git config:
+
+```
+Signed-off-by: Your Name <you@example.com>
+```
+
+Use your real name. Forgot on some commits? Add it to every commit
+on your branch and update the PR:
+
+```bash
+git rebase --signoff upstream/main
+git push --force-with-lease
+```
+
+The `dco` job in CI fails a PR that has an unsigned commit (merge
+commits and bot accounts are exempt).
+
 ## PR checklist
 
 - [ ] `make check` passes (lint, mypy, full tests)
+- [ ] every commit is signed off (`git commit -s`)
 - [ ] new behavior has tests; new envs have certified-topology tests
 - [ ] gallery/GIFs regenerated if registry entries changed
 - [ ] docs updated (README tables, gallery, or the environments guide)

@@ -15,6 +15,37 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  dco:
+    # Developer Certificate of Origin: every non-merge commit in a PR
+    # carries a Signed-off-by trailer (CONTRIBUTING.md, "Signing off your
+    # commits"). Bot accounts are exempt.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check sign-offs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            author=$(git log -1 --format='%an' "$c")
+            case "$author" in *"[bot]") continue ;; esac
+            if ! git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$c" | grep -q .; then
+              echo "::error::$(git log -1 --format='%h %s' "$c") has no Signed-off-by line"
+              missing=1
+            fi
+          done
+          if [ "$missing" = 1 ]; then
+            echo "Sign off with: git rebase --signoff $BASE && git push --force-with-lease"
+            echo "See CONTRIBUTING.md, 'Signing off your commits'."
+            exit 1
+          fi
+          echo "All commits signed off."
+
   scope:
     # Decides which expensive checks this change needs (see
     # scripts/change_scope.py): release bumps, docs and artefacts skip
