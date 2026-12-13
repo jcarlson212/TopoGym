@@ -114,7 +114,7 @@ pip install "topogym[jax]"       # + jax, the vmappable mission physics backend
 pip install "topogym[mujoco]"    # + mujoco, the MuJoCo mission physics backend
 ```
 
-Development: `git clone`, then `make setup` (a `.venv` with every dev extra and the git hooks; `make help` lists the rest). See [CONTRIBUTING.md](CONTRIBUTING.md).
+Development: `git clone`, then `make setup` (a `.venv` with every dev extra and the git hooks; `make help` lists the rest). See [CONTRIBUTING.md](CONTRIBUTING.md); contributors are credited in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Quick start
 

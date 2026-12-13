@@ -178,10 +178,21 @@ git push --force-with-lease
 The `dco` job in CI fails a PR that has an unsigned commit (merge
 commits and bot accounts are exempt).
 
+## Credit: contributors and citation authors
+
+Two separate lists:
+
+- [`CONTRIBUTORS.md`](CONTRIBUTORS.md) credits everyone who has
+  contributed. Add yourself in your first PR.
+- [`CITATION.cff`](CITATION.cff) (mirrored in the README's BibTeX and
+  `croissant.json`) names the citation authors. The maintainer updates
+  it when someone's contributions to a release are substantial.
+
 ## PR checklist
 
 - [ ] `make check` passes (lint, mypy, full tests)
 - [ ] every commit is signed off (`git commit -s`)
+- [ ] first contribution? add yourself to `CONTRIBUTORS.md`
 - [ ] new behavior has tests; new envs have certified-topology tests
 - [ ] gallery/GIFs regenerated if registry entries changed
 - [ ] docs updated (README tables, gallery, or the environments guide)
