@@ -327,9 +327,12 @@ def main() -> int:
         "url": "https://github.com/jcarlson212/TopoGym",
         "version": topogym.__version__,
         "license": "https://spdx.org/licenses/MIT.html",
-        "creator": {"@type": "sc:Person", "name": "Jason Carlson"},
+        "creator": [
+            {"@type": "sc:Person", "name": "Jason Carlson"},
+            {"@type": "sc:Person", "name": "Benjamin Riviere"},
+        ],
         "citeAs": (
-            "@software{carlson2026topogym, author={Carlson, Jason}, "
+            "@software{carlson2026topogym, author={Carlson, Jason and Riviere, Benjamin}, "
             "title={TopoGym: Environments and Benchmarks for "
             "Topological Exploration in Reinforcement Learning}, "
             f"year={{2026}}, version={{{topogym.__version__}}}, "

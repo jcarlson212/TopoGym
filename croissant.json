@@ -28,11 +28,17 @@
   "url": "https://github.com/jcarlson212/TopoGym",
   "version": "0.10.0",
   "license": "https://spdx.org/licenses/MIT.html",
-  "creator": {
-    "@type": "sc:Person",
-    "name": "Jason Carlson"
-  },
-  "citeAs": "@software{carlson2026topogym, author={Carlson, Jason}, title={TopoGym: Environments and Benchmarks for Topological Exploration in Reinforcement Learning}, year={2026}, version={0.10.0}, url={https://github.com/jcarlson212/TopoGym}}",
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": "Jason Carlson"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Benjamin Riviere"
+    }
+  ],
+  "citeAs": "@software{carlson2026topogym, author={Carlson, Jason and Riviere, Benjamin}, title={TopoGym: Environments and Benchmarks for Topological Exploration in Reinforcement Learning}, year={2026}, version={0.10.0}, url={https://github.com/jcarlson212/TopoGym}}",
   "distribution": [
     {
       "@type": "cr:FileObject",

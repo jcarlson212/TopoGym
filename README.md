@@ -370,7 +370,7 @@ If you use TopoGym in your research, please cite:
 
 ```bibtex
 @software{carlson2026topogym,
-  author  = {Carlson, Jason},
+  author  = {Carlson, Jason and Riviere, Benjamin},
   title   = {TopoGym: Environments and Benchmarks for Topological
              Exploration in Reinforcement Learning},
   year    = {2026},

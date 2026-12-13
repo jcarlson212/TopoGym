@@ -78,7 +78,7 @@ shaped. See [Status & direction](status.md#direction).
 
 ```bibtex
 @software{carlson2026topogym,
-  author  = {Carlson, Jason},
+  author  = {Carlson, Jason and Riviere, Benjamin},
   title   = {TopoGym: Environments and Benchmarks for Topological
              Exploration in Reinforcement Learning},
   year    = {2026},

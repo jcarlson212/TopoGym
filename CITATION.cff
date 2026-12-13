@@ -4,6 +4,8 @@ title: "TopoGym: Environments and Benchmarks for Topological Exploration in Rein
 authors:
   - family-names: Carlson
     given-names: Jason
+  - family-names: Riviere
+    given-names: Benjamin
 date-released: 2026-11-02
 url: "https://github.com/jcarlson212/TopoGym"
 repository-code: "https://github.com/jcarlson212/TopoGym"
